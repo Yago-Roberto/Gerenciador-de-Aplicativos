@@ -6,17 +6,17 @@ plugins {
 }
 
 android {
-    namespace = "com.apps.is2gothic"
+    namespace = "com.apps.yrrc"
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
     }
 
     defaultConfig {
-        applicationId = "com.apps.is2gothic"
-        minSdk = 33
+        applicationId = "com.apps.yrrc"
+        minSdk = 31
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 100
+        versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -54,6 +54,7 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.window)
     implementation(libs.haze)
     implementation(libs.haze.blur)
 

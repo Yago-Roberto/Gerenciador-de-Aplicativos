@@ -11,6 +11,8 @@
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />
     <!-- Desinstalar pelo pedido do sistema, que mostra a confirmação -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <!-- Instalar o arquivo que a pessoa abriu, também com a confirmação do sistema -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- Tempo de tela, dados e cache: a pessoa libera uma vez em Acesso a uso -->
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
 
@@ -33,7 +35,19 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- "Abrir com" nos arquivos APK e nos pacotes com APKs dentro -->
+            <intent-filter android:label="@string/analisar">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="application/vnd.android.package-archive" />
+                <data android:mimeType="application/xapk-package-archive" />
+                <data android:mimeType="application/vnd.apkm" />
+            </intent-filter>
         </activity>
+
+        <!-- Resposta do instalador do Android -->
+        <receiver android:name=".data.RespostaInstalador" android:exported="false" />
 
         <!-- Arquivos temporários para compartilhar APKs -->
         <provider

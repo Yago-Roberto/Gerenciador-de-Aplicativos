@@ -85,9 +85,9 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -camera-back none
           script: |
             ./gradlew :app:connectedDebugAndroidTest -PsemR8 --console=plain -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true 2>&1 | tee aparelho.log
-            mkdir -p prints && adb pull /sdcard/Android/data/com.apps.is2gothic.debug/files/prints prints || true
+            mkdir -p prints && adb pull /sdcard/Android/data/com.apps.yrrc.debug/files/prints prints || true
             adb logcat -d -v brief > prints/logcat-completo.txt || true
-            grep -iE "AndroidRuntime|FATAL|is2gothic" prints/logcat-completo.txt | tail -400 > prints/logcat.txt || true
+            grep -iE "AndroidRuntime|FATAL|com.apps.yrrc" prints/logcat-completo.txt | tail -400 > prints/logcat.txt || true
             grep -q "BUILD SUCCESSFUL" aparelho.log
 
       - name: Resumo dos testes
