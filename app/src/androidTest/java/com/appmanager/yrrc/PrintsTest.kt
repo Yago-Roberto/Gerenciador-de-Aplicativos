@@ -76,7 +76,7 @@ class PrintsTest {
                 cena.onActivity { it.vm.abrir(tela) }
                 print("${nome}_$tema", 3000)
             }
-            cena.onActivity { a -> a.vm.analisar(Uri.fromFile(File(ctx.applicationInfo.sourceDir))) }
+            cena.onActivity { a -> a.vm.abrir(Tela.Arquivo); a.vm.analisar(Uri.fromFile(File(ctx.applicationInfo.sourceDir))) }
             print("arquivo_$tema", 4000)
             cena.onActivity { a -> a.vm.abrir(Tela.Ajustes) }
             print("ajustes_$tema")
