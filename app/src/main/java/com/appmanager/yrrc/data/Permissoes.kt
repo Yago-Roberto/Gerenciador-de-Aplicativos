@@ -97,7 +97,8 @@ object Permissoes {
 
     /** Estado de um acesso especial. Quando a pessoa nunca mexeu nele, vale o que o sistema deu na instalação. */
     private fun liberado(ctx: Context, permissao: String, uid: Int, pacote: String, dada: Boolean): Boolean {
-        val op = AppOpsManager.permissionToOp(permissao) ?: return dada
+        // O Android 12 não informa o controle do acesso a uso
+        val op = AppOpsManager.permissionToOp(permissao) ?: AppOpsManager.OPSTR_GET_USAGE_STATS.takeIf { permissao == Especial.VerUso.permissao } ?: return dada
         val modo = runCatching { ctx.getSystemService(AppOpsManager::class.java).unsafeCheckOpNoThrow(op, uid, pacote) }.getOrNull() ?: return dada
         return when (modo) {
             AppOpsManager.MODE_ALLOWED, AppOpsManager.MODE_FOREGROUND -> true

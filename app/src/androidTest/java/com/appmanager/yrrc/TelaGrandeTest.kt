@@ -31,8 +31,8 @@ class TelaGrandeTest {
 
     private fun shell(cmd: String) = inst.uiAutomation.executeShellCommand(cmd).close()
 
-    /** Tamanho em dp, com a densidade fixa em 320. */
-    private fun tela(largura: Int, altura: Int) { shell("wm density 320"); shell("wm size ${largura * 2}x${altura * 2}"); Thread.sleep(2500) }
+    /** Tamanho em dp, com a densidade fixa em 240: o Android 12 só aceita até o dobro da largura do aparelho. */
+    private fun tela(largura: Int, altura: Int) { shell("wm density 240"); shell("wm size ${largura * 3 / 2}x${altura * 3 / 2}"); Thread.sleep(2500) }
 
     @After fun volta() { shell("wm size reset"); shell("wm density reset"); shell("settings put global animator_duration_scale 1"); Thread.sleep(2000) }
 
