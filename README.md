@@ -1,10 +1,10 @@
-# Apps
+# Gerenciador de Aplicativos
 
 ![Licença GPL 3.0](https://img.shields.io/badge/licen%C3%A7a-GPL%203.0-blue)
 ![Android 12+](https://img.shields.io/badge/Android-12%2B-3DDC84)
 ![Kotlin e Jetpack Compose](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF)
 
-Gerenciador de pacotes para Android: mostra o que cada app instalado tem por dentro, o que ele pode fazer e quanto ocupa.
+App para Android que mostra o que cada app instalado tem por dentro, o que ele pode fazer e quanto ocupa.
 Visual inspirado na One UI e cores dinâmicas do sistema, sem root, Shizuku ou ADB, sem anúncios e sem acesso à internet.
 Projeto independente: veja o [aviso legal](#aviso-legal).
 
@@ -84,11 +84,11 @@ A CI também roda os testes em emuladores com o Android 12 e o 15, com prints no
 
 ## Estrutura
 
-- `app/src/main/java/com/apps/yrrc/data/`: leitura dos pacotes, do manifesto, dos certificados, das permissões, do uso e
+- `app/src/main/java/com/appmanager/yrrc/data/`: leitura dos pacotes, do manifesto, dos certificados, das permissões, do uso e
   da memória; análise e instalação de arquivos.
-- `app/src/main/java/com/apps/yrrc/ui/`: telas em Compose; `Arranjo.kt` escolhe a arrumação pelo tamanho e pela dobra da
+- `app/src/main/java/com/appmanager/yrrc/ui/`: telas em Compose; `Arranjo.kt` escolhe a arrumação pelo tamanho e pela dobra da
   tela; `ui/common/` tem os componentes no estilo One UI.
-- `scripts/icones.py`: gera os ícones da interface.
+- `scripts/icones.py`: gera os ícones da interface; `scripts/icone_app.py`, o ícone do app.
 
 ## Aviso legal
 

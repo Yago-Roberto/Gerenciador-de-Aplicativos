@@ -6,13 +6,13 @@ plugins {
 }
 
 android {
-    namespace = "com.apps.yrrc"
+    namespace = "com.appmanager.yrrc"
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
     }
 
     defaultConfig {
-        applicationId = "com.apps.yrrc"
+        applicationId = "com.appmanager.yrrc"
         minSdk = 31
         targetSdk = 37
         versionCode = 100

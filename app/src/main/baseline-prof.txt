@@ -1,0 +1,3 @@
+# Compila antes o código do próprio app: sem isto as primeiras rolagens rodam interpretadas e engasgam
+HSPLcom/appmanager/yrrc/**->**(**)**
+Lcom/appmanager/yrrc/**;

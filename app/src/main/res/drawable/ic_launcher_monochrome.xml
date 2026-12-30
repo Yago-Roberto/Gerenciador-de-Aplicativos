@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Ícone do app: desenho próprio, gerado por scripts/icone_app.py -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FF000000" android:pathData="M40,34h8a6,6 0 0 1 6,6v8a6,6 0 0 1 -6,6h-8a6,6 0 0 1 -6,-6v-8a6,6 0 0 1 6,-6z" />
-    <path android:fillColor="#FF000000" android:pathData="M40,58h8a6,6 0 0 1 6,6v8a6,6 0 0 1 -6,6h-8a6,6 0 0 1 -6,-6v-8a6,6 0 0 1 6,-6z" />
-    <path android:fillColor="#FF000000" android:pathData="M64,58h8a6,6 0 0 1 6,6v8a6,6 0 0 1 -6,6h-8a6,6 0 0 1 -6,-6v-8a6,6 0 0 1 6,-6z" />
-    <path android:fillColor="#FF000000" android:fillAlpha="0.7" android:pathData="M68,32a12,12 0 1 1 0,24a12,12 0 0 1 0,-24z" />
+    <path android:fillType="evenOdd" android:pathData="M33.74,41.93 Q34.48,40.66 35.95,39.81 L51.05,31.19 Q54,29.5 56.95,31.19 L72.05,39.81 Q73.52,40.66 74.26,41.93 L54,53.5 Z M61.77,33.94 L67.23,37.06 L46.23,49.06 L40.77,45.94 Z" android:fillColor="#FF000000" />
+    <path android:fillType="evenOdd" android:pathData="M33.74,41.93 L54,53.5 L54,77.66 Q52.52,77.66 51.05,76.81 L35.95,68.19 Q33,66.5 33,63.1 L33,44.9 Q33,43.2 33.74,41.93 Z M40.77,45.94 L46.23,49.06 L46.23,61.56 L43.5,56.6 L40.77,58.44 Z" android:fillColor="#B3000000" />
+    <path android:fillType="evenOdd" android:pathData="M74.26,41.93 Q75,43.2 75,44.9 L75,63.1 Q75,66.5 72.05,68.19 L56.95,76.81 Q55.48,77.66 54,77.66 L54,53.5 Z" android:fillColor="#73000000" />
 </vector>

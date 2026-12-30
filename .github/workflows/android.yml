@@ -56,7 +56,7 @@ jobs:
           rm -f "$ASSINATURA_ARQUIVO"
           [ "$s" = 0 ] || exit "$s"
           v=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts)
-          mkdir -p saida && cp app/build/outputs/apk/release/app-release.apk "saida/Apps-$v.apk"
+          mkdir -p saida && cp app/build/outputs/apk/release/app-release.apk "saida/GerenciadorDeAplicativos-$v.apk"
           bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           cert=$("$bt/apksigner" verify --print-certs saida/*.apk | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)
           echo "::notice title=Certificado do APK::SHA-256 $cert"
@@ -76,14 +76,14 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: Apps-debug-apk
+          name: GerenciadorDeAplicativos-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 7
 
       - uses: actions/upload-artifact@v4
         if: success() && hashFiles('saida/*.apk') != ''
         with:
-          name: Apps-release-apk
+          name: GerenciadorDeAplicativos-release-apk
           path: saida/*.apk
           retention-days: 90
 
@@ -135,9 +135,9 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -camera-back none
           script: |
             ./gradlew :app:connectedDebugAndroidTest -PsemR8 --console=plain -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true 2>&1 | tee aparelho.log
-            mkdir -p prints && adb pull /sdcard/Android/data/com.apps.yrrc.debug/files/prints prints || true
+            mkdir -p prints && adb pull /sdcard/Android/data/com.appmanager.yrrc.debug/files/prints prints || true
             adb logcat -d -v brief > prints/logcat-completo.txt || true
-            grep -iE "AndroidRuntime|FATAL|com.apps.yrrc" prints/logcat-completo.txt | tail -400 > prints/logcat.txt || true
+            grep -iE "AndroidRuntime|FATAL|com.appmanager.yrrc" prints/logcat-completo.txt | tail -400 > prints/logcat.txt || true
             grep -q "BUILD SUCCESSFUL" aparelho.log
 
       - name: Resumo dos testes
