@@ -4,6 +4,7 @@ package com.apps.yrrc
 
 import android.content.Intent
 import android.graphics.Bitmap
+import android.net.Uri
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -71,7 +72,13 @@ class PrintsTest {
             print("detalhes_sistema_$tema")
             cena.onActivity { a -> a.vm.pilha.retainAll(listOf(Tela.Inicio)); a.vm.aba = 1 }
             print("ferramentas_$tema")
-            cena.onActivity { it.vm.aba = 2 }
+            for ((nome, tela) in listOf("painel" to Tela.Painel, "permissao" to Tela.NoPainel("Localizacao"), "memoria" to Tela.Memoria, "uso" to Tela.Uso, "estatisticas" to Tela.Estatisticas)) {
+                cena.onActivity { it.vm.abrir(tela) }
+                print("${nome}_$tema", 3000)
+            }
+            cena.onActivity { a -> a.vm.analisar(Uri.fromFile(File(ctx.applicationInfo.sourceDir))) }
+            print("arquivo_$tema", 4000)
+            cena.onActivity { a -> a.vm.pilha.retainAll(listOf(Tela.Inicio)); a.vm.aba = 2 }
             print("ajustes_$tema")
             cena.onActivity { it.vm.aba = 0; it.vm.ir(Tela.Pesquisa) }
             Thread.sleep(800)

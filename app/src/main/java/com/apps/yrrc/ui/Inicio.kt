@@ -102,7 +102,7 @@ private val ABAS = listOf(ItemBarra(G.Pontos, "Apps"), ItemBarra(G.Ferramentas, 
 fun Trilho(vm: AppsVM) {
     val cs = MaterialTheme.colorScheme
     Column(
-        Modifier.width(TRILHO).fillMaxHeight().statusBarsPadding().navigationBarsPadding().padding(horizontal = 6.dp),
+        Modifier.width(TRILHO).fillMaxHeight().statusBarsPadding().navigationBarsPadding().padding(horizontal = 2.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
     ) {
         ABAS.forEachIndexed { i, x ->

@@ -101,7 +101,7 @@ import androidx.compose.ui.window.DialogProperties
  */
 @Composable
 fun margemLateral(): Dp {
-    LocalParte.current?.let { return if (it.largura >= 700.dp) it.largura * 0.07f else 0.dp }
+    LocalParte.current?.let { return if (it.largura >= 700.dp && !it.embaixo) it.largura * 0.07f else 0.dp }
     val w = with(LocalDensity.current) { tamanhoJanela().width.toDp() }
     return when { w >= 960.dp -> w * 0.125f; w >= 600.dp -> w * 0.05f; else -> 0.dp }
 }
@@ -303,6 +303,9 @@ fun Abas(nomes: List<String>, escolhida: Int, modifier: Modifier = Modifier, aoT
     }
 }
 
+/** Letra que diminui antes de um rótulo curto ser cortado, com a fonte do sistema aumentada. */
+fun encolhe(maximo: Int) = TextAutoSize.StepBased(9.sp, maximo.sp, 0.5.sp)
+
 /** Ícone com rótulo das barras em pílula. Selecionado, ganha o destaque leve. [texto] entra no lugar do ícone. */
 @Composable
 fun ItemPilula(g: G, rotulo: String, sel: Boolean, cor: Color, modifier: Modifier, toque: Modifier, destaque: Boolean = sel, texto: String? = null) {
@@ -315,7 +318,7 @@ fun ItemPilula(g: G, rotulo: String, sel: Boolean, cor: Color, modifier: Modifie
         else Box(Modifier.height(24.dp), contentAlignment = Alignment.Center) { Text(texto, color = cor, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1) }
         Spacer(Modifier.height(3.dp))
         // Fontes mais largas ou aumentadas no sistema: a letra diminui antes de o nome ser cortado
-        Text(rotulo, color = cor, autoSize = TextAutoSize.StepBased(8.sp, 11.5.sp, 0.5.sp), fontWeight = if (sel) FontWeight.SemiBold else FontWeight.Medium,
+        Text(rotulo, Modifier.padding(horizontal = 9.dp), color = cor, autoSize = TextAutoSize.StepBased(8.sp, 11.5.sp, 0.5.sp), fontWeight = if (sel) FontWeight.SemiBold else FontWeight.Medium,
             maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
     }
 }

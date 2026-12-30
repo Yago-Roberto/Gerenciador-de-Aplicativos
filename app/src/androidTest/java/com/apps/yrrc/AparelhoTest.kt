@@ -2,15 +2,28 @@
 // Copyright (C) 2026 Yago Roberto Reis Costa
 package com.apps.yrrc
 
+import android.net.Uri
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.apps.yrrc.data.Analise
+import com.apps.yrrc.data.ArquivoInvalido
 import com.apps.yrrc.data.Certificados
 import com.apps.yrrc.data.Manifesto
+import com.apps.yrrc.data.Memoria
 import com.apps.yrrc.data.Pacotes
+import com.apps.yrrc.data.Permissoes
+import com.apps.yrrc.data.Uso
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.io.File
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
 
 /** Leitura de verdade no emulador: lista, manifesto, permissões, componentes e certificado. */
 @RunWith(AndroidJUnit4::class)
@@ -51,5 +64,52 @@ class AparelhoTest {
         val c = Certificados.de(ctx, ctx.packageName)
         assertTrue(c.isNotEmpty())
         assertTrue(c[0].sha256.length == 64)
+    }
+
+    @Test fun analisaUmApk() = runBlocking {
+        val eu = Pacotes.um(ctx, ctx.packageName)!!
+        val a = Analise.ler(ctx, Uri.fromFile(File(eu.apk)))
+        assertEquals(ctx.packageName, a.app.pacote)
+        assertTrue(a.mesmaVersao)
+        assertEquals(true, a.mesmaChave)
+        assertNull(a.recusa)
+        assertTrue("A mesma versão não pede nada de novo", a.novas.isEmpty())
+        assertEquals(1, a.arquivos.size)
+        Analise.limpar(ctx)
+    }
+
+    @Test fun analisaUmPacoteComApkDentro() = runBlocking {
+        val eu = Pacotes.um(ctx, ctx.packageName)!!
+        val pacote = File(ctx.cacheDir, "teste.apks")
+        ZipOutputStream(pacote.outputStream()).use { z -> z.putNextEntry(ZipEntry("base.apk")); File(eu.apk).inputStream().use { it.copyTo(z) }; z.closeEntry() }
+        val a = Analise.ler(ctx, Uri.fromFile(pacote))
+        assertEquals(ctx.packageName, a.app.pacote)
+        assertEquals(0, a.deFora)
+        assertNull(a.recusa)
+        pacote.delete(); Analise.limpar(ctx)
+    }
+
+    @Test fun recusaUmArquivoQualquer() = runBlocking {
+        val f = File(ctx.cacheDir, "foto.apk").apply { writeText("não é um zip") }
+        val erro = runCatching { Analise.ler(ctx, Uri.fromFile(f)) }.exceptionOrNull()
+        assertTrue("$erro", erro is ArquivoInvalido)
+        f.delete(); Unit
+    }
+
+    @Test fun ferramentasLeemOAparelho() {
+        InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("appops set ${ctx.packageName} GET_USAGE_STATS allow").close()
+        val fim = System.currentTimeMillis() + 10_000
+        while (!Uso.liberado(ctx) && System.currentTimeMillis() < fim) Thread.sleep(200)
+        assertTrue("O acesso a uso não foi liberado", Uso.liberado(ctx))
+        val m = Memoria.ler(ctx, listOf(ctx.packageName))
+        assertTrue(m.disco.total > 0 && m.disco.livre in 1 until m.disco.total)
+        assertNotNull("Com o acesso liberado, o espaço vem dividido", m.disco.partes)
+        assertTrue(m.ramUsada in 1 until m.ramTotal)
+        assertTrue(m.apps.getValue(ctx.packageName).app > 0)
+        assertNotNull(Uso.semana(ctx))
+        assertNotNull(Uso.internet(ctx))
+        val painel = Permissoes.painel(ctx)
+        assertTrue("Nenhum app pede câmera", painel.grupos.values.any { it.isNotEmpty() })
+        assertTrue("O próprio app tem acesso a uso", painel.especiais.values.flatten().any { it.pacote == ctx.packageName && it.permitido })
     }
 }

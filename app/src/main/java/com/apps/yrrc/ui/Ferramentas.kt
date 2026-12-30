@@ -89,7 +89,7 @@ private class Ferramenta(val g: G, val nome: String, val apoio: String, val tela
 
 private val FERRAMENTAS = listOf(
     Ferramenta(G.Escudo, "Permissões", "Quais apps usam câmera, local e outras", Tela.Painel),
-    Ferramenta(G.Memoria, "Memória", "O que ocupa o armazenamento e a RAM", Tela.Memoria),
+    Ferramenta(G.Memoria, "Memória", "O que ocupa o espaço e a RAM", Tela.Memoria),
     Ferramenta(G.Relogio, "Uso dos apps", "Tempo de tela e internet de cada app", Tela.Uso),
     Ferramenta(G.Barras, "Estatísticas", "Apps por versão, origem e tipo", Tela.Estatisticas),
     Ferramenta(G.Instalar, "Analisar e instalar", "APK, APKS, APKM e XAPK", Tela.Arquivo),
@@ -176,7 +176,7 @@ fun LinhaSimples(pacote: String, nome: String, apoio: String, aoTocar: () -> Uni
         Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f)) {
             Text(nome, fontSize = 16.sp, color = cs.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(apoio, fontSize = 13.sp, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(apoio, fontSize = 13.sp, color = cs.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         Glyph(G.ChevronRight, cs.onSurfaceVariant, size = 20.dp)
     }
@@ -297,12 +297,12 @@ fun TelaPainel(vm: AppsVM) {
     TelaDupla(vm, "Permissões", quantos(vm, mostra.size), { EscolherApps(vm) }, resumo = {
         if (pedidas.isNotEmpty()) {
             item { RotuloSecao("Pedidas durante o uso") }
-            itensCartao(pedidas, { it.chave }) { a -> LinhaAssunto(a) { vm.ir(Tela.NoPainel(a.chave)) } }
+            itensCartao(pedidas, { it.chave }, 74.dp) { a -> LinhaAssunto(a) { vm.ir(Tela.NoPainel(a.chave)) } }
         }
     }, lista = {
         if (especiais.isNotEmpty()) {
             item { RotuloSecao("Acesso especial") }
-            itensCartao(especiais, { it.chave }) { a -> LinhaAssunto(a) { vm.ir(Tela.NoPainel(a.chave)) } }
+            itensCartao(especiais, { it.chave }, 74.dp) { a -> LinhaAssunto(a) { vm.ir(Tela.NoPainel(a.chave)) } }
         }
     })
 }
@@ -353,7 +353,7 @@ fun TelaNoPainel(vm: AppsVM, chave: String) {
         if (painel != null && lista.isEmpty()) item {
             Vazio(G.Escudo, if (negados) "Nenhum app negado" else "Nenhum app com acesso", "Os apps que pedem e a sua resposta aparecem aqui.")
         }
-        itensCartao(lista, { it.first.pacote }) { (a, x) ->
+        itensCartao(lista, { it.first.pacote }, 74.dp) { (a, x) ->
             val visto = ultima[a.pacote]?.let { "Aberto por último: ${quando(it)}" } ?: a.pacote
             LinhaSimples(a.pacote, a.nome, if (x.sempre) "O tempo todo · $visto" else visto) { mudarAcesso(ctx, especial, a.pacote) }
         }
@@ -394,8 +394,10 @@ fun TelaEstatisticas(vm: AppsVM) {
             else -> Estatisticas.porNome(apps) { if (it.splits == 0) "APK único" else "Dividido em partes" }
         }
     }
-    val aberta = fatias.getOrNull(escolhida)
     val doisLados = larguraDaTela() >= 700.dp
+    // Com espaço para a lista ao lado, ela já começa com a maior barra
+    val atual = if (escolhida < 0 && doisLados) fatias.indices.maxByOrNull { fatias[it].apps.size } ?: -1 else escolhida
+    val aberta = fatias.getOrNull(atual)
     TelaDupla(vm, "Estatísticas", quantos(vm, apps.size), { EscolherApps(vm) }, resumo = {
         item {
             LazyRow(Modifier.padding(top = 2.dp, bottom = 10.dp), contentPadding = PaddingValues(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -406,7 +408,7 @@ fun TelaEstatisticas(vm: AppsVM) {
             val maior = fatias.maxOf { it.apps.size }
             Cartao {
                 Column(Modifier.padding(vertical = 8.dp)) {
-                    fatias.forEachIndexed { i, f -> LinhaFatia(f, maior, escolhida == i, escolhida >= 0 && escolhida != i) { escolhida = if (escolhida == i) -1 else i } }
+                    fatias.forEachIndexed { i, f -> LinhaFatia(f, maior, atual == i, atual >= 0 && atual != i) { escolhida = if (escolhida == i) -1 else i } }
                 }
             }
         }
@@ -414,7 +416,7 @@ fun TelaEstatisticas(vm: AppsVM) {
         if (aberta == null) { if (fatias.isNotEmpty()) item { Nota("Toque numa barra para ver os apps dela.") } }
         else {
             item { RotuloSecao("${aberta.rotulo}: ${contagem(aberta.apps.size, "app", "apps")}", if (doisLados) Modifier else Modifier.padding(top = 4.dp)) }
-            itensCartao(aberta.apps.sortedWith { x, y -> vm.comparar(x.nome, y.nome) }, { it.pacote }) { a ->
+            itensCartao(aberta.apps.sortedWith { x, y -> vm.comparar(x.nome, y.nome) }, { it.pacote }, 74.dp) { a ->
                 LinhaSimples(a.pacote, a.nome, when (divisao) {
                     0 -> "Feito para o Android ${android(a.alvo)}"
                     1 -> "Pede o Android ${android(a.minimo)} ou mais"

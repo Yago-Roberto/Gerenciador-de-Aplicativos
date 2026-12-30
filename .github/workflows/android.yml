@@ -3,6 +3,8 @@ name: android
 on:
   push:
     branches: [main]
+  release:
+    types: [published]
   pull_request:
   workflow_dispatch:
 
@@ -10,6 +12,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      TEM_CHAVE: ${{ secrets.ASSINATURA_BASE64 != '' && 'sim' || 'nao' }}
     steps:
       - uses: actions/checkout@v5
 
@@ -20,7 +26,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v5
 
-      - name: Testes do manifesto e do certificado
+      - name: Testes de unidade
         run: ./gradlew :app:testDebugUnitTest --console=plain 2>&1 | tee apk.log; exit ${PIPESTATUS[0]}
 
       - name: APK de debug
@@ -35,14 +41,37 @@ jobs:
           "$aapt2" dump permissions "$f" | tee permissoes.txt
           if grep -q "android.permission.INTERNET" permissoes.txt; then echo "::error title=Permissões::O APK pede acesso à internet"; exit 1; fi
 
+      # APK de release com a chave fixa. Só roda quando os secrets da assinatura existem no repositório.
+      - name: APK de release assinado
+        if: ${{ env.TEM_CHAVE == 'sim' }}
+        env:
+          ASSINATURA_ARQUIVO: ${{ runner.temp }}/release.jks
+          ASSINATURA_SENHA: ${{ secrets.ASSINATURA_SENHA }}
+          ASSINATURA_ALIAS: ${{ secrets.ASSINATURA_ALIAS }}
+          ASSINATURA_SENHA_CHAVE: ${{ secrets.ASSINATURA_SENHA_CHAVE }}
+          ASSINATURA_BASE64: ${{ secrets.ASSINATURA_BASE64 }}
+        run: |
+          echo "$ASSINATURA_BASE64" | base64 -d > "$ASSINATURA_ARQUIVO"
+          ./gradlew :app:assembleRelease --console=plain 2>&1 | tee release.log; s=${PIPESTATUS[0]}
+          rm -f "$ASSINATURA_ARQUIVO"
+          [ "$s" = 0 ] || exit "$s"
+          v=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts)
+          mkdir -p saida && cp app/build/outputs/apk/release/app-release.apk "saida/Apps-$v.apk"
+          bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          cert=$("$bt/apksigner" verify --print-certs saida/*.apk | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)
+          echo "::notice title=Certificado do APK::SHA-256 $cert"
+          "$bt/aapt2" dump permissions saida/*.apk | grep -q "android.permission.INTERNET" && { echo "::error title=Permissões::O APK de release pede acesso à internet"; exit 1; } || true
+
       - name: Erros em anotações
         if: failure()
         run: |
-          [ -f apk.log ] || exit 0
-          grep -nE '^e: |error:|What went wrong|Could not|FAILED' apk.log | head -60 | while IFS= read -r line; do
-            echo "::error title=apk.log::${line:0:900}"
+          for f in apk.log release.log; do
+            [ -f "$f" ] || continue
+            grep -nE '^e: |error:|What went wrong|Could not|FAILED' "$f" | head -60 | while IFS= read -r line; do
+              echo "::error title=$f::${line:0:900}"
+            done
+            grep -nA8 'What went wrong' "$f" | head -40 | tr '\n' ' ' | cut -c1-2000 | sed 's/^/::error title=detalhe::/'
           done
-          grep -nA8 'What went wrong' apk.log | head -40 | tr '\n' ' ' | cut -c1-2000 | sed 's/^/::error title=detalhe::/'
 
       - uses: actions/upload-artifact@v4
         if: success()
@@ -51,12 +80,33 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 7
 
+      - uses: actions/upload-artifact@v4
+        if: success() && hashFiles('saida/*.apk') != ''
+        with:
+          name: Apps-release-apk
+          path: saida/*.apk
+          retention-days: 90
+
+      # Ao publicar uma versão na aba Releases, o APK assinado é anexado a ela.
+      - name: APK na versão do GitHub
+        if: success() && github.event_name == 'release' && hashFiles('saida/*.apk') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSAO: ${{ github.event.release.tag_name }}
+        run: gh release upload "$VERSAO" saida/*.apk --clobber
+
   aparelho:
     needs: build
+    if: github.event_name != 'release'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
       contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        # O mais antigo que o app aceita e o dos prints
+        api: [31, 35]
     steps:
       - uses: actions/checkout@v5
 
@@ -76,7 +126,7 @@ jobs:
       - name: Testes no emulador e prints
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
+          api-level: ${{ matrix.api }}
           arch: x86_64
           target: google_apis
           profile: pixel_7
@@ -93,9 +143,10 @@ jobs:
       - name: Resumo dos testes
         if: always()
         run: |
-          for f in $(find app/build/outputs/androidTest-results -name 'TEST-*.xml' 2>/dev/null); do
+          # o nome do arquivo tem espaço ("TEST-test(AVD) - 15.xml"), por isso o find com -print0
+          find app/build/outputs/androidTest-results -name 'TEST-*.xml' -print0 2>/dev/null | while IFS= read -r -d '' f; do
             T=$(grep -o 'tests="[0-9]*"' "$f" | head -1); F=$(grep -o 'failures="[0-9]*"' "$f" | head -1)
-            echo "::notice title=Testes no aparelho::$T $F"
+            echo "::notice title=Testes na API ${{ matrix.api }}::$T $F"
             grep -A3 '<failure' "$f" | head -40 | tr '\n' ' ' | cut -c1-2500 | sed 's/^/::error title=falha::/'
           done
           [ -f aparelho.log ] && grep -nE '^e: |What went wrong|FAILED' aparelho.log | head -20 | while IFS= read -r l; do echo "::error title=log::${l:0:800}"; done || true
@@ -103,14 +154,14 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: prints-do-emulador
+          name: prints-do-emulador-${{ matrix.api }}
           path: |
             prints/
             app/build/outputs/androidTest-results/
           retention-days: 7
 
       - name: Guarda os prints no branch prints-ci
-        if: always() && github.event_name != 'pull_request'
+        if: always() && github.event_name != 'pull_request' && matrix.api == 35
         run: |
           mkdir -p /tmp/p
           d=$(find prints -name '*.png' -printf '%h\n' | head -1)

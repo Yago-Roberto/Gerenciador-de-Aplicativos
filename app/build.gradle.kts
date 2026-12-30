@@ -20,6 +20,21 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // Chave fixa do release: o CI monta o arquivo a partir dos secrets ASSINATURA_* do GitHub (ver o README).
+    // Sem eles, o APK de release sai sem assinatura.
+    val chave = System.getenv("ASSINATURA_ARQUIVO")?.let { file(it) }?.takeIf { it.exists() }
+    signingConfigs {
+        if (chave != null) {
+            create("release") {
+                storeFile = chave
+                storePassword = System.getenv("ASSINATURA_SENHA")
+                keyAlias = System.getenv("ASSINATURA_ALIAS")
+                // o CI passa a variável vazia quando o secret não existe; aí vale a senha do arquivo
+                keyPassword = System.getenv("ASSINATURA_SENHA_CHAVE")?.takeIf { it.isNotEmpty() } ?: System.getenv("ASSINATURA_SENHA")
+            }
+        }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
@@ -34,6 +49,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            if (chave != null) signingConfig = signingConfigs.getByName("release")
         }
     }
 

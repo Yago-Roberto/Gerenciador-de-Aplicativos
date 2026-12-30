@@ -8,7 +8,7 @@ enum class G {
     Search, More, Back, Seta, Close, Check, Share, Trash, Info, Alerta, ChevronRight, ChevronDown, Ordenar, Copiar,
     Salvar, Pontos, Ferramentas, Ajustes, Lista, Grade, Relogio, Arquivo, Abrir, Extrair, Instalar, Escudo,
     Camadas, Chave, Codigo, Memoria, Barras, Local, Camera, Microfone, Pessoa, Foto, Nota, Agenda, Telefone,
-    Mensagem, Sino, Ondas, Coracao, Raio, Pasta, Alarme, Acessibilidade
+    Mensagem, Sino, Ondas, Coracao, Raio, Pasta, Acessibilidade
 }
 
 /** Um traço do ícone, na grade de 24. Espessura zero quer dizer forma preenchida. */
@@ -243,12 +243,6 @@ internal object Desenhos {
         )
         G.Pasta -> listOf(
             Traco("M3.75,7.5 A2.25,2.25 0 0 1 6,5.25 H9.1 L11.35,7.5 H18 A2.25,2.25 0 0 1 20.25,9.75 V16.5 A2.25,2.25 0 0 1 18,18.75 H6 A2.25,2.25 0 0 1 3.75,16.5 Z", 1.6f),
-        )
-        G.Alarme -> listOf(
-            Traco("M5.25,13 A6.75,6.75 0 1 0 18.75,13 A6.75,6.75 0 1 0 5.25,13 Z", 1.6f),
-            Traco("M12,9.5 V13 L14.25,14.5", 1.6f),
-            Traco("M4,7 L6.75,4.5", 1.6f),
-            Traco("M20,7 L17.25,4.5", 1.6f),
         )
         G.Acessibilidade -> listOf(
             Traco("M3.5,12 A8.5,8.5 0 1 0 20.5,12 A8.5,8.5 0 1 0 3.5,12 Z", 1.6f),

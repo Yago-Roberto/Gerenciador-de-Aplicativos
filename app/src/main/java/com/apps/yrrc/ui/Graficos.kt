@@ -26,7 +26,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -34,7 +33,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -119,16 +117,16 @@ fun LinhaMedida(pacote: String?, nome: String, valor: String, parte: Float?, apo
 }
 
 /** Uma coluna do gráfico dos dias: o valor, o nome curto de baixo e o que o leitor de tela fala. */
-class Coluna(val valor: Long, val rotulo: String, val texto: String, val fala: String)
+class Coluna(val valor: Long, val rotulo: String, val fala: String)
 
-/** Colunas dos dias, com a escolhida em destaque e o valor dela em cima. Tocar em qualquer altura da coluna escolhe o dia. */
+/** Colunas dos dias, com a escolhida em destaque; o valor dela fica no título do bloco. Tocar em qualquer altura da coluna escolhe o dia. */
 @Composable
 fun Colunas(colunas: List<Coluna>, escolhida: Int, modifier: Modifier = Modifier, aoTocar: (Int) -> Unit) {
     val cs = MaterialTheme.colorScheme
     val c = coresGrafico()
     val maior = colunas.maxOf { it.valor }.coerceAtLeast(1)
     Column(modifier.fillMaxWidth()) {
-        Row(Modifier.fillMaxWidth().height(150.dp)) {
+        Row(Modifier.fillMaxWidth().height(124.dp)) {
             colunas.forEachIndexed { i, x ->
                 val sel = i == escolhida
                 Column(
@@ -136,10 +134,6 @@ fun Colunas(colunas: List<Coluna>, escolhida: Int, modifier: Modifier = Modifier
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Bottom,
                 ) {
                     val parte = x.valor.toFloat() / maior
-                    // O valor pode ser mais largo que a coluna: sai pelos lados em vez de quebrar
-                    Box(Modifier.height(24.dp), contentAlignment = Alignment.BottomCenter) {
-                        if (sel) Text(x.texto, Modifier.padding(bottom = 5.dp).larguraLivre(i, colunas.size).clearAndSetSemantics {}, fontSize = 13.sp, fontWeight = FontWeight.Medium, color = cs.onBackground, maxLines = 1, softWrap = false)
-                    }
                     if (x.valor > 0) Box(Modifier.width(22.dp).height((124.dp * parte).coerceAtLeast(3.dp)).background(if (sel) c.azul else c.apagado, RoundedCornerShape(topStart = 5.dp, topEnd = 5.dp)))
                 }
             }
@@ -152,12 +146,4 @@ fun Colunas(colunas: List<Coluna>, escolhida: Int, modifier: Modifier = Modifier
             }
         }
     }
-}
-
-/** Deixa o texto passar da largura da coluna, puxado para dentro nas colunas das pontas. */
-private fun Modifier.larguraLivre(i: Int, n: Int) = layout { m, c ->
-    val p = m.measure(c.copy(minWidth = 0, maxWidth = Constraints.Infinity))
-    val larg = minOf(p.width, c.maxWidth)
-    val sobra = p.width - larg
-    layout(larg, p.height) { p.place(when (i) { 0 -> 0; n - 1 -> -sobra; else -> -sobra / 2 }, 0) }
 }

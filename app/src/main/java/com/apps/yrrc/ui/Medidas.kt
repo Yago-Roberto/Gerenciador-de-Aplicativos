@@ -6,7 +6,7 @@ import android.app.usage.NetworkStats
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -81,8 +81,9 @@ fun TelaMemoria(vm: AppsVM) {
             item {
                 Cartao(Modifier.padding(top = 12.dp, bottom = 12.dp)) {
                     Column(Modifier.padding(horizontal = 20.dp, vertical = 16.dp)) {
-                        Row(Modifier.fillMaxWidth()) {
-                            Text("Memória RAM", Modifier.weight(1f), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = cs.primary)
+                        // Com a letra grande o valor desce para a linha de baixo
+                        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text("Memória RAM", Modifier.padding(end = 12.dp), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = cs.primary)
                             Text("${tamanho(ctx, m.ramUsada)} de ${tamanho(ctx, m.ramTotal)} em uso", fontSize = 13.5.sp, color = cs.onSurfaceVariant)
                         }
                         Spacer(Modifier.height(11.dp))
@@ -111,7 +112,7 @@ fun TelaMemoria(vm: AppsVM) {
             }
             else -> {
                 if (parados.isEmpty()) item { Vazio(G.Check, "Nenhum app parado", "Você abriu todos os seus apps nos últimos 30 dias.") }
-                itensCartao(parados, { it.first.pacote }, 74.dp) { (a, u) ->
+                itensCartao(parados, { it.first.pacote }, 72.dp) { (a, u) ->
                     LinhaMedida(a.pacote, a.nome, tamanho(ctx, m.apps[a.pacote]?.total ?: a.tamanho), null, if (u == null) "Sem registro de uso no último ano" else "Aberto por último: ${dataCurta(u)}") { vm.ir(Tela.Detalhes(a.pacote)) }
                 }
             }
@@ -124,7 +125,7 @@ private const val MOSTRA = 60
 
 private fun LazyListScope.medidas(lista: List<Pair<App, Long>>, valor: (Long) -> String, aoTocar: (App) -> Unit) {
     val maior = lista.firstOrNull()?.second?.coerceAtLeast(1) ?: return
-    itensCartao(lista, { it.first.pacote }, 74.dp) { (a, v) -> LinhaMedida(a.pacote, a.nome, valor(v), v.toFloat() / maior) { aoTocar(a) } }
+    itensCartao(lista, { it.first.pacote }, 72.dp) { (a, v) -> LinhaMedida(a.pacote, a.nome, valor(v), v.toFloat() / maior) { aoTocar(a) } }
 }
 
 /* ---------- tempo de tela e internet ---------- */
@@ -147,10 +148,10 @@ fun TelaUso(vm: AppsVM) {
         if (acesso == false) return@TelaDupla
         if (aba == 0 && semana != null) {
             val doDia = semana.apps.map { (p, t) -> p to t[dia] }.filter { it.second >= 60_000 }.sortedByDescending { it.second }
-            item { RotuloSecao(nomeDoDia(semana.dias[dia], dia)) }
+            item { RotuloSecao("Por app") }
             if (doDia.isEmpty()) item { Vazio(G.Relogio, "Nada neste dia", "O Android guarda o tempo de tela por poucos dias.") }
             val maior = doDia.firstOrNull()?.second ?: 1L
-            itensCartao(doDia, { it.first }, 74.dp) { (p, t) ->
+            itensCartao(doDia, { it.first }, 72.dp) { (p, t) ->
                 val a = vm.app(p)
                 LinhaMedida(p, a?.nome ?: p, duracao(t), t.toFloat() / maior) { if (a != null) vm.ir(Tela.Detalhes(p)) }
             }
@@ -160,7 +161,7 @@ fun TelaUso(vm: AppsVM) {
             item { RotuloSecao("Por app") }
             if (rede.isEmpty()) item { Vazio(G.Ondas, "Nenhum uso de internet", "Nada passou pelo Wi-Fi nem pelos dados móveis nos últimos 7 dias.") }
             val maior = rede.firstOrNull()?.total ?: 1L
-            itensCartao(rede.take(MOSTRA), { it.uid }, 74.dp) { r ->
+            itensCartao(rede.take(MOSTRA), { it.uid }, 72.dp) { r ->
                 val dono = donoDe(vm, r.uid)
                 LinhaMedida(dono.pacote, dono.nome, tamanho(ctx, r.total), r.total.toFloat() / maior) { dono.pacote?.let { vm.ir(Tela.Detalhes(it)) } }
             }
@@ -177,13 +178,17 @@ private fun GraficoDias(s: Semana, dia: Int, aoTocar: (Int) -> Unit) {
         s.dias.indices.map { i ->
             val hoje = i == s.dias.lastIndex
             val t = s.total(i)
-            Coluna(t, if (hoje) "hoje" else curto.format(Date(s.dias[i])).removeSuffix("."), duracao(t), "${nomeDoDia(s.dias[i], i)}: ${duracao(t)}")
+            Coluna(t, if (hoje) "hoje" else curto.format(Date(s.dias[i])).removeSuffix("."), "${nomeDoDia(s.dias[i], i)}: ${duracao(t)}")
         }
     }
     Cartao {
         Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 18.dp, bottom = 14.dp)) {
-            Text("Média de ${duracao(s.media())} por dia", Modifier.padding(horizontal = 4.dp), fontSize = 15.sp, fontWeight = FontWeight.Medium, color = cs.onBackground)
-            Spacer(Modifier.height(12.dp))
+            Column(Modifier.padding(horizontal = 4.dp)) {
+                Text(nomeDoDia(s.dias[dia], dia), fontSize = 14.sp, color = cs.onSurfaceVariant)
+                Text(duracao(s.total(dia)), fontSize = 28.sp, lineHeight = 34.sp, color = cs.onBackground)
+                Text("Média de ${duracao(s.media())} por dia", fontSize = 14.sp, color = cs.onSurfaceVariant)
+            }
+            Spacer(Modifier.height(16.dp))
             Colunas(colunas, dia, aoTocar = aoTocar)
         }
     }

@@ -12,6 +12,7 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import android.text.format.Formatter
+import android.util.Log
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -81,6 +82,7 @@ import com.apps.yrrc.ui.common.Divisoria
 import com.apps.yrrc.ui.common.G
 import com.apps.yrrc.ui.common.Glyph
 import com.apps.yrrc.ui.common.MarcarTudo
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -106,7 +108,10 @@ fun <T : Any> lido(vm: AppsVM, chave: String, vararg depende: Any?, ler: suspend
         @Suppress("UNCHECKED_CAST")
         val v by produceState(vm.guardado[chave] as T?, *depende) {
             dono.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                value = withContext(Dispatchers.IO) { ler(ctx) }.also { if (it == null) vm.guardado.remove(chave) else vm.guardado[chave] = it }
+                // Um serviço do sistema pode falhar neste aparelho; a tela fica sem o dado, mas o app não fecha
+                value = withContext(Dispatchers.IO) {
+                    try { ler(ctx) } catch (e: CancellationException) { throw e } catch (e: Exception) { Log.w("Apps", chave, e); null }
+                }.also { if (it == null) vm.guardado.remove(chave) else vm.guardado[chave] = it }
             }
         }
         v

@@ -37,7 +37,7 @@ enum class Arranjo(val dividido: Boolean) {
 }
 
 /** Largura da coluna de ícones do celular deitado e da mesa. */
-val TRILHO = 84.dp
+val TRILHO = 92.dp
 
 fun arranjo(largura: Dp, altura: Dp, dobra: Dobra?): Arranjo {
     if (dobra != null && dobra.meioAberta && !dobra.vertical && dobra.inicio >= 240.dp && altura - dobra.fim >= 300.dp)

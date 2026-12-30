@@ -61,6 +61,7 @@ import com.apps.yrrc.ui.common.G
 import com.apps.yrrc.ui.common.Glyph
 import com.apps.yrrc.ui.common.LocalParte
 import com.apps.yrrc.ui.common.Menu
+import com.apps.yrrc.ui.common.encolhe
 import com.apps.yrrc.ui.common.margemLateral
 import com.apps.yrrc.ui.common.sombraDoTopo
 import com.apps.yrrc.ui.common.tamanhoJanela
@@ -282,7 +283,7 @@ private fun Acoes(a: App, modifier: Modifier = Modifier) {
                 ) {
                     Glyph(x.g, c, size = 24.dp)
                     Spacer(Modifier.height(6.dp))
-                    Text(x.t, fontSize = 13.sp, color = c, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+                    Text(x.t, autoSize = encolhe(13), fontSize = 13.sp, color = c, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                 }
             }
         }
@@ -337,7 +338,7 @@ private fun RowScope.Redondo(g: G, t: String, n: String?, fundo: Color, frente: 
     ) {
         BolaIcone(g, 52.dp, fundo, if (ativa) frente else apagado)
         Spacer(Modifier.height(8.dp))
-        Text(t, fontSize = 12.5.sp, color = if (ativa) corTexto else apagado, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(t, autoSize = encolhe(12), fontSize = 12.sp, color = if (ativa) corTexto else apagado, maxLines = 1, overflow = TextOverflow.Ellipsis)
         if (n != null) Text(n, fontSize = 12.sp, color = cs.onSurfaceVariant)
     }
 }
