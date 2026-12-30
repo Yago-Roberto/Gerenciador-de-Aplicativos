@@ -236,6 +236,11 @@ fun BotaoIcone(g: G, aoTocar: () -> Unit, modifier: Modifier = Modifier, tint: C
     ) { GlyphVivo(g, tint) }
 }
 
+/** Botão solto no alto da tela, com o fundo redondo de vidro: voltar, fechar, pesquisar e os três pontos. */
+@Composable
+fun BotaoDeVidro(g: G, aoTocar: () -> Unit, descricao: String? = null) =
+    BotaoIcone(g, aoTocar, Modifier.vidro(CircleShape, opacidade = 0.5f), descricao = descricao)
+
 /** Nome falado pelo leitor de tela quando o botão não traz um próprio. */
 fun descricaoPadrao(g: G): String = when (g) {
     G.Search -> "Pesquisar"; G.More -> "Mais opções"; G.Back -> "Voltar"
@@ -383,6 +388,7 @@ fun CabecalhoTitulo(estado: LazyListState) {
  * Barra expansível da One UI. Expandida, mostra o título grande centralizado na área de cima da
  * tela, com os botões logo abaixo dele e a pesquisa presa no canto de cima; ao rolar, título e botões sobem juntos e o título encolhe
  * até a barra recolhida, sem fundo próprio: a lista some aos poucos atrás dela e só os botões são de vidro. Ao soltar no meio, ela trava no estado mais perto.
+ * Nas telas de dentro, com [aoVoltar], a seta e as ações ficam presas no alto, como nos detalhes de um app.
  * Use com [CabecalhoTitulo] como primeiro item da mesma lista.
  */
 @Composable
@@ -399,6 +405,7 @@ fun BarraTopo(titulo: String, apoio: String?, estado: LazyListState, modifier: M
     // A barra que não expande tem lugar para a linha de apoio; a que recolhe ao rolar, não
     val fixa = m.faixa <= 0f && !apoio.isNullOrEmpty()
     val progresso = progressoTitulo(estado)
+    val preso = aoVoltar != null
     val dens = LocalDensity.current
     LaunchedEffect(estado, m.faixa) {
         val faixa = m.faixa
@@ -423,16 +430,13 @@ fun BarraTopo(titulo: String, apoio: String?, estado: LazyListState, modifier: M
                 Modifier.fillMaxWidth().height(ALTURA_BARRA).padding(start = 14.dp, end = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                when {
-                    inicio != null -> inicio()
-                    seta != null -> BotaoIcone(G.Back, seta, descricao = "Voltar")
-                }
+                inicio?.invoke()
                 Spacer(Modifier.weight(1f))
                 // + e ⋮ juntos numa pílula, que ganha fundo de vidro quando a barra recolhe
                 if (acoes != null) Box(contentAlignment = Alignment.Center) {
                     Box(
                         Modifier.matchParentSize()
-                            .graphicsLayer { alpha = ((progresso.value - 0.5f) / 0.45f).coerceIn(0f, 1f) }
+                            .graphicsLayer { alpha = if (preso) 1f else ((progresso.value - 0.5f) / 0.45f).coerceIn(0f, 1f) }
                             .shadow(6.dp, RoundedCornerShape(50), clip = false, ambientColor = Color.Black.copy(alpha = 0.18f),
                                 spotColor = Color.Black.copy(alpha = 0.18f))
                             .vidro(RoundedCornerShape(50), tom = cs.surfaceContainerLowest, opacidade = 0.82f)
@@ -454,8 +458,8 @@ fun BarraTopo(titulo: String, apoio: String?, estado: LazyListState, modifier: M
                 if (fixa) Text(apoio, fontSize = 13.sp, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             // Pesquisa, ou o X da tela aberta ao lado: presa no canto de cima, à direita, sempre de vidro
-            if (fechar != null) BotaoIcone(G.Close, fechar, Modifier.vidro(CircleShape, opacidade = 0.5f), descricao = "Fechar")
-            else if (aoBuscar != null) BotaoIcone(G.Search, aoBuscar, Modifier.vidro(CircleShape, opacidade = 0.5f), descricao = "Pesquisar")
+            Box { if (fechar != null) BotaoDeVidro(G.Close, fechar) else if (aoBuscar != null) BotaoDeVidro(G.Search, aoBuscar) }
+            Box { if (seta != null) BotaoDeVidro(G.Back, seta) }
         },
         modifier = modifier.fillMaxWidth().height(alturaTotalDp),
     ) { ms, c ->
@@ -467,7 +471,8 @@ fun BarraTopo(titulo: String, apoio: String?, estado: LazyListState, modifier: M
         val grande = ms[2].measure(Constraints(maxWidth = (w - 2 * margem).coerceAtLeast(0)))
         val sub = ms[3].measure(Constraints(maxWidth = (w - 2 * margem).coerceAtLeast(0)))
         val pequeno = ms[4].measure(Constraints(maxWidth = (w - xPequeno.toInt() - 160.dp.roundToPx()).coerceAtLeast(0)))
-        val busca = ms.getOrNull(5)?.measure(Constraints())
+        val busca = ms[5].measure(Constraints())
+        val volta = ms[6].measure(Constraints())
         layout(w, m.total.toInt()) {
             val p = progresso.value
             val f = p * p * (3f - 2f * p)
@@ -475,14 +480,16 @@ fun BarraTopo(titulo: String, apoio: String?, estado: LazyListState, modifier: M
             fundo.place(0, 0)
             // Botões: sobem junto com a lista, do pé da área expandida até a barra recolhida
             // e, perto do topo, abrem espaço para a pesquisa, que não sai do canto
-            val vaga = if (busca != null && acoes != null) busca.width + 8.dp.roundToPx() else 0
-            linha.place(-(vaga * f).toInt(), (m.topo + m.faixa * (1f - p)).toInt())
-            busca?.place(w - busca.width - 14.dp.roundToPx(), (m.topo + (m.barra - busca.height) / 2f).toInt())
+            val vaga = if (busca.width > 0 && acoes != null) busca.width + 8.dp.roundToPx() else 0
+            if (preso) linha.place(-vaga, m.topo.toInt()) else linha.place(-(vaga * f).toInt(), (m.topo + m.faixa * (1f - p)).toInt())
+            busca.place(w - busca.width - 14.dp.roundToPx(), (m.topo + (m.barra - busca.height) / 2f).toInt())
+            volta.place(14.dp.roundToPx(), (m.topo + (m.barra - volta.height) / 2f).toInt())
             // Título grande centralizado na área de visualização, com a linha de apoio embaixo
             val vao = if (apoio.isNullOrEmpty()) 0 else 8.dp.roundToPx()
             val bloco = grande.height + vao + (if (apoio.isNullOrEmpty()) 0 else sub.height)
             val xG = (w - grande.width) / 2f
-            val yG = m.topo + (m.faixa - bloco) / 2f
+            // Sem botões embaixo do título, ele fica no meio da área toda
+            val yG = m.topo + (m.faixa + (if (preso) m.barra else 0f) - bloco) / 2f
             val escalaFinal = FONTE_PEQUENA / FONTE_GRANDE
             val escala = 1f + (escalaFinal - 1f) * f
             val yFinal = m.topo + (m.barra - pequeno.height) / 2f

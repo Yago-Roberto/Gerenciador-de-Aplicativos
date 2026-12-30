@@ -73,6 +73,7 @@ import com.appmanager.yrrc.data.Permissao
 import com.appmanager.yrrc.data.TipoComponente
 import com.appmanager.yrrc.data.TipoPermissao
 import com.appmanager.yrrc.ui.common.BarraTopo
+import com.appmanager.yrrc.ui.common.BotaoDeVidro
 import com.appmanager.yrrc.ui.common.BotaoIcone
 import com.appmanager.yrrc.ui.common.CabecalhoTitulo
 import com.appmanager.yrrc.ui.common.Cartao
@@ -231,11 +232,12 @@ fun TelaManifesto(vm: AppsVM, alvo: String) {
     Column(Modifier.fillMaxSize().background(cs.background).statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically) {
             val parte = LocalParte.current
-            if (parte == null || parte.voltar == G.Back) { BotaoIcone(G.Back, { vm.voltar() }); Spacer(Modifier.width(8.dp)) } else Spacer(Modifier.width(10.dp))
+            if (parte == null || parte.voltar == G.Back) { BotaoDeVidro(G.Back, { vm.voltar() }); Spacer(Modifier.width(8.dp)) } else Spacer(Modifier.width(10.dp))
             Text("Manifesto", Modifier.weight(1f), fontSize = 19.sp, color = cs.onBackground)
-            BotaoIcone(G.Copiar, { texto?.getOrNull()?.let { copiar(ctx, "Manifesto", it) } })
-            BotaoIcone(G.Salvar, { salvar.launch("${vm.nome(alvo)} AndroidManifest.xml") })
-            if (parte?.voltar == G.Close) BotaoIcone(G.Close, { vm.voltar() })
+            BotaoDeVidro(G.Copiar, { texto?.getOrNull()?.let { copiar(ctx, "Manifesto", it) } })
+            Spacer(Modifier.width(8.dp))
+            BotaoDeVidro(G.Salvar, { salvar.launch("${vm.nome(alvo)} AndroidManifest.xml") })
+            if (parte?.voltar == G.Close) { Spacer(Modifier.width(8.dp)); BotaoDeVidro(G.Close, { vm.voltar() }) }
         }
         when {
             texto == null -> Box(Modifier.fillMaxSize())
@@ -366,8 +368,9 @@ fun TelaPesquisa(vm: AppsVM) {
 
     Box(Modifier.fillMaxSize().background(cs.background)) {
         Column(Modifier.fillMaxSize().statusBarsPadding().imePadding()) {
-            Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                BotaoIcone(G.Back, { vm.voltar() })
+            Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+                BotaoDeVidro(G.Back, { vm.voltar() })
+                Spacer(Modifier.width(8.dp))
                 Row(Modifier.weight(1f).height(46.dp).clip(RoundedCornerShape(23.dp)).background(cs.surfaceContainerHigh).padding(horizontal = 14.dp),
                     verticalAlignment = Alignment.CenterVertically) {
                     Glyph(G.Search, cs.onSurfaceVariant, size = 20.dp)

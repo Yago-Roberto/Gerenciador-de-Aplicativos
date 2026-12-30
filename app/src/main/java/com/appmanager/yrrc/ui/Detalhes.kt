@@ -55,7 +55,7 @@ import com.appmanager.yrrc.data.Espaco
 import com.appmanager.yrrc.data.Memoria
 import com.appmanager.yrrc.data.Pacotes
 import com.appmanager.yrrc.data.Uso
-import com.appmanager.yrrc.ui.common.BotaoIcone
+import com.appmanager.yrrc.ui.common.BotaoDeVidro
 import com.appmanager.yrrc.ui.common.Cartao
 import com.appmanager.yrrc.ui.common.G
 import com.appmanager.yrrc.ui.common.Glyph
@@ -112,7 +112,7 @@ private fun EmColuna(vm: AppsVM, d: Detalhe, baixa: Boolean) {
     val lado = margemLateral()
     val parte = LocalParte.current
     LazyColumn(Modifier.fillMaxSize(), state = estado, contentPadding = PaddingValues(start = lado, end = lado, bottom = 40.dp)) {
-        if (baixa && parte != null) item { Box(Modifier.statusBarsPadding().padding(top = 8.dp, start = if (parte.voltar == G.Back) 40.dp else 0.dp)) { EmLinha(d.a, 64.dp) } }
+        if (baixa && parte != null) item { Box(Modifier.statusBarsPadding().padding(top = 8.dp, start = if (parte.voltar == G.Back) 52.dp else 0.dp)) { EmLinha(d.a, 64.dp) } }
         else {
             item { Spacer(Modifier.statusBarsPadding().height(56.dp)) }
             item { Identidade(d.a.pacote, d.a.nome, listOf(d.a.pacote, versao(d.a))) }
@@ -130,7 +130,7 @@ private fun EmColuna(vm: AppsVM, d: Detalhe, baixa: Boolean) {
 @Composable
 private fun EmBlocos(vm: AppsVM, d: Detalhe) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().padding(start = 4.dp, end = 12.dp, top = 12.dp, bottom = 40.dp)) {
-        Box(Modifier.padding(start = if (LocalParte.current?.voltar == G.Back) 48.dp else 0.dp)) { EmLinha(d.a, 76.dp) }
+        Box(Modifier.padding(start = if (LocalParte.current?.voltar == G.Back) 60.dp else 0.dp)) { EmLinha(d.a, 76.dp) }
         Row(Modifier.fillMaxWidth().padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically) {
             Acoes(d.a, Modifier.weight(1f))
             Box(Modifier.weight(1f)) { Atalhos(vm, d.a.pacote, 0.dp) }
@@ -214,15 +214,15 @@ private fun TopoDetalhes(vm: AppsVM, a: App, sombra: Boolean) {
         Modifier.fillMaxWidth().then(if (sombra) Modifier.sombraDoTopo() else Modifier).statusBarsPadding().height(56.dp).padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (parte == null || parte.voltar == G.Back) BotaoIcone(G.Back, { vm.voltar() })
+        if (parte == null || parte.voltar == G.Back) BotaoDeVidro(G.Back, { vm.voltar() })
         Spacer(Modifier.weight(1f))
         Box {
-            BotaoIcone(G.More, { menu = true })
+            BotaoDeVidro(G.More, { menu = true })
             Menu(menu, { menu = false }) {
                 DropdownMenuItem({ Text("Informações do app no sistema") }, { menu = false; infoDoSistema(ctx, a.pacote) })
             }
         }
-        if (parte?.voltar == G.Close) BotaoIcone(G.Close, { vm.voltar() })
+        if (parte?.voltar == G.Close) { Spacer(Modifier.width(8.dp)); BotaoDeVidro(G.Close, { vm.voltar() }) }
     }
 }
 

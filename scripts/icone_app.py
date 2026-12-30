@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Yago Roberto Reis Costa
-"""Gera o ícone do app: uma caixa fechada branca sobre fundo azul, com luz e sombra suaves. Desenho próprio.
+"""Gera o ícone do app: uma caixa fechada branca sobre fundo azul, quase chapada, com luz e sombra discretas. Desenho próprio.
 
 Saídas, em app/src/main/res/drawable: ic_launcher_background.xml, ic_launcher_foreground.xml e, para os ícones
 temáticos do Android, ic_launcher_monochrome.xml. Uso: python3 scripts/icone_app.py
@@ -28,16 +28,16 @@ p1,p2=(g1[0],g1[1]+h),(g2[0],g2[1]+h); v=med(p1,p2)
 FF=f'M{n(g1)} L{n(g2)} L{n(p2)} L{n((v[0],v[1]-3.4))} L{n(p1)} Z'  # ponta da fita recortada em V
 # elemento: (caminho, preenchimento, traço, largura); cor "#AARRGGBB" ou ("lin",x1,y1,x2,y2,paradas) ou ("rad",cx,cy,r,paradas)
 Q='M0,0h108v108h-108z'
-FUNDO=[(Q,('lin',18,18,90,90,[(0,'#FF4D9BFF'),(.55,'#FF3573EA'),(1,'#FF2A47CF')]),None,0),(Q,('rad',40,22,52,[(0,'#59FFFFFF'),(1,'#00FFFFFF')]),None,0)]
+FUNDO=[(Q,('lin',18,18,90,90,[(0,'#FF3F88F2'),(1,'#FF2F5BDC')]),None,0),(Q,('rad',40,22,52,[(0,'#14FFFFFF'),(1,'#00FFFFFF')]),None,0)]
 def sombra(cor,camadas=26,maior=25):  # sombra macia: contornos cada vez mais largos, quase transparentes
     a,b,c,d,e,f=[(54+(x-54)*.7,58.5+(y-54)*.7) for x,y in (T,R,BR,Bo,BL,L)]; p='M'+' L'.join(map(n,(a,b,c,d,e,f)))+' Z'
     return [(p,cor,cor,1+maior*i/(camadas-1)) for i in range(camadas)]
-CAIXA=sombra('#060A1F6B')+[(CX,'#FFDCE7FC',None,0),
- (TOPO,('lin',54,29.5,54,53.5,[(0,'#FFFFFFFF'),(1,'#FFF1F6FF')]),None,0),
- (ESQ,('lin',33,42,54,78,[(0,'#FFF3F7FF'),(1,'#FFC6D8F9')]),None,0),
- (DIR,('lin',75,42,54,78,[(0,'#FFC3D6F9'),(1,'#FF8FB0EF')]),None,0),
- (FT,('lin',64,34,43,47,[(0,'#FF9CC0FA'),(1,'#FF6A9BF3')]),None,0),
- (FF,('lin',43,46,43,60,[(0,'#FF5A8DEE'),(1,'#FF3F72DF')]),None,0)]
+CAIXA=sombra('#010A1F6B')+[(CX,'#FFDCE7FC',None,0),
+ (TOPO,('lin',54,29.5,54,53.5,[(0,'#FFFFFFFF'),(1,'#FFFBFCFF')]),None,0),
+ (ESQ,('lin',33,42,54,78,[(0,'#FFE6EEFD'),(1,'#FFDAE6FC')]),None,0),
+ (DIR,('lin',75,42,54,78,[(0,'#FFC2D4F8'),(1,'#FFB2C8F5')]),None,0),
+ (FT,('lin',64,34,43,47,[(0,'#FF85ACF5'),(1,'#FF78A2F2')]),None,0),
+ (FF,('lin',43,46,43,60,[(0,'#FF5686EA'),(1,'#FF4D7DE5')]),None,0)]
 
 # Uma cor só: as faces se separam pela transparência, e a fita fica vazada
 MONO = [(TOPO + ' ' + FT, '#FF000000', None, 0), (ESQ + ' ' + FF, '#B3000000', None, 0), (DIR, '#73000000', None, 0)]
