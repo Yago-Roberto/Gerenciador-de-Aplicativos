@@ -66,7 +66,7 @@ class AparelhoTest {
         assertTrue(c[0].sha256.length == 64)
     }
 
-    @Test fun analisaUmApk() = runBlocking {
+    @Test fun analisaUmApk(): Unit = runBlocking {
         val eu = Pacotes.um(ctx, ctx.packageName)!!
         val a = Analise.ler(ctx, Uri.fromFile(File(eu.apk)))
         assertEquals(ctx.packageName, a.app.pacote)
@@ -78,7 +78,7 @@ class AparelhoTest {
         Analise.limpar(ctx)
     }
 
-    @Test fun analisaUmPacoteComApkDentro() = runBlocking {
+    @Test fun analisaUmPacoteComApkDentro(): Unit = runBlocking {
         val eu = Pacotes.um(ctx, ctx.packageName)!!
         val pacote = File(ctx.cacheDir, "teste.apks")
         ZipOutputStream(pacote.outputStream()).use { z -> z.putNextEntry(ZipEntry("base.apk")); File(eu.apk).inputStream().use { it.copyTo(z) }; z.closeEntry() }
@@ -89,11 +89,11 @@ class AparelhoTest {
         pacote.delete(); Analise.limpar(ctx)
     }
 
-    @Test fun recusaUmArquivoQualquer() = runBlocking {
+    @Test fun recusaUmArquivoQualquer(): Unit = runBlocking {
         val f = File(ctx.cacheDir, "foto.apk").apply { writeText("não é um zip") }
         val erro = runCatching { Analise.ler(ctx, Uri.fromFile(f)) }.exceptionOrNull()
         assertTrue("$erro", erro is ArquivoInvalido)
-        f.delete(); Unit
+        f.delete()
     }
 
     @Test fun ferramentasLeemOAparelho() {

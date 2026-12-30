@@ -160,8 +160,10 @@ jobs:
             app/build/outputs/androidTest-results/
           retention-days: 7
 
-      - name: Guarda os prints no branch prints-ci
-        if: always() && github.event_name != 'pull_request' && matrix.api == 35
+      - name: Guarda os prints no branch prints-ci (o do Android mais antigo em prints-ci-31)
+        if: always() && github.event_name != 'pull_request'
+        env:
+          RAMO: ${{ matrix.api == 35 && 'prints-ci' || format('prints-ci-{0}', matrix.api) }}
         run: |
           mkdir -p /tmp/p
           d=$(find prints -name '*.png' -printf '%h\n' | head -1)
@@ -170,9 +172,9 @@ jobs:
           ls /tmp/p | grep -q . || exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -q --orphan prints-ci
+          git checkout -q --orphan "$RAMO"
           git rm -rfq . && git clean -fdxq
           cp /tmp/p/* .
           git add -A
           git commit -qm "Prints da execução ${{ github.run_id }}"
-          git push -qf origin prints-ci
+          git push -qf origin "$RAMO"

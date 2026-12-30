@@ -40,7 +40,7 @@ class TelaGrandeTest {
         val fim = System.currentTimeMillis() + 20_000
         while (System.currentTimeMillis() < fim) { if (condicao()) return; Thread.sleep(300) }
         print("falha_" + oque.filter { it.isLetterOrDigit() })
-        assertTrue("$oque; na tela: ${textos(inst.uiAutomation.rootInActiveWindow).take(40)}", condicao())
+        assertTrue("$oque; na tela: ${textos(inst.uiAutomation.rootInActiveWindow).takeLast(60)}", condicao())
     }
 
     /** O Compose não atende a busca por texto do sistema, por isso a árvore é percorrida nó a nó. */
