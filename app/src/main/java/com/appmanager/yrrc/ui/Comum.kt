@@ -78,16 +78,17 @@ import com.appmanager.yrrc.data.App
 import com.appmanager.yrrc.data.Arquivos
 import com.appmanager.yrrc.data.Pacotes
 import com.appmanager.yrrc.ui.common.BarraTopo
-import com.appmanager.yrrc.ui.common.Divisoria
+import com.appmanager.yrrc.ui.common.CoresNoVidro
 import com.appmanager.yrrc.ui.common.G
 import com.appmanager.yrrc.ui.common.Glyph
 import com.appmanager.yrrc.ui.common.MarcarTudo
+import com.appmanager.yrrc.ui.common.vidroDeJanela
+import java.text.DateFormat
+import java.util.Date
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.text.DateFormat
-import java.util.Date
 
 fun avisar(ctx: Context, t: String) = Toast.makeText(ctx, t, Toast.LENGTH_SHORT).show()
 
@@ -193,15 +194,17 @@ fun Folha(aoFechar: () -> Unit, titulo: String? = null, conteudo: @Composable Co
             AnimatedVisibility(entrada, enter = slideInVertically { it / 2 } + fadeIn()) {
                 Column(
                     Modifier.widthIn(max = 480.dp).fillMaxWidth().navigationBarsPadding().padding(start = 8.dp, end = 8.dp, bottom = 8.dp)
-                        .clip(RoundedCornerShape(26.dp)).background(cs.surfaceContainer)
+                        .vidroDeJanela()
                         .clickable(interactionSource = null, indication = null) {}
                         .heightIn(max = 640.dp).verticalScroll(rememberScrollState())
                         .padding(vertical = 10.dp),
                 ) {
-                    if (titulo != null) {
-                        Text(titulo, Modifier.padding(horizontal = 24.dp, vertical = 12.dp), fontSize = 20.sp, fontWeight = FontWeight.Medium, color = cs.onBackground)
+                    CoresNoVidro {
+                        if (titulo != null) {
+                            Text(titulo, Modifier.padding(horizontal = 24.dp, vertical = 12.dp), fontSize = 20.sp, fontWeight = FontWeight.Medium, color = cs.onBackground)
+                        }
+                        conteudo()
                     }
-                    conteudo()
                 }
             }
         }
