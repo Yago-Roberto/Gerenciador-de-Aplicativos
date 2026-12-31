@@ -11,6 +11,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import com.appmanager.yrrc.ui.App
 import com.appmanager.yrrc.ui.AppsVM
+import com.appmanager.yrrc.ui.common.AtrasDoVidro
 import com.appmanager.yrrc.ui.theme.AppsTheme
 
 class MainActivity : ComponentActivity() {
@@ -20,7 +21,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent { AppsTheme { App(vm) } }
+        setContent { AppsTheme { AtrasDoVidro { App(vm) } } }
         // Quando o Android recria a tela, o arquivo já está aberto
         if (savedInstanceState == null) abrirArquivo(intent)
     }

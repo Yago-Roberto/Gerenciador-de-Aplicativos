@@ -12,7 +12,6 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -41,9 +40,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -53,6 +51,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -87,6 +86,7 @@ import com.appmanager.yrrc.ui.common.LocalVidro
 import com.appmanager.yrrc.ui.common.Marca
 import com.appmanager.yrrc.ui.common.Menu
 import com.appmanager.yrrc.ui.common.Pilula
+import com.appmanager.yrrc.ui.common.Pontilhado
 import com.appmanager.yrrc.ui.common.RotuloSecao
 import com.appmanager.yrrc.ui.common.combinedClickableCompat
 import com.appmanager.yrrc.ui.common.fonteVidro
@@ -201,6 +201,7 @@ private fun AbaApps(vm: AppsVM) {
                     Menu(menu, { menu = false }) {
                         if (visiveis.isNotEmpty()) DropdownMenuItem({ Text("Selecionar") }, { menu = false; vm.selecao.add(visiveis.first().pacote) })
                         DropdownMenuItem({ Text("Atualizar a lista") }, { menu = false; vm.recarregar() })
+                        Pontilhado()
                         ItemConfiguracoes(vm) { menu = false }
                     }
                 }
@@ -272,7 +273,6 @@ fun dataCurta(ms: Long): String {
 /** Opções da lista: grade ou lista, ordem e o que mostrar embaixo do nome. */
 @Composable
 private fun FolhaOpcoes(aoFechar: () -> Unit) {
-    val cs = MaterialTheme.colorScheme
     Folha(aoFechar, "Opções") {
         RotuloSecao("Visualização")
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -298,7 +298,7 @@ private fun FolhaOpcoes(aoFechar: () -> Unit) {
         Box(Modifier.padding(horizontal = 12.dp)) {
             LinhaChave("Mostrar nome do pacote", "No lugar da versão e do tamanho", Ajustes.mostrarPacote) { Ajustes.mostrarPacote(it) }
         }
-        Text("Usuário, Sistema e Todos ficam nos filtros da lista.", Modifier.padding(horizontal = 24.dp, vertical = 12.dp), fontSize = 13.sp, color = cs.onSurfaceVariant)
+        Text("Usuário, Sistema e Todos ficam nos filtros da lista.", Modifier.padding(horizontal = 24.dp, vertical = 12.dp), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
