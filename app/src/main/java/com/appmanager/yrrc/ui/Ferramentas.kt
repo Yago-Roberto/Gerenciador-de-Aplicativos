@@ -67,21 +67,22 @@ import com.appmanager.yrrc.data.Grupo
 import com.appmanager.yrrc.data.Pacotes
 import com.appmanager.yrrc.data.Permissoes
 import com.appmanager.yrrc.data.Uso
-import com.appmanager.yrrc.ui.common.BarraTopo
+import com.tema.yrrc.BarraTopo
+import com.tema.yrrc.rememberListaComCabecalho
 import com.appmanager.yrrc.ui.common.BotaoIcone
-import com.appmanager.yrrc.ui.common.CabecalhoTitulo
-import com.appmanager.yrrc.ui.common.Cartao
-import com.appmanager.yrrc.ui.common.Divisoria
-import com.appmanager.yrrc.ui.common.EspacoRolagem
+import com.tema.yrrc.CabecalhoTitulo
+import com.tema.yrrc.Cartao
+import com.tema.yrrc.Divisoria
+import com.tema.yrrc.EspacoRolagem
 import com.appmanager.yrrc.ui.common.G
 import com.appmanager.yrrc.ui.common.Glyph
-import com.appmanager.yrrc.ui.common.LocalParte
-import com.appmanager.yrrc.ui.common.Menu
-import com.appmanager.yrrc.ui.common.Pilula
-import com.appmanager.yrrc.ui.common.RotuloSecao
-import com.appmanager.yrrc.ui.common.fonteVidro
-import com.appmanager.yrrc.ui.common.margemLateral
-import com.appmanager.yrrc.ui.common.tamanhoJanela
+import com.tema.yrrc.LocalParte
+import com.tema.yrrc.Menu
+import com.tema.yrrc.Pilula
+import com.tema.yrrc.RotuloSecao
+import com.tema.yrrc.fonteVidro
+import com.tema.yrrc.margemLateral
+import com.tema.yrrc.tamanhoJanela
 
 /* ---------- a aba ---------- */
 
@@ -98,26 +99,20 @@ private val FERRAMENTAS = listOf(
 
 @Composable
 fun AbaFerramentas(vm: AppsVM) {
-    val estado = rememberLazyListState()
+    val estado = rememberListaComCabecalho("ferramentas")
     val salvarLista = rememberSalvarLista(vm)
     // Com a tela dividida, a ferramenta que está ao lado fica destacada
     val dividida = LocalParte.current != null
     val escolhida = LocalEscolhida.current
     val tocar: (Ferramenta) -> Unit = { f -> if (f.tela != null) vm.abrir(f.tela) else salvarLista() }
     LazyColumn(Modifier.fillMaxSize().fonteVidro(), state = estado, contentPadding = PaddingValues(start = margemLateral(), end = margemLateral(), bottom = espacoPe())) {
-        item { CabecalhoTitulo(estado) }
+        item { CabecalhoTitulo() }
         if (dividida) itemsIndexed(FERRAMENTAS) { _, f ->
             LinhaFerramenta(f, escolhida != null && f.tela == escolhida, Modifier.padding(horizontal = 12.dp, vertical = 1.dp).clip(RoundedCornerShape(24.dp))) { tocar(f) }
         } else itensCartao(FERRAMENTAS) { f -> LinhaFerramenta(f, false, Modifier) { tocar(f) } }
         item { EspacoRolagem(estado) }
     }
-    var menu by remember { mutableStateOf(false) }
-    BarraTopo("Ferramentas", null, estado, aoBuscar = { vm.ir(Tela.Pesquisa) }, acoes = {
-        Box {
-            BotaoIcone(G.More, { menu = true })
-            Menu(menu, { menu = false }) { ItemConfiguracoes(vm) { menu = false } }
-        }
-    })
+    BarraTopo("Ferramentas", null, estado, aoBuscar = { vm.ir(Tela.Pesquisa) }, fimDoMenu = itemConfiguracoes(vm))
 }
 
 @Composable
@@ -214,12 +209,12 @@ fun TelaDupla(vm: AppsVM, titulo: String, apoio: String?, acoes: (@Composable Ro
             Coluna(estado, pe, resumo)
             Coluna(aoLado, pe, lista)
         } else LazyColumn(Modifier.fillMaxSize(), state = estado, contentPadding = PaddingValues(start = lado, end = lado, bottom = pe)) {
-            item { CabecalhoTitulo(estado) }
+            item { CabecalhoTitulo() }
             resumo()
             lista?.invoke(this)
             item { EspacoRolagem(estado) }
         }
-        BarraTopo(titulo, apoio, estado, aoVoltar = { vm.voltar() }, acoes = acoes)
+        BarraTopo(titulo, apoio, estado, aoVoltar = { vm.voltar() }, extras = acoes)
         if (rodape != null) Box(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 14.dp)) { rodape() }
     }
 }
@@ -227,7 +222,7 @@ fun TelaDupla(vm: AppsVM, titulo: String, apoio: String?, acoes: (@Composable Ro
 @Composable
 private fun RowScope.Coluna(estado: LazyListState, pe: Dp, conteudo: LazyListScope.() -> Unit) {
     LazyColumn(Modifier.weight(1f).fillMaxHeight(), state = estado, contentPadding = PaddingValues(bottom = pe)) {
-        item { CabecalhoTitulo(estado) }
+        item { CabecalhoTitulo() }
         conteudo()
         item { EspacoRolagem(estado) }
     }

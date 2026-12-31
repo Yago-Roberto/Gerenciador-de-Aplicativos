@@ -56,9 +56,10 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.appmanager.yrrc.data.Ajustes
 import com.appmanager.yrrc.ui.common.G
-import com.appmanager.yrrc.ui.common.LocalJanela
-import com.appmanager.yrrc.ui.common.LocalParte
-import com.appmanager.yrrc.ui.common.Parte
+import com.tema.yrrc.Volta
+import com.tema.yrrc.LocalJanela
+import com.tema.yrrc.LocalParte
+import com.tema.yrrc.Parte
 import kotlin.coroutines.cancellation.CancellationException
 
 @Composable
@@ -180,7 +181,7 @@ private fun Dividida(vm: AppsVM, arranjo: Arranjo, janela: DpSize, dobra: Dobra?
     val p = partes(arranjo, vm.pilha, sozinha)
     val lista = vm.pilha.indexOfLast { it.naLista }.coerceAtLeast(0)
     val dentro = vm.pilha.size - 1 - lista
-    val voltaDireita = when { dentro < 2 -> null; arranjo == Arranjo.LIVRO -> G.Close; else -> G.Back }
+    val voltaDireita = when { dentro < 2 -> null; arranjo == Arranjo.LIVRO -> Volta.Fechar; else -> Volta.Seta }
     CompositionLocalProvider(LocalEscolhida provides (vm.pilha.getOrNull(lista + 1) ?: sozinha)) {
         if (arranjo == Arranjo.MESA) Column(Modifier.fillMaxSize()) {
             val d = dobra!!
@@ -197,7 +198,7 @@ private fun Dividida(vm: AppsVM, arranjo: Arranjo, janela: DpSize, dobra: Dobra?
             val (larg, vao) = esquerda(arranjo, janela.width, dobra)
             if (trilho) Trilho(vm)
             Box(Modifier.width(larg).fillMaxHeight()) {
-                Lado(p.esquerda, Parte(larg, janela.height, if (p.desliza) G.Back else null, trilho), telas)
+                Lado(p.esquerda, Parte(larg, janela.height, if (p.desliza) Volta.Seta else null, trilho), telas)
             }
             Spacer(Modifier.width(vao))
             Box(Modifier.weight(1f).fillMaxHeight()) {

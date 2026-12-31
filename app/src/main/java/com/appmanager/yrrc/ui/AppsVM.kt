@@ -248,10 +248,10 @@ class AppsVM(app: Application) : AndroidViewModel(app) {
         return f.sortedWith(if (decrescente) c.reversed() else c)
     }
 
+    /** Pelo nome ou pelo pacote, sem acento, com as palavras em qualquer ordem; o nome inteiro vem primeiro. */
     fun procurar(q: String): List<App> {
-        val s = simples(q.trim())
-        if (s.isEmpty()) return emptyList()
-        return apps.filter { simples(it.nome).contains(s) || it.pacote.lowercase().contains(s) }
+        if (q.isBlank()) return emptyList()
+        return com.tema.yrrc.Busca.filtrar(q, apps) { "${it.nome} ${it.pacote}" }
     }
 }
 

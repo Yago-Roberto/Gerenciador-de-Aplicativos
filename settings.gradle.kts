@@ -16,3 +16,5 @@ dependencyResolutionManagement {
 }
 rootProject.name = "GerenciadorDeAplicativos"
 include(":app")
+// Tema comum dos apps (valores, tema Compose, componentes, vidro e ícones), no submódulo tema/
+apply(from = "tema/incluir.gradle.kts")

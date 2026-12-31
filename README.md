@@ -69,7 +69,9 @@ cima da anterior.
 
 ## Compilar
 
-Com o JDK 17 ou mais novo e o Android SDK:
+Com o JDK 17 ou mais novo e o Android SDK. O tema comum dos apps fica no submódulo `tema/`
+([Tema](https://github.com/Yago-Roberto/Tema)), então clone com `git clone --recursive` ou rode
+`git submodule update --init` depois:
 
 ```sh
 ./gradlew :app:testDebugUnitTest  # testes do manifesto, das partes do APK, do uso e da arrumação das telas
@@ -87,7 +89,9 @@ A CI também roda os testes em emuladores com o Android 12 e o 15, com prints no
 - `app/src/main/java/com/appmanager/yrrc/data/`: leitura dos pacotes, do manifesto, dos certificados, das permissões, do uso e
   da memória; análise e instalação de arquivos.
 - `app/src/main/java/com/appmanager/yrrc/ui/`: telas em Compose; `Arranjo.kt` escolhe a arrumação pelo tamanho e pela dobra da
-  tela; `ui/common/` tem os componentes no estilo One UI.
+  tela; `ui/common/` tem os ícones do app e a ponte com o tema.
+- `tema/`: submódulo com o tema comum dos apps (valores, tema Compose, componentes, vidro e ícones comuns). Para trazer
+  uma versão nova: `git submodule update --remote tema` e commit.
 - `scripts/icones.py`: gera os ícones da interface; `scripts/icone_frente.svg` é o desenho do ícone do app.
 
 ## Aviso legal
