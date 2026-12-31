@@ -88,7 +88,7 @@ A CI também roda os testes em emuladores com o Android 12 e o 15, com prints no
   da memória; análise e instalação de arquivos.
 - `app/src/main/java/com/appmanager/yrrc/ui/`: telas em Compose; `Arranjo.kt` escolhe a arrumação pelo tamanho e pela dobra da
   tela; `ui/common/` tem os componentes no estilo One UI.
-- `scripts/icones.py`: gera os ícones da interface; `scripts/icone_app.py`, o ícone do app.
+- `scripts/icones.py`: gera os ícones da interface; `scripts/icone_frente.svg` é o desenho do ícone do app.
 
 ## Aviso legal
 

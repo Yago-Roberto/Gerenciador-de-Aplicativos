@@ -21,7 +21,7 @@ Texto da Apache License 2.0: `app/src/main/assets/licencas/apache-2.0.txt` e htt
 ## Ícones
 
 - Os ícones da interface e o ícone do app são desenho próprio, sob a licença deste projeto. Os da interface são gerados
-  por `scripts/icones.py` e o do app por `scripts/icone_app.py`.
+  por `scripts/icones.py` e o do app em `scripts/icone_frente.svg`.
 
 ## Ferramentas de build (não vão dentro do app)
 
