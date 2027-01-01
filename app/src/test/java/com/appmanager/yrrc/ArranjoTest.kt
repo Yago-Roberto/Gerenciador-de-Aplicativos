@@ -7,6 +7,7 @@ import com.appmanager.yrrc.ui.Arranjo
 import com.appmanager.yrrc.ui.Dobra
 import com.appmanager.yrrc.ui.Tela
 import com.appmanager.yrrc.ui.arranjo
+import com.appmanager.yrrc.ui.TRILHO
 import com.appmanager.yrrc.ui.esquerda
 import com.appmanager.yrrc.ui.partes
 import org.junit.Assert.assertEquals
@@ -35,9 +36,12 @@ class ArranjoTest {
     }
 
     @Test fun aDivisaoSegueADobra() {
-        assertEquals(370.dp to 10.dp, esquerda(Arranjo.LIVRO, 750.dp, Dobra(true, false, 370.dp, 380.dp)))
-        assertEquals(375.dp to 0.dp, esquerda(Arranjo.LIVRO, 750.dp, null))
-        assertEquals(420.dp to 0.dp, esquerda(Arranjo.TABLET, 1280.dp, null))
+        // A coluna de abas (TRILHO) fica à esquerda; a dobra continua separando as duas partes
+        assertEquals((370.dp - TRILHO) to 10.dp, esquerda(Arranjo.LIVRO, 750.dp, Dobra(true, false, 370.dp, 380.dp)))
+        assertEquals((750.dp - TRILHO) / 2 to 0.dp, esquerda(Arranjo.LIVRO, 750.dp, null))
+        // Tablet: 38% a partir de 960 dp, 42% abaixo
+        assertEquals((1280.dp - TRILHO) * 0.38f to 0.dp, esquerda(Arranjo.TABLET, 1280.dp, null))
+        assertEquals((800.dp - TRILHO) * 0.42f to 0.dp, esquerda(Arranjo.TABLET, 800.dp, null))
     }
 
     @Test fun semNadaAbertoADireitaMostraASozinha() {

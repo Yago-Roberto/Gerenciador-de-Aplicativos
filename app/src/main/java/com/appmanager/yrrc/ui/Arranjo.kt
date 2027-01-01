@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.window.layout.FoldingFeature
 import androidx.window.layout.WindowInfoTracker
+import com.tema.yrrc.valores.Regras
 import kotlinx.coroutines.flow.map
 
 /**
@@ -26,15 +27,15 @@ enum class Arranjo(val dividido: Boolean) {
     CELULAR(false),
     /** Tipo flip meio aberto: uma tela por vez, e os detalhes se dividem na dobra. */
     FLIP(false),
-    /** Dobrável aberto: uma página para cada tela, e as de dentro empurram as de fora para a esquerda. */
+    /** Dobrável aberto: abas na coluna da esquerda, uma página para cada tela, e as de dentro empurram as de fora para a esquerda. */
     LIVRO(true),
-    /** Tablet deitado ou em pé: a lista sempre à esquerda. */
+    /** Tablet deitado ou em pé: abas na coluna da esquerda e a lista sempre ao lado dela. */
     TABLET(true),
     /** Dobrável grande meio aberto na mesa: os detalhes na parte de pé e a lista na de baixo. */
     MESA(true),
 }
 
-/** Largura da coluna de ícones do dobrável na mesa. */
+/** Largura da coluna de abas na lateral, usada em tela média ou maior e no dobrável na mesa. */
 val TRILHO = 92.dp
 
 fun arranjo(largura: Dp, altura: Dp, dobra: Dobra?): Arranjo {
@@ -50,11 +51,19 @@ fun arranjo(largura: Dp, altura: Dp, dobra: Dobra?): Arranjo {
     }
 }
 
-/** Largura da parte da esquerda e do vão até a da direita. No dobrável seguem a dobra, se ela desce perto do meio. */
-fun esquerda(arranjo: Arranjo, largura: Dp, dobra: Dobra?): Pair<Dp, Dp> = when (arranjo) {
-    Arranjo.TABLET -> (if (largura >= 1000.dp) 420.dp else 350.dp) to 0.dp
-    else -> if (dobra != null && dobra.vertical && dobra.inicio >= largura * 0.35f && dobra.fim <= largura * 0.65f) dobra.inicio to dobra.fim - dobra.inicio
-    else largura / 2 to 0.dp
+/**
+ * Largura da parte da esquerda e do vão até a da direita, descontada a coluna de abas ([TRILHO]) que fica à esquerda
+ * de tudo. No tablet, 42% da largura de 600 a 959 dp e 38% a partir de 960 dp; no dobrável, metade, seguindo a dobra
+ * se ela desce perto do meio (https://developer.samsung.com/one-ui/largescreen-and-foldable/intro.html).
+ */
+fun esquerda(arranjo: Arranjo, largura: Dp, dobra: Dobra?): Pair<Dp, Dp> {
+    val resto = largura - TRILHO
+    return when (arranjo) {
+        Arranjo.TABLET -> resto * Regras.primeiroPainel(resto.value, dobravel = false) to 0.dp
+        else -> if (dobra != null && dobra.vertical && dobra.inicio >= largura * 0.35f && dobra.fim <= largura * 0.65f)
+            (dobra.inicio - TRILHO) to dobra.fim - dobra.inicio
+        else resto / 2 to 0.dp
+    }
 }
 
 /** O que cada parte mostra: o nível na pilha e a tela. [desliza]: a lista saiu para dar lugar à tela anterior. */

@@ -194,13 +194,16 @@ private fun Dividida(vm: AppsVM, arranjo: Arranjo, janela: DpSize, dobra: Dobra?
                 Lado(p.esquerda, Parte(janela.width - TRILHO, janela.height - d.fim, trilho = true, colunas = 2, embaixo = true), telas)
             }
         } else Row(Modifier.fillMaxSize()) {
+            // Tela média ou maior: as abas vão para a coluna da esquerda, no lugar da barra de baixo
+            // (https://developer.samsung.com/one-ui/largescreen-and-foldable/intro.html)
             val (larg, vao) = esquerda(arranjo, janela.width, dobra)
+            Trilho(vm)
             Box(Modifier.width(larg).fillMaxHeight()) {
-                Lado(p.esquerda, Parte(larg, janela.height, if (p.desliza) Volta.Seta else null), telas)
+                Lado(p.esquerda, Parte(larg, janela.height, if (p.desliza) Volta.Seta else null, trilho = true), telas)
             }
             Spacer(Modifier.width(vao))
             Box(Modifier.weight(1f).fillMaxHeight()) {
-                Lado(p.direita, Parte(janela.width - larg - vao, janela.height, voltaDireita), telas, if (dentro > 0) progresso else ZERO)
+                Lado(p.direita, Parte(janela.width - TRILHO - larg - vao, janela.height, voltaDireita), telas, if (dentro > 0) progresso else ZERO)
             }
         }
     }
