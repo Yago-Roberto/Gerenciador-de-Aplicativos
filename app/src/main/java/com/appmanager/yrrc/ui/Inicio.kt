@@ -66,41 +66,50 @@ import com.appmanager.yrrc.data.App
 import com.appmanager.yrrc.data.Filtro
 import com.appmanager.yrrc.data.Ordem
 import com.appmanager.yrrc.data.Uso
-import com.appmanager.yrrc.ui.common.Acao
-import com.appmanager.yrrc.ui.common.BarraAcoes
-import com.appmanager.yrrc.ui.common.BarraPilula
-import com.appmanager.yrrc.ui.common.BarraTopo
+import com.tema.yrrc.Acao
+import com.tema.yrrc.AcaoTopo
+import com.tema.yrrc.Icones
+import com.tema.yrrc.ItemDeMenu
+import com.tema.yrrc.LinhaRadio
+import com.tema.yrrc.espacoDaBarra
+import com.tema.yrrc.noPe
+import com.tema.yrrc.rememberListaComCabecalho
+import com.tema.yrrc.valores.Cores
+import com.appmanager.yrrc.ui.common.desenho
+import com.tema.yrrc.BarraAcoes
+import com.tema.yrrc.BarraPilula
+import com.tema.yrrc.BarraTopo
 import com.appmanager.yrrc.ui.common.BotaoIcone
-import com.appmanager.yrrc.ui.common.CabecalhoTitulo
-import com.appmanager.yrrc.ui.common.Cartao
-import com.appmanager.yrrc.ui.common.Dialogo
-import com.appmanager.yrrc.ui.common.Divisoria
-import com.appmanager.yrrc.ui.common.EspacoRolagem
+import com.tema.yrrc.CabecalhoTitulo
+import com.tema.yrrc.Cartao
+import com.tema.yrrc.Dialogo
+import com.tema.yrrc.Divisoria
+import com.tema.yrrc.EspacoRolagem
 import com.appmanager.yrrc.ui.common.G
 import com.appmanager.yrrc.ui.common.Glyph
-import com.appmanager.yrrc.ui.common.ItemBarra
-import com.appmanager.yrrc.ui.common.ItemPilula
-import com.appmanager.yrrc.ui.common.LinhaChave
-import com.appmanager.yrrc.ui.common.LocalParte
-import com.appmanager.yrrc.ui.common.LocalVidro
-import com.appmanager.yrrc.ui.common.Marca
-import com.appmanager.yrrc.ui.common.Menu
-import com.appmanager.yrrc.ui.common.Pilula
-import com.appmanager.yrrc.ui.common.Pontilhado
-import com.appmanager.yrrc.ui.common.RotuloSecao
+import com.tema.yrrc.ItemBarra
+import com.tema.yrrc.ItemDaBarra
+import com.tema.yrrc.LinhaChave
+import com.tema.yrrc.LocalParte
+import com.tema.yrrc.LocalVidro
+import com.tema.yrrc.Marca
+import com.tema.yrrc.Menu
+import com.tema.yrrc.Pilula
+import com.tema.yrrc.Pontilhado
+import com.tema.yrrc.RotuloSecao
 import com.appmanager.yrrc.ui.common.combinedClickableCompat
-import com.appmanager.yrrc.ui.common.fonteVidro
-import com.appmanager.yrrc.ui.common.margemLateral
+import com.tema.yrrc.fonteVidro
+import com.tema.yrrc.margemLateral
 import dev.chrisbanes.haze.rememberHazeState
 
 /** Espaço no fim das listas para a barra de baixo. Com a coluna de ícones ao lado não há barra. */
 @Composable
-fun espacoPe(): Dp = if (LocalParte.current?.trilho == true) 40.dp else 130.dp
+fun espacoPe(): Dp = if (LocalParte.current?.trilho == true) 40.dp else espacoDaBarra()
 
 private val ICONE_LINHA = 46.dp
 private val ICONE_GRADE = 54.dp
 
-private val ABAS = listOf(ItemBarra(G.Pontos, "Apps"), ItemBarra(G.Ferramentas, "Ferramentas"))
+private val ABAS = listOf(ItemBarra(G.Pontos.desenho, "Apps"), ItemBarra(G.Ferramentas.desenho, "Ferramentas"))
 
 /** Apps e Ferramentas numa coluna, para quando falta altura: celular deitado e dobrável na mesa. */
 @Composable
@@ -112,7 +121,8 @@ fun Trilho(vm: AppsVM) {
     ) {
         ABAS.forEachIndexed { i, x ->
             val sel = vm.aba == i
-            ItemPilula(x.g, x.rotulo, sel, if (sel) cs.onBackground else cs.onSurfaceVariant, Modifier.fillMaxWidth(), Modifier.selectable(sel, role = Role.Tab) { vm.mudarAba(i) })
+            ItemDaBarra(x.desenho, x.rotulo, if (sel) cs.onBackground else cs.onBackground.copy(alpha = Cores.ALFA_ABA_INATIVA), sel,
+                Modifier.fillMaxWidth().selectable(sel, role = Role.Tab) { vm.mudarAba(i) }, destaque = sel)
         }
     }
 }
@@ -132,8 +142,8 @@ fun Inicio(vm: AppsVM) {
             Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth()) {
                 val parte = LocalParte.current
                 AnimatedVisibility(!vm.selecionando && parte?.trilho != true, enter = fadeIn() + slideInVertically { it / 2 }, exit = fadeOut() + slideOutVertically { it / 2 }) {
-                    Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 14.dp), contentAlignment = Alignment.Center) {
-                        BarraPilula(ABAS, vm.aba, vm::mudarAba, largItem = minOf(120.dp, ((parte?.largura ?: 400.dp) - 40.dp) / ABAS.size))
+                    Box(Modifier.fillMaxWidth().noPe(), contentAlignment = Alignment.Center) {
+                        BarraPilula(ABAS, vm.aba, vm::mudarAba)
                     }
                 }
                 if (vm.selecionando) BarraSelecao(vm)
@@ -144,7 +154,7 @@ fun Inicio(vm: AppsVM) {
 
 @Composable
 private fun AbaApps(vm: AppsVM) {
-    val estado = rememberLazyListState()
+    val estado = rememberListaComCabecalho("apps")
     val lateral = margemLateral()
     val sel = rememberSelecionar(vm)
     val ctx = LocalContext.current
@@ -161,7 +171,7 @@ private fun AbaApps(vm: AppsVM) {
 
     Box(Modifier.fillMaxSize()) {
         LazyColumn(Modifier.fillMaxSize().fonteVidro(), state = estado, contentPadding = PaddingValues(start = lateral, end = lateral, bottom = espacoPe())) {
-            item { CabecalhoTitulo(estado) }
+            item { CabecalhoTitulo() }
             item {
                 LazyRow(Modifier.padding(top = 2.dp, bottom = 8.dp), contentPadding = PaddingValues(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(Filtro.entries) { f -> Pilula(f.rotulo, f == Ajustes.filtro) { Ajustes.filtro(f); vm.selecao.clear() } }
@@ -193,19 +203,14 @@ private fun AbaApps(vm: AppsVM) {
         else BarraTopo(
             "Apps",
             if (vm.carregando) "" else "${contagem(vm.apps.size, "app", "apps")} · ${tamanho(ctx, total)}",
-            estado, aoBuscar = { vm.ir(Tela.Pesquisa) },
-            acoes = {
-                BotaoIcone(G.Ordenar, { opcoes = true }, descricao = "Opções da lista")
-                Box {
-                    BotaoIcone(G.More, { menu = true })
-                    Menu(menu, { menu = false }) {
-                        if (visiveis.isNotEmpty()) DropdownMenuItem({ Text("Selecionar") }, { menu = false; vm.selecao.add(visiveis.first().pacote) })
-                        DropdownMenuItem({ Text("Atualizar a lista") }, { menu = false; vm.recarregar() })
-                        Pontilhado()
-                        ItemConfiguracoes(vm) { menu = false }
-                    }
-                }
-            },
+            estado,
+            acoes = listOf(AcaoTopo(Icones.Ordenar, { opcoes = true })),
+            aoBuscar = { vm.ir(Tela.Pesquisa) },
+            menu = listOfNotNull(
+                if (visiveis.isNotEmpty()) ItemDeMenu("Selecionar") { vm.selecao.add(visiveis.first().pacote) } else null,
+                ItemDeMenu("Atualizar a lista") { vm.recarregar() },
+            ),
+            fimDoMenu = itemConfiguracoes(vm),
         )
     }
 }
@@ -270,50 +275,35 @@ fun dataCurta(ms: Long): String {
     }
 }
 
-/** Opções da lista: grade ou lista, ordem e o que mostrar embaixo do nome. */
+/**
+ * Opções da lista, como o guia pede: "Exibir" (lista ou grade) e "Ordenar por" em botões de rádio. Tocar de novo na
+ * ordem atual inverte o sentido. Por último, o que mostrar embaixo do nome.
+ */
 @Composable
 private fun FolhaOpcoes(aoFechar: () -> Unit) {
-    Folha(aoFechar, "Opções") {
-        RotuloSecao("Visualização")
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(false to (G.Lista to "Lista"), true to (G.Grade to "Grade")).forEach { (grade, par) ->
-                BlocoEscolha(par.first, par.second, Ajustes.grade == grade, Modifier.weight(1f)) { Ajustes.grade(grade) }
-            }
+    Folha(aoFechar, "Opções da lista") {
+        RotuloSecao("Exibir")
+        listOf(false to "Lista", true to "Grade").forEach { (grade, t) ->
+            LinhaRadio(t, Ajustes.grade == grade) { Ajustes.grade(grade); aoFechar() }
         }
         RotuloSecao("Ordenar por")
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(Ordem.Nome to G.Lista, Ordem.Instalacao to G.Instalar, Ordem.Atualizacao to G.Relogio, Ordem.Tamanho to G.Arquivo).forEach { (o, g) ->
-                BlocoEscolha(g, o.rotulo, Ajustes.ordem == o, Modifier.weight(1f)) {
-                    if (Ajustes.ordem == o) Ajustes.decrescente(!Ajustes.decrescente)
-                    else { Ajustes.ordem(o); Ajustes.decrescente(o != Ordem.Nome) }
-                }
+        Ordem.entries.forEach { o ->
+            val atual = Ajustes.ordem == o
+            val sentido = when {
+                !atual -> null
+                o == Ordem.Nome -> if (Ajustes.decrescente) "De Z a A" else "De A a Z"
+                o == Ordem.Tamanho -> if (Ajustes.decrescente) "Os maiores primeiro" else "Os menores primeiro"
+                else -> if (Ajustes.decrescente) "Os mais recentes primeiro" else "Os mais antigos primeiro"
+            }
+            LinhaRadio(o.rotulo, atual, apoio = sentido) {
+                if (atual) Ajustes.decrescente(!Ajustes.decrescente)
+                else { Ajustes.ordem(o); Ajustes.decrescente(o != Ordem.Nome) }
+                aoFechar()
             }
         }
-        Spacer(Modifier.height(10.dp))
-        Box(Modifier.padding(horizontal = 12.dp)) {
-            LinhaChave("Ordem decrescente", when (Ajustes.ordem) {
-                Ordem.Nome -> "De Z a A"; Ordem.Tamanho -> "Os maiores primeiro"; else -> "Os mais recentes primeiro"
-            }, Ajustes.decrescente) { Ajustes.decrescente(it) }
-        }
-        Box(Modifier.padding(horizontal = 12.dp)) {
-            LinhaChave("Mostrar nome do pacote", "No lugar da versão e do tamanho", Ajustes.mostrarPacote) { Ajustes.mostrarPacote(it) }
-        }
-        Text("Usuário, Sistema e Todos ficam nos filtros da lista.", Modifier.padding(horizontal = 24.dp, vertical = 12.dp), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-}
-
-@Composable
-private fun BlocoEscolha(g: G, t: String, escolhido: Boolean, modifier: Modifier, aoTocar: () -> Unit) {
-    val cs = MaterialTheme.colorScheme
-    val fundo = if (escolhido) cs.primaryContainer else cs.surfaceContainerHigh
-    val frente = if (escolhido) cs.onPrimaryContainer else cs.onBackground
-    Column(
-        modifier.clip(RoundedCornerShape(18.dp)).background(fundo).clickable(onClick = aoTocar).padding(vertical = 14.dp, horizontal = 4.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Glyph(g, frente, size = 24.dp)
         Spacer(Modifier.height(6.dp))
-        Text(t, fontSize = 13.sp, color = frente, fontWeight = if (escolhido) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1)
+        LinhaChave("Mostrar nome do pacote", "No lugar da versão e do tamanho", Ajustes.mostrarPacote) { Ajustes.mostrarPacote(it) }
+        Text("Usuário, Sistema e Todos ficam nos filtros da lista.", Modifier.padding(horizontal = 24.dp, vertical = 12.dp), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -328,30 +318,26 @@ fun BarraSelecao(vm: AppsVM) {
     val removiveis = apps.filter { !it.sistema || it.sistemaAtualizado }
     if (confirmar) {
         Dialogo(
-            onDismissRequest = { confirmar = false },
-            title = { Text(if (removiveis.size == 1) "Desinstalar ${removiveis[0].nome}?" else "Desinstalar ${removiveis.size} apps?") },
-            text = { Text("O Android pede a confirmação de cada app, um depois do outro.") },
-            dismissButton = { TextButton({ confirmar = false }) { Text("Cancelar") } },
-            confirmButton = {
-                TextButton({ confirmar = false; removiveis.forEach { desinstalar(ctx, it) }; vm.selecao.clear() }) {
-                    Text("Desinstalar", color = MaterialTheme.colorScheme.error)
-                }
-            },
+            { confirmar = false },
+            if (removiveis.size == 1) "Desinstalar ${removiveis[0].nome}?" else "Desinstalar ${removiveis.size} apps?",
+            "Desinstalar", { confirmar = false; removiveis.forEach { desinstalar(ctx, it) }; vm.selecao.clear() },
+            texto = "O Android pede a confirmação de cada app, um depois do outro.", perigo = true,
         )
     }
-    BarraAcoes(
-        listOf(
-            Acao(G.Extrair, "Extrair") { extrair(apps) },
-            Acao(G.Share, "Compartilhar") { compartilhar(apps) },
-            Acao(G.Trash, "Desinstalar", ativa = removiveis.isNotEmpty()) { confirmar = true },
-        ),
-        Modifier.navigationBarsPadding().padding(bottom = 12.dp),
-    )
+    Box(Modifier.fillMaxWidth().noPe(), contentAlignment = Alignment.Center) {
+        BarraAcoes(
+            listOf(
+                Acao(G.Extrair.desenho, "Extrair") { extrair(apps) },
+                Acao(G.Share.desenho, "Compartilhar") { compartilhar(apps) },
+                Acao(G.Trash.desenho, "Desinstalar", ativa = removiveis.isNotEmpty()) { confirmar = true },
+            ),
+            visivel = vm.selecao.isNotEmpty(),
+        )
+    }
 }
 
-/** Entrada das configurações, nos três pontos de Apps e de Ferramentas. */
-@Composable
-fun ItemConfiguracoes(vm: AppsVM, fechar: () -> Unit) = DropdownMenuItem({ Text("Configurações") }, { fechar(); vm.abrir(Tela.Ajustes) })
+/** Entrada das configurações, por último nos três pontos de Apps e de Ferramentas. */
+fun itemConfiguracoes(vm: AppsVM) = ItemDeMenu("Configurações") { vm.abrir(Tela.Ajustes) }
 
 @Composable
 fun TelaAjustes(vm: AppsVM) {
@@ -360,7 +346,7 @@ fun TelaAjustes(vm: AppsVM) {
     val escolherPasta = rememberEscolherPasta()
     val acesso = lido(vm, "acesso") { Uso.liberado(it) } == true
     LazyColumn(Modifier.fillMaxSize(), state = estado, contentPadding = PaddingValues(start = margemLateral(), end = margemLateral(), bottom = 40.dp)) {
-        item { CabecalhoTitulo(estado) }
+        item { CabecalhoTitulo() }
         item {
             Cartao {
                 Column(Modifier.padding(vertical = 6.dp)) {

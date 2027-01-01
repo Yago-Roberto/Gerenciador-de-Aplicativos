@@ -32,11 +32,11 @@ import com.appmanager.yrrc.data.Memoria
 import com.appmanager.yrrc.data.Semana
 import com.appmanager.yrrc.data.Trafego
 import com.appmanager.yrrc.data.Uso
-import com.appmanager.yrrc.ui.common.Abas
-import com.appmanager.yrrc.ui.common.Cartao
+import com.tema.yrrc.Abas
+import com.tema.yrrc.Cartao
 import com.appmanager.yrrc.ui.common.G
-import com.appmanager.yrrc.ui.common.Pilula
-import com.appmanager.yrrc.ui.common.RotuloSecao
+import com.tema.yrrc.Pilula
+import com.tema.yrrc.RotuloSecao
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

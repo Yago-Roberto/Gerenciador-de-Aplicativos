@@ -55,16 +55,17 @@ import com.appmanager.yrrc.data.Espaco
 import com.appmanager.yrrc.data.Memoria
 import com.appmanager.yrrc.data.Pacotes
 import com.appmanager.yrrc.data.Uso
-import com.appmanager.yrrc.ui.common.BotaoDeVidro
-import com.appmanager.yrrc.ui.common.Cartao
+import com.appmanager.yrrc.ui.common.BotaoIcone
+import com.tema.yrrc.Volta
+import com.tema.yrrc.Cartao
 import com.appmanager.yrrc.ui.common.G
 import com.appmanager.yrrc.ui.common.Glyph
-import com.appmanager.yrrc.ui.common.LocalParte
-import com.appmanager.yrrc.ui.common.Menu
-import com.appmanager.yrrc.ui.common.encolhe
-import com.appmanager.yrrc.ui.common.margemLateral
-import com.appmanager.yrrc.ui.common.sombraDoTopo
-import com.appmanager.yrrc.ui.common.tamanhoJanela
+import com.tema.yrrc.LocalParte
+import com.tema.yrrc.Menu
+import com.tema.yrrc.encolhe
+import com.tema.yrrc.margemLateral
+import com.tema.yrrc.sombraDoTopo
+import com.tema.yrrc.tamanhoJanela
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.Locale
@@ -112,7 +113,7 @@ private fun EmColuna(vm: AppsVM, d: Detalhe, baixa: Boolean) {
     val lado = margemLateral()
     val parte = LocalParte.current
     LazyColumn(Modifier.fillMaxSize(), state = estado, contentPadding = PaddingValues(start = lado, end = lado, bottom = 40.dp)) {
-        if (baixa && parte != null) item { Box(Modifier.statusBarsPadding().padding(top = 8.dp, start = if (parte.voltar == G.Back) 52.dp else 0.dp)) { EmLinha(d.a, 64.dp) } }
+        if (baixa && parte != null) item { Box(Modifier.statusBarsPadding().padding(top = 8.dp, start = if (parte.volta == Volta.Seta) 52.dp else 0.dp)) { EmLinha(d.a, 64.dp) } }
         else {
             item { Spacer(Modifier.statusBarsPadding().height(56.dp)) }
             item { Identidade(d.a.pacote, d.a.nome, listOf(d.a.pacote, versao(d.a))) }
@@ -130,7 +131,7 @@ private fun EmColuna(vm: AppsVM, d: Detalhe, baixa: Boolean) {
 @Composable
 private fun EmBlocos(vm: AppsVM, d: Detalhe) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().padding(start = 4.dp, end = 12.dp, top = 12.dp, bottom = 40.dp)) {
-        Box(Modifier.padding(start = if (LocalParte.current?.voltar == G.Back) 60.dp else 0.dp)) { EmLinha(d.a, 76.dp) }
+        Box(Modifier.padding(start = if (LocalParte.current?.volta == Volta.Seta) 60.dp else 0.dp)) { EmLinha(d.a, 76.dp) }
         Row(Modifier.fillMaxWidth().padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically) {
             Acoes(d.a, Modifier.weight(1f))
             Box(Modifier.weight(1f)) { Atalhos(vm, d.a.pacote, 0.dp) }
@@ -214,15 +215,15 @@ private fun TopoDetalhes(vm: AppsVM, a: App, sombra: Boolean) {
         Modifier.fillMaxWidth().then(if (sombra) Modifier.sombraDoTopo() else Modifier).statusBarsPadding().height(56.dp).padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (parte == null || parte.voltar == G.Back) BotaoDeVidro(G.Back, { vm.voltar() })
+        if (parte == null || parte.volta == Volta.Seta) BotaoIcone(G.Back, { vm.voltar() })
         Spacer(Modifier.weight(1f))
         Box {
-            BotaoDeVidro(G.More, { menu = true })
+            BotaoIcone(G.More, { menu = true })
             Menu(menu, { menu = false }) {
                 DropdownMenuItem({ Text("Informações do app no sistema") }, { menu = false; infoDoSistema(ctx, a.pacote) })
             }
         }
-        if (parte?.voltar == G.Close) { Spacer(Modifier.width(8.dp)); BotaoDeVidro(G.Close, { vm.voltar() }) }
+        if (parte?.volta == Volta.Fechar) { Spacer(Modifier.width(8.dp)); BotaoIcone(G.Close, { vm.voltar() }) }
     }
 }
 
@@ -283,7 +284,7 @@ private fun Acoes(a: App, modifier: Modifier = Modifier) {
                 ) {
                     Glyph(x.g, c, size = 24.dp)
                     Spacer(Modifier.height(6.dp))
-                    Text(x.t, autoSize = encolhe(13), fontSize = 13.sp, color = c, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+                    Text(x.t, autoSize = encolhe(13f), fontSize = 13.sp, color = c, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                 }
             }
         }
@@ -338,7 +339,7 @@ private fun RowScope.Redondo(g: G, t: String, n: String?, fundo: Color, frente: 
     ) {
         BolaIcone(g, 52.dp, fundo, if (ativa) frente else apagado)
         Spacer(Modifier.height(8.dp))
-        Text(t, autoSize = encolhe(12), fontSize = 12.sp, color = if (ativa) corTexto else apagado, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(t, autoSize = encolhe(12f), fontSize = 12.sp, color = if (ativa) corTexto else apagado, maxLines = 1, overflow = TextOverflow.Ellipsis)
         if (n != null) Text(n, fontSize = 12.sp, color = cs.onSurfaceVariant)
     }
 }

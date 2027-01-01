@@ -13,10 +13,10 @@ O código deste repositório é Copyright (C) 2026 Yago Roberto Reis Costa, sob 
 
 Texto da Apache License 2.0: `app/src/main/assets/licencas/apache-2.0.txt` e https://www.apache.org/licenses/LICENSE-2.0
 
-## Código reaproveitado dos apps Música e Documentos
+## Tema comum dos apps (submódulo `tema/`)
 
-- Tema, fonte do sistema, barra expansível, barras de vidro, chaves, diálogos e folhas vêm dos apps Música e Documentos,
-  do mesmo autor, que os licencia aqui sob a GPL-3.0-or-later.
+- Tema, fonte do sistema, cabeçalho que recolhe, barras de vidro, chaves, diálogos, folhas, pesquisa e ícones comuns
+  vêm do Tema (https://github.com/Yago-Roberto/Tema), do mesmo autor, sob a Apache License 2.0.
 
 ## Ícones
 

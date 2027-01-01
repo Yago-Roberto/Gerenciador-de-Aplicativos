@@ -27,10 +27,10 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.appmanager.yrrc.data.Ajustes
 import com.appmanager.yrrc.data.Filtro
 import com.appmanager.yrrc.ui.Tela
-import com.appmanager.yrrc.ui.common.AtrasDoVidro
-import com.appmanager.yrrc.ui.common.Dialogo
-import com.appmanager.yrrc.ui.common.Menu
-import com.appmanager.yrrc.ui.theme.AppsTheme
+import com.tema.yrrc.AtrasDoVidro
+import com.tema.yrrc.Dialogo
+import com.tema.yrrc.Menu
+import com.tema.yrrc.Tema
 import java.io.File
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -96,7 +96,7 @@ class VidroTest {
                 val cena = ActivityScenario.launch<MainActivity>(Intent(ctx, MainActivity::class.java))
                 cena.onActivity { a ->
                     a.setContent {
-                        AppsTheme {
+                        Tema {
                             AtrasDoVidro {
                                 Row(Modifier.fillMaxSize()) {
                                     Box(Modifier.weight(1f).fillMaxHeight().background(Color.Red))
@@ -105,7 +105,7 @@ class VidroTest {
                                 // O menu abre por cima da divisa
                                 if (menu) Box(Modifier.offset(60.dp, 240.dp).size(10.dp)) {
                                     Menu(true, {}) { Column { Box(Modifier.size(240.dp, 200.dp)); Text("fim") } }
-                                } else Dialogo({}, {}, text = { Box(Modifier.height(200.dp)) }, title = { Text("fim") })
+                                } else Dialogo({}, "fim", "OK", {}) { Box(Modifier.height(200.dp)) }
                             }
                         }
                     }

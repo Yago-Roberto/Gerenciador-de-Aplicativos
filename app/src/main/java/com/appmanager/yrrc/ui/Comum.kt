@@ -77,12 +77,12 @@ import com.appmanager.yrrc.data.Ajustes
 import com.appmanager.yrrc.data.App
 import com.appmanager.yrrc.data.Arquivos
 import com.appmanager.yrrc.data.Pacotes
-import com.appmanager.yrrc.ui.common.BarraTopo
-import com.appmanager.yrrc.ui.common.CoresNoVidro
+import com.tema.yrrc.BarraTopo
+import com.tema.yrrc.CoresNoVidro
 import com.appmanager.yrrc.ui.common.G
 import com.appmanager.yrrc.ui.common.Glyph
-import com.appmanager.yrrc.ui.common.MarcarTudo
-import com.appmanager.yrrc.ui.common.vidroDeJanela
+import com.tema.yrrc.MarcarTudo
+import com.tema.yrrc.vidroDeJanela
 import java.text.DateFormat
 import java.util.Date
 import kotlinx.coroutines.CancellationException
@@ -186,30 +186,8 @@ fun Vazio(g: G, t: String, apoio: String) {
  * no celular em pé.
  */
 @Composable
-fun Folha(aoFechar: () -> Unit, titulo: String? = null, conteudo: @Composable ColumnScope.() -> Unit) {
-    val cs = MaterialTheme.colorScheme
-    val entrada = remember { MutableTransitionState(false).apply { targetState = true } }
-    Dialog(aoFechar, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
-        Box(Modifier.fillMaxSize().clickable(interactionSource = null, indication = null, onClick = aoFechar), contentAlignment = Alignment.BottomCenter) {
-            AnimatedVisibility(entrada, enter = slideInVertically { it / 2 } + fadeIn()) {
-                Column(
-                    Modifier.widthIn(max = 480.dp).fillMaxWidth().navigationBarsPadding().padding(start = 8.dp, end = 8.dp, bottom = 8.dp)
-                        .vidroDeJanela()
-                        .clickable(interactionSource = null, indication = null) {}
-                        .heightIn(max = 640.dp).verticalScroll(rememberScrollState())
-                        .padding(vertical = 10.dp),
-                ) {
-                    CoresNoVidro {
-                        if (titulo != null) {
-                            Text(titulo, Modifier.padding(horizontal = 24.dp, vertical = 12.dp), fontSize = 20.sp, fontWeight = FontWeight.Medium, color = cs.onBackground)
-                        }
-                        conteudo()
-                    }
-                }
-            }
-        }
-    }
-}
+fun Folha(aoFechar: () -> Unit, titulo: String? = null, conteudo: @Composable ColumnScope.() -> Unit) =
+    com.tema.yrrc.Folha(aoFechar, titulo, conteudo)
 
 @Composable
 fun ItemFolha(g: G, t: String, cor: Color = MaterialTheme.colorScheme.onBackground, aoTocar: () -> Unit) {
@@ -256,14 +234,9 @@ fun TopoSelecao(vm: AppsVM, visiveis: List<App>, estado: LazyListState) {
     val todos = visiveis.isNotEmpty() && visiveis.all { it.pacote in vm.selecao }
     val total = remember(vm.selecao.toList(), vm.apps) { vm.selecionados().sumOf { it.tamanho } }
     val ctx = LocalContext.current
-    BarraTopo(
-        if (n == 1) "1 selecionado" else "$n selecionados", tamanho(ctx, total), estado,
-        inicio = {
-            MarcarTudo(todos) {
-                if (todos) vm.selecao.clear() else { vm.selecao.clear(); vm.selecao.addAll(visiveis.map { it.pacote }) }
-            }
-        },
-    )
+    com.tema.yrrc.TopoSelecao(n, todos, {
+        if (todos) vm.selecao.clear() else { vm.selecao.clear(); vm.selecao.addAll(visiveis.map { it.pacote }) }
+    }, estado, tamanho(ctx, total))
 }
 
 /* ---------- ações nos apps ---------- */

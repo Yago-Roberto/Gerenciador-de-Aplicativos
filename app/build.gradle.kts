@@ -62,6 +62,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":tema-ui"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)

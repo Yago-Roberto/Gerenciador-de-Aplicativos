@@ -40,11 +40,11 @@ import com.appmanager.yrrc.data.Permissao
 import com.appmanager.yrrc.data.Recusa
 import com.appmanager.yrrc.data.TipoPermissao
 import com.appmanager.yrrc.ui.common.BotaoIcone
-import com.appmanager.yrrc.ui.common.Cartao
-import com.appmanager.yrrc.ui.common.Divisoria
+import com.tema.yrrc.Cartao
+import com.tema.yrrc.Divisoria
 import com.appmanager.yrrc.ui.common.G
 import com.appmanager.yrrc.ui.common.Glyph
-import com.appmanager.yrrc.ui.common.Menu
+import com.tema.yrrc.Menu
 
 /** Analisar e instalar: abre um APK ou um pacote com APKs, compara com o instalado e instala. */
 @Composable

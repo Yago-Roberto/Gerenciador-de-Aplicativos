@@ -72,19 +72,21 @@ import com.appmanager.yrrc.data.Pacotes
 import com.appmanager.yrrc.data.Permissao
 import com.appmanager.yrrc.data.TipoComponente
 import com.appmanager.yrrc.data.TipoPermissao
-import com.appmanager.yrrc.ui.common.BarraTopo
-import com.appmanager.yrrc.ui.common.BotaoDeVidro
+import com.tema.yrrc.Volta
+import com.tema.yrrc.RotuloSecao
+import com.tema.yrrc.rememberHistoricoBusca
+import com.tema.yrrc.BarraTopo
 import com.appmanager.yrrc.ui.common.BotaoIcone
-import com.appmanager.yrrc.ui.common.CabecalhoTitulo
-import com.appmanager.yrrc.ui.common.Cartao
-import com.appmanager.yrrc.ui.common.Divisoria
-import com.appmanager.yrrc.ui.common.EspacoRolagem
+import com.tema.yrrc.CabecalhoTitulo
+import com.tema.yrrc.Cartao
+import com.tema.yrrc.Divisoria
+import com.tema.yrrc.EspacoRolagem
 import com.appmanager.yrrc.ui.common.G
 import com.appmanager.yrrc.ui.common.Glyph
-import com.appmanager.yrrc.ui.common.GrupoOpcoes
-import com.appmanager.yrrc.ui.common.LocalParte
-import com.appmanager.yrrc.ui.common.Pilula
-import com.appmanager.yrrc.ui.common.margemLateral
+import com.tema.yrrc.GrupoOpcoes
+import com.tema.yrrc.LocalParte
+import com.tema.yrrc.Pilula
+import com.tema.yrrc.margemLateral
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -116,7 +118,7 @@ fun TelaPermissoes(vm: AppsVM, alvo: String) {
 
     Box(Modifier.fillMaxSize().background(cs.background)) {
         LazyColumn(Modifier.fillMaxSize(), state = estado, contentPadding = PaddingValues(start = margemLateral(), end = margemLateral(), bottom = 40.dp)) {
-            item { CabecalhoTitulo(estado) }
+            item { CabecalhoTitulo() }
             item {
                 LazyRow(Modifier.padding(bottom = 10.dp), contentPadding = PaddingValues(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     itemsIndexed(abas) { i, (t, l) -> Pilula("$t ${l.size}", grupo == i) { grupo = i } }
@@ -171,7 +173,7 @@ fun TelaComponentes(vm: AppsVM, alvo: String) {
 
     Box(Modifier.fillMaxSize().background(cs.background)) {
         LazyColumn(Modifier.fillMaxSize(), state = estado, contentPadding = PaddingValues(start = margemLateral(), end = margemLateral(), bottom = 40.dp)) {
-            item { CabecalhoTitulo(estado) }
+            item { CabecalhoTitulo() }
             item {
                 LazyRow(Modifier.padding(bottom = 10.dp), contentPadding = PaddingValues(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(TipoComponente.entries) { t -> Pilula("${t.rotulo} ${todos.count { it.tipo == t }}", t == tipo) { tipo = t } }
@@ -232,12 +234,12 @@ fun TelaManifesto(vm: AppsVM, alvo: String) {
     Column(Modifier.fillMaxSize().background(cs.background).statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically) {
             val parte = LocalParte.current
-            if (parte == null || parte.voltar == G.Back) { BotaoDeVidro(G.Back, { vm.voltar() }); Spacer(Modifier.width(8.dp)) } else Spacer(Modifier.width(10.dp))
+            if (parte == null || parte.volta == Volta.Seta) { BotaoIcone(G.Back, { vm.voltar() }); Spacer(Modifier.width(8.dp)) } else Spacer(Modifier.width(10.dp))
             Text("Manifesto", Modifier.weight(1f), fontSize = 19.sp, color = cs.onBackground)
-            BotaoDeVidro(G.Copiar, { texto?.getOrNull()?.let { copiar(ctx, "Manifesto", it) } })
+            BotaoIcone(G.Copiar, { texto?.getOrNull()?.let { copiar(ctx, "Manifesto", it) } })
             Spacer(Modifier.width(8.dp))
-            BotaoDeVidro(G.Salvar, { salvar.launch("${vm.nome(alvo)} AndroidManifest.xml") })
-            if (parte?.voltar == G.Close) { Spacer(Modifier.width(8.dp)); BotaoDeVidro(G.Close, { vm.voltar() }) }
+            BotaoIcone(G.Salvar, { salvar.launch("${vm.nome(alvo)} AndroidManifest.xml") })
+            if (parte?.volta == Volta.Fechar) { Spacer(Modifier.width(8.dp)); BotaoIcone(G.Close, { vm.voltar() }) }
         }
         when {
             texto == null -> Box(Modifier.fillMaxSize())
@@ -291,7 +293,7 @@ fun TelaCertificado(vm: AppsVM, alvo: String) {
 
     Box(Modifier.fillMaxSize().background(cs.background)) {
         LazyColumn(Modifier.fillMaxSize(), state = estado, contentPadding = PaddingValues(start = margemLateral(), end = margemLateral(), bottom = 40.dp)) {
-            item { CabecalhoTitulo(estado) }
+            item { CabecalhoTitulo() }
             val lista = certs
             if (lista != null && lista.isEmpty()) item { Vazio(G.Chave, "Sem certificado", "O Android não informou a assinatura deste app.") }
             lista?.forEachIndexed { i, c ->
@@ -359,35 +361,27 @@ private fun CamposNome(n: Nome) {
 
 @Composable
 fun TelaPesquisa(vm: AppsVM) {
-    val cs = MaterialTheme.colorScheme
     var busca by rememberSaveable { mutableStateOf("") }
-    val foco = remember { FocusRequester() }
     val sel = rememberSelecionar(vm)
-    LaunchedEffect(Unit) { foco.requestFocus() }
+    val historico = rememberHistoricoBusca("apps")
     val achados = remember(busca, vm.apps) { vm.procurar(busca) }
+    val recentes = remember(vm.apps) { vm.apps.filter { !it.sistema }.sortedByDescending { it.atualizado }.take(4) }
 
-    Box(Modifier.fillMaxSize().background(cs.background)) {
-        Column(Modifier.fillMaxSize().statusBarsPadding().imePadding()) {
-            Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-                BotaoDeVidro(G.Back, { vm.voltar() })
-                Spacer(Modifier.width(8.dp))
-                Row(Modifier.weight(1f).height(46.dp).clip(RoundedCornerShape(23.dp)).background(cs.surfaceContainerHigh).padding(horizontal = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically) {
-                    Glyph(G.Search, cs.onSurfaceVariant, size = 20.dp)
-                    Spacer(Modifier.width(10.dp))
-                    Box(Modifier.weight(1f)) {
-                        if (busca.isEmpty()) Text("Pesquisar por nome ou pacote", fontSize = 16.sp, color = cs.onSurfaceVariant, maxLines = 1)
-                        BasicTextField(busca, { busca = it }, Modifier.fillMaxWidth().focusRequester(foco), singleLine = true,
-                            textStyle = TextStyle(fontSize = 16.sp, color = cs.onBackground), cursorBrush = SolidColor(cs.primary),
-                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search))
-                    }
-                    if (busca.isNotEmpty()) BotaoIcone(G.Close, { busca = "" }, tamanho = 36.dp, tint = cs.onSurfaceVariant, descricao = "Limpar")
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        com.tema.yrrc.TelaPesquisa(
+            busca, { busca = it }, { vm.voltar() }, historico,
+            dica = "Pesquisar por nome ou pacote",
+            completar = { t -> com.tema.yrrc.Busca.completar(t, vm.apps.map { it.nome }) },
+            sugestoes = {
+                if (recentes.isNotEmpty()) {
+                    item { RotuloSecao("Atualizados há pouco") }
+                    items(recentes, key = { "r_" + it.pacote }) { a -> LinhaApp(vm, a, sel) }
                 }
-            }
-            LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(bottom = 140.dp)) {
-                if (busca.isNotBlank() && achados.isEmpty()) item { Vazio(G.Search, "Nada encontrado", "Tente outra palavra.") }
-                items(achados, key = { it.pacote }) { a -> LinhaApp(vm, a, sel) }
-            }
+            },
+        ) {
+            if (achados.isEmpty()) item { Vazio(G.Search, "Nada encontrado", "Tente outra palavra.") }
+            items(achados, key = { it.pacote }) { a -> LinhaApp(vm, a, sel) }
+            item { Spacer(Modifier.height(140.dp)) }
         }
         if (vm.selecionando) Box(Modifier.align(Alignment.BottomCenter)) { BarraSelecao(vm) }
     }
@@ -403,13 +397,13 @@ fun TelaLicencas(vm: AppsVM) {
     val textos = remember {
         listOf(
             "Gerenciador de Aplicativos: GNU GPL 3.0 ou posterior" to "licencas/gpl-3.0.txt",
-            "AndroidX, Jetpack Compose, Kotlin e Haze: Apache 2.0" to "licencas/apache-2.0.txt",
+            "Tema (tema comum dos apps, Yago Roberto Reis Costa), AndroidX, Jetpack Compose, Kotlin e Haze: Apache 2.0" to "licencas/apache-2.0.txt",
         ).map { (t, f) -> t to runCatching { ctx.assets.open(f).bufferedReader().use { it.readText() } }.getOrDefault("") }
     }
     var aberto by rememberSaveable { mutableStateOf(-1) }
     Box(Modifier.fillMaxSize().background(cs.background)) {
         LazyColumn(Modifier.fillMaxSize(), state = estado, contentPadding = PaddingValues(start = margemLateral(), end = margemLateral(), bottom = 40.dp)) {
-            item { CabecalhoTitulo(estado) }
+            item { CabecalhoTitulo() }
             itemsIndexed(textos) { i, (t, corpo) ->
                 Cartao(Modifier.padding(bottom = 12.dp)) {
                     Column(Modifier.fillMaxWidth().padding(20.dp)) {
