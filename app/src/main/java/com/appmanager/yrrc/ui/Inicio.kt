@@ -88,7 +88,7 @@ import com.tema.yrrc.EspacoRolagem
 import com.appmanager.yrrc.ui.common.G
 import com.appmanager.yrrc.ui.common.Glyph
 import com.tema.yrrc.ItemBarra
-import com.tema.yrrc.ItemDaBarra
+import com.tema.yrrc.TrilhoDeAbas
 import com.tema.yrrc.LinhaChave
 import com.tema.yrrc.LocalParte
 import com.tema.yrrc.LocalVidro
@@ -109,22 +109,13 @@ fun espacoPe(): Dp = if (LocalParte.current?.trilho == true) 40.dp else espacoDa
 private val ICONE_LINHA = 46.dp
 private val ICONE_GRADE = 54.dp
 
-private val ABAS = listOf(ItemBarra(G.Pontos.desenho, "Apps"), ItemBarra(G.Ferramentas.desenho, "Ferramentas"))
+// Abas só com texto (https://developer.samsung.com/one-ui/comp/bottom-navigation.html)
+private val ABAS = listOf(ItemBarra("Apps"), ItemBarra("Ferramentas"))
 
-/** Apps e Ferramentas numa coluna, para o dobrável na mesa. O celular deitado fica com a barra em pílula embaixo. */
+/** Apps e Ferramentas numa coluna, em tela média ou maior e no dobrável na mesa. O celular fica com a barra embaixo. */
 @Composable
 fun Trilho(vm: AppsVM) {
-    val cs = MaterialTheme.colorScheme
-    Column(
-        Modifier.width(TRILHO).fillMaxHeight().statusBarsPadding().navigationBarsPadding().padding(horizontal = 2.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
-    ) {
-        ABAS.forEachIndexed { i, x ->
-            val sel = vm.aba == i
-            ItemDaBarra(x.desenho, x.rotulo, if (sel) cs.onBackground else cs.onBackground.copy(alpha = Cores.ALFA_ABA_INATIVA), sel,
-                Modifier.fillMaxWidth().selectable(sel, role = Role.Tab) { vm.mudarAba(i) }, destaque = sel)
-        }
-    }
+    TrilhoDeAbas(ABAS, vm.aba, vm::mudarAba, Modifier.width(TRILHO).fillMaxHeight().statusBarsPadding().navigationBarsPadding())
 }
 
 /** Tela inicial: Apps e Ferramentas na barra de vidro. */
