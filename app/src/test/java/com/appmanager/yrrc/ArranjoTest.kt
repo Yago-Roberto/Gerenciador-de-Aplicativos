@@ -20,7 +20,7 @@ class ArranjoTest {
 
     @Test fun cadaTamanhoTemOSeu() {
         assertEquals(Arranjo.CELULAR, arranjo(412.dp, 915.dp, null))
-        assertEquals(Arranjo.DEITADO, arranjo(890.dp, 411.dp, null))
+        assertEquals(Arranjo.CELULAR, arranjo(890.dp, 411.dp, null))
         assertEquals(Arranjo.TABLET, arranjo(1280.dp, 800.dp, null))
         assertEquals(Arranjo.TABLET, arranjo(800.dp, 1280.dp, null))
         assertEquals(Arranjo.LIVRO, arranjo(750.dp, 832.dp, Dobra(true, false, 375.dp, 375.dp)))

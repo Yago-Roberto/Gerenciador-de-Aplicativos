@@ -81,9 +81,16 @@ class TelaGrandeTest {
         print("grande_dobravel")
 
         tela(890, 411)
-        ate("celular deitado mostra a lista e os detalhes") { naTela("Usuário") && naTela("Desinstalar") && naTela("Ferramentas") }
+        ate("celular deitado mostra uma tela por vez") { naTela("Desinstalar") && !naTela("Usuário") }
         cena.onActivity { assertSame("a tela não pode recomeçar", primeira, it) }
+        print("deitado_detalhes")
+        inst.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+        ate("celular deitado tem a barra de Apps e Ferramentas embaixo") { naTela("Usuário") && naTela("Ferramentas") }
         print("deitado")
+        cena.onActivity { it.vm.mudarAba(1) }
+        ate("celular deitado mostra as ferramentas") { naTela("Uso dos apps") }
+        print("deitado_ferramentas")
+        cena.onActivity { it.vm.mudarAba(0) }
 
         tela(1280, 800)
         ate("tablet mostra a lista e os blocos") { naTela("Usuário") && naTela("Informações") && naTela("Espaço utilizado") }

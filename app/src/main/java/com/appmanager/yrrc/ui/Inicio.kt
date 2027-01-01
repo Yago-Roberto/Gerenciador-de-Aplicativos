@@ -111,7 +111,7 @@ private val ICONE_GRADE = 54.dp
 
 private val ABAS = listOf(ItemBarra(G.Pontos.desenho, "Apps"), ItemBarra(G.Ferramentas.desenho, "Ferramentas"))
 
-/** Apps e Ferramentas numa coluna, para quando falta altura: celular deitado e dobrável na mesa. */
+/** Apps e Ferramentas numa coluna, para o dobrável na mesa. O celular deitado fica com a barra em pílula embaixo. */
 @Composable
 fun Trilho(vm: AppsVM) {
     val cs = MaterialTheme.colorScheme

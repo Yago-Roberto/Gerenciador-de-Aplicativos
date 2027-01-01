@@ -22,12 +22,10 @@ import kotlinx.coroutines.flow.map
 data class Dobra(val vertical: Boolean, val meioAberta: Boolean, val inicio: Dp, val fim: Dp)
 
 enum class Arranjo(val dividido: Boolean) {
-    /** Uma tela por vez, com a barra em pílula. */
+    /** Uma tela por vez, com a barra em pílula embaixo. Também no celular deitado, como na Galeria. */
     CELULAR(false),
     /** Tipo flip meio aberto: uma tela por vez, e os detalhes se dividem na dobra. */
     FLIP(false),
-    /** Celular deitado: coluna de ícones, lista e detalhes. */
-    DEITADO(true),
     /** Dobrável aberto: uma página para cada tela, e as de dentro empurram as de fora para a esquerda. */
     LIVRO(true),
     /** Tablet deitado ou em pé: a lista sempre à esquerda. */
@@ -36,7 +34,7 @@ enum class Arranjo(val dividido: Boolean) {
     MESA(true),
 }
 
-/** Largura da coluna de ícones do celular deitado e da mesa. */
+/** Largura da coluna de ícones do dobrável na mesa. */
 val TRILHO = 92.dp
 
 fun arranjo(largura: Dp, altura: Dp, dobra: Dobra?): Arranjo {
@@ -44,7 +42,8 @@ fun arranjo(largura: Dp, altura: Dp, dobra: Dobra?): Arranjo {
         return if (largura >= 600.dp) Arranjo.MESA else Arranjo.FLIP
     val emPe = altura >= largura * 1.3f
     return when {
-        altura < 600.dp -> if (largura >= 700.dp) Arranjo.DEITADO else Arranjo.CELULAR
+        // Celular deitado: uma tela por vez e a barra em pílula embaixo, centrada, como na Galeria
+        altura < 600.dp -> Arranjo.CELULAR
         largura >= 1000.dp || emPe && largura >= 700.dp -> Arranjo.TABLET
         !emPe && largura >= 600.dp -> Arranjo.LIVRO
         else -> Arranjo.CELULAR
@@ -54,7 +53,6 @@ fun arranjo(largura: Dp, altura: Dp, dobra: Dobra?): Arranjo {
 /** Largura da parte da esquerda e do vão até a da direita. No dobrável seguem a dobra, se ela desce perto do meio. */
 fun esquerda(arranjo: Arranjo, largura: Dp, dobra: Dobra?): Pair<Dp, Dp> = when (arranjo) {
     Arranjo.TABLET -> (if (largura >= 1000.dp) 420.dp else 350.dp) to 0.dp
-    Arranjo.DEITADO -> minOf(368.dp, (largura - TRILHO) * 0.46f) to 0.dp
     else -> if (dobra != null && dobra.vertical && dobra.inicio >= largura * 0.35f && dobra.fim <= largura * 0.65f) dobra.inicio to dobra.fim - dobra.inicio
     else largura / 2 to 0.dp
 }
