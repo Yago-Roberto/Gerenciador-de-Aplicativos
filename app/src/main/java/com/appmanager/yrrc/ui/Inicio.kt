@@ -121,7 +121,7 @@ fun Trilho(vm: AppsVM) {
     ) {
         ABAS.forEachIndexed { i, x ->
             val sel = vm.aba == i
-            ItemDaBarra(x.desenho, x.rotulo, if (sel) cs.onBackground else cs.onBackground.copy(alpha = Cores.ALFA_ABA_INATIVA), sel,
+            ItemDaBarra(if (sel) x.cheio else x.desenho, x.rotulo, if (sel) cs.onBackground else cs.onBackground.copy(alpha = Cores.ALFA_ABA_INATIVA), sel,
                 Modifier.fillMaxWidth().selectable(sel, role = Role.Tab) { vm.mudarAba(i) }, destaque = sel)
         }
     }
