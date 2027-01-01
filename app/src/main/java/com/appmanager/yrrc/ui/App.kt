@@ -194,15 +194,13 @@ private fun Dividida(vm: AppsVM, arranjo: Arranjo, janela: DpSize, dobra: Dobra?
                 Lado(p.esquerda, Parte(janela.width - TRILHO, janela.height - d.fim, trilho = true, colunas = 2, embaixo = true), telas)
             }
         } else Row(Modifier.fillMaxSize()) {
-            val trilho = arranjo == Arranjo.DEITADO
             val (larg, vao) = esquerda(arranjo, janela.width, dobra)
-            if (trilho) Trilho(vm)
             Box(Modifier.width(larg).fillMaxHeight()) {
-                Lado(p.esquerda, Parte(larg, janela.height, if (p.desliza) Volta.Seta else null, trilho), telas)
+                Lado(p.esquerda, Parte(larg, janela.height, if (p.desliza) Volta.Seta else null), telas)
             }
             Spacer(Modifier.width(vao))
             Box(Modifier.weight(1f).fillMaxHeight()) {
-                Lado(p.direita, Parte(janela.width - larg - vao - if (trilho) TRILHO else 0.dp, janela.height, voltaDireita), telas, if (dentro > 0) progresso else ZERO)
+                Lado(p.direita, Parte(janela.width - larg - vao, janela.height, voltaDireita), telas, if (dentro > 0) progresso else ZERO)
             }
         }
     }
