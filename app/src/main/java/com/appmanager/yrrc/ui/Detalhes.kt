@@ -284,7 +284,8 @@ private fun Acoes(a: App, modifier: Modifier = Modifier) {
                 ) {
                     Glyph(x.g, c, size = 24.dp)
                     Spacer(Modifier.height(6.dp))
-                    Text(x.t, autoSize = encolhe(13f), fontSize = 13.sp, color = c, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+                    // Rótulo longo, como "Desfazer atualizações", quebra a linha em vez de encolher ou ser cortado
+                    Text(x.t, fontSize = 13.sp, lineHeight = 16.sp, color = c, maxLines = 2, textAlign = TextAlign.Center)
                 }
             }
         }
@@ -339,7 +340,7 @@ private fun RowScope.Redondo(g: G, t: String, n: String?, fundo: Color, frente: 
     ) {
         BolaIcone(g, 52.dp, fundo, if (ativa) frente else apagado)
         Spacer(Modifier.height(8.dp))
-        Text(t, autoSize = encolhe(12f), fontSize = 12.sp, color = if (ativa) corTexto else apagado, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(t, fontSize = 13.sp, lineHeight = 16.sp, color = if (ativa) corTexto else apagado, maxLines = 2, textAlign = TextAlign.Center)
         if (n != null) Text(n, fontSize = 12.sp, color = cs.onSurfaceVariant)
     }
 }

@@ -70,12 +70,22 @@ class PrintsTest {
             print("certificado_$tema")
             cena.onActivity { a -> a.vm.pilha.retainAll(listOf(Tela.Inicio)); a.vm.ir(Tela.Detalhes("com.android.settings")) }
             print("detalhes_sistema_$tema")
+            // App do sistema com atualização: o botão vira "Desfazer atualizações", que precisa caber inteiro
+            var atualizado: String? = null
+            cena.onActivity { a -> atualizado = a.vm.apps.firstOrNull { it.sistemaAtualizado }?.pacote }
+            atualizado?.let { p ->
+                cena.onActivity { a -> a.vm.pilha.retainAll(listOf(Tela.Inicio)); a.vm.ir(Tela.Detalhes(p)) }
+                print("detalhes_atualizado_$tema")
+            }
             cena.onActivity { a -> a.vm.pilha.retainAll(listOf(Tela.Inicio)); a.vm.aba = 1 }
             print("ferramentas_$tema")
             for ((nome, tela) in listOf("painel" to Tela.Painel, "permissao" to Tela.NoPainel("Localizacao"), "memoria" to Tela.Memoria, "uso" to Tela.Uso, "estatisticas" to Tela.Estatisticas)) {
                 cena.onActivity { it.vm.abrir(tela) }
                 print("${nome}_$tema", 3000)
             }
+            // Estatísticas rolada: o botão de escolher os apps, sozinho no topo, fica num círculo de vidro
+            shell("input swipe 540 1700 540 700 400")
+            print("estatisticas_rolado_$tema")
             cena.onActivity { a -> a.vm.abrir(Tela.Arquivo); a.vm.analisar(Uri.fromFile(File(ctx.applicationInfo.sourceDir))) }
             print("arquivo_$tema", 4000)
             cena.onActivity { a -> a.vm.abrir(Tela.Ajustes) }
