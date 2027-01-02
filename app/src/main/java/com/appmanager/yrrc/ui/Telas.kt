@@ -244,8 +244,9 @@ fun TelaManifesto(vm: AppsVM, alvo: String) {
         when {
             texto == null -> Box(Modifier.fillMaxSize())
             texto!!.isFailure -> Vazio(G.Codigo, "Não deu para ler o manifesto", texto!!.exceptionOrNull()?.message ?: "")
-            else -> Cartao(Modifier.padding(bottom = 12.dp).navigationBarsPadding()) {
-                LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = 12.dp)) {
+            else -> Cartao(Modifier.padding(bottom = 12.dp).navigationBarsPadding()) { Box {
+                val lista = rememberLazyListState()
+                LazyColumn(Modifier.fillMaxSize(), state = lista, contentPadding = PaddingValues(vertical = 12.dp)) {
                     itemsIndexed(linhas) { i, l ->
                         Row(Modifier.fillMaxWidth().padding(end = 12.dp)) {
                             Text("${i + 1}", Modifier.width(40.dp).padding(end = 8.dp), fontSize = 11.sp, color = cs.onSurfaceVariant,
@@ -254,7 +255,9 @@ fun TelaManifesto(vm: AppsVM, alvo: String) {
                         }
                     }
                 }
-            }
+                // Manifesto longo: voltar ao topo, como nas listas
+                BotaoVoltarAoTopo(lista, Modifier.align(Alignment.BottomCenter).padding(bottom = 16.dp), aPartirDe = 30)
+            } }
         }
     }
 }

@@ -430,8 +430,17 @@ private fun CartaoEspaco(d: Detalhe, colunas: Int, modifier: Modifier = Modifier
     val ctx = LocalContext.current
     val e = d.espaco
     Bloco("Espaço utilizado", modifier) {
-        if (e != null) Campos(colunas, listOf("Aplicativo" to tamanho(ctx, e.app), "Dados" to tamanho(ctx, e.dados), "Cache" to tamanho(ctx, e.cache), "Total" to tamanho(ctx, e.total)))
-        else {
+        if (e != null) {
+            // Barra dividida com as três partes e a legenda embaixo, como em Memória
+            val c = coresGrafico()
+            Column(Modifier.padding(horizontal = 18.dp, vertical = 8.dp)) {
+                BarraPartes(listOf(e.app to c.azul, e.dados to c.laranja, e.cache to c.verde), e.total)
+                Spacer(Modifier.height(10.dp))
+                ItemLegenda(c.azul, "Aplicativo", tamanho(ctx, e.app))
+                ItemLegenda(c.laranja, "Dados", tamanho(ctx, e.dados))
+                ItemLegenda(c.verde, "Cache", tamanho(ctx, e.cache))
+            }
+        } else {
             Campo("Aplicativo", tamanho(ctx, d.a.tamanho))
             if (!d.acesso) Text("Dados e cache aparecem com o acesso a uso liberado.", Modifier.padding(horizontal = 20.dp, vertical = 6.dp), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }

@@ -2,6 +2,8 @@
 // Copyright (C) 2026 Yago Roberto Reis Costa
 package com.appmanager.yrrc.ui
 
+import com.tema.yrrc.tamanhoJanela
+import com.tema.yrrc.valores.Regras
 import android.net.Uri
 import android.content.Intent
 import com.tema.yrrc.TelaSobre
@@ -182,16 +184,26 @@ private fun AbaApps(vm: AppsVM) {
 
     val blocos = remember(visiveis, Ajustes.ordem) { agrupar(visiveis, Ajustes.ordem, LocalDate.now()) }
     val recolhidos = remember { mutableStateListOf<String>() }
+    // Celular deitado: o topo fica só com os botões, e os filtros sobem para a mesma linha, à esquerda
+    val janela = tamanhoJanela()
+    val deitado = LocalParte.current == null && with(LocalDensity.current) {
+        Regras.soBotoesNoTopo(janela.width.toDp().value, janela.height.toDp().value, false)
+    }
+    // Ao começar a seleção, o título já aparece recolhido, como no concept
+    LaunchedEffect(vm.selecionando) {
+        if (vm.selecionando && estado.firstVisibleItemIndex == 0) estado.animateScrollToItem(1)
+    }
+    val filtros: @Composable (Modifier) -> Unit = { m ->
+        // Filtros lado a lado, sem espaço: a folga de cada um deixa os textos a 28 dp, como na Galeria
+        LazyRow(m, contentPadding = PaddingValues(horizontal = Medidas.CARTAO_BORDA.dp)) {
+            items(Filtro.entries) { f -> Pilula(f.rotulo, f == Ajustes.filtro) { Ajustes.filtro(f); vm.selecao.clear() } }
+        }
+    }
 
     Box(Modifier.fillMaxSize()) {
         LazyColumn(Modifier.fillMaxSize().fonteVidro().somePeloPe(), state = estado, contentPadding = PaddingValues(start = lateral, end = lateral, bottom = espacoPe())) {
             item { CabecalhoTitulo() }
-            item {
-                // Filtros lado a lado, sem espaço: a folga de cada um deixa os textos a 28 dp, como na Galeria
-                LazyRow(Modifier.padding(top = 2.dp, bottom = 2.dp), contentPadding = PaddingValues(horizontal = Medidas.CARTAO_BORDA.dp)) {
-                    items(Filtro.entries) { f -> Pilula(f.rotulo, f == Ajustes.filtro) { Ajustes.filtro(f); vm.selecao.clear() } }
-                }
-            }
+            if (!deitado) item { filtros(Modifier.padding(top = 2.dp, bottom = 2.dp)) }
             if (visiveis.isEmpty() && !vm.carregando) item {
                 Vazio(G.Pontos, if (Ajustes.filtro == Filtro.Desativados) "Nenhum app desativado" else "Nenhum app aqui", "Troque o filtro para ver os outros apps.")
             }
@@ -242,6 +254,9 @@ private fun AbaApps(vm: AppsVM) {
             ),
             fimDoMenu = itemConfiguracoes(vm),
         )
+        if (deitado && !vm.selecionando) {
+            Box(Modifier.statusBarsPadding().height(56.dp).fillMaxWidth(0.62f), contentAlignment = Alignment.CenterStart) { filtros(Modifier) }
+        }
     }
 }
 
