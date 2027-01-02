@@ -1,0 +1,316 @@
+D/AndroidRuntime(  327): >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+I/AndroidRuntime(  327): Using default boot image
+I/AndroidRuntime(  327): Leaving lock profiling enabled
+I/AndroidRuntime(  848): VM exiting with result code 0, cleanup skipped.
+I/AndroidRuntime( 5215): VM exiting with result code 0, cleanup skipped.
+I/AndroidRuntime( 5473): VM exiting with result code 0, cleanup skipped.
+I/PackageDexOptimizer(  530): Running dexopt (dexoptNeeded=1) on: /data/app/~~_B60dO0AnyM-EzeetZ2OoQ==/com.appmanager.yrrc.debug-X0HZPp-_bHKQdNBSKJUx0g==/base.apk pkg=com.appmanager.yrrc.debug isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~_B60dO0AnyM-EzeetZ2OoQ==/com.appmanager.yrrc.debug-X0HZPp-_bHKQdNBSKJUx0g==/oat classLoaderContext=PCL[]{PCL[/system_ext/framework/androidx.window.sidecar.jar]}
+V/installd(  474): DexInv: --- BEGIN '/data/app/~~_B60dO0AnyM-EzeetZ2OoQ==/com.appmanager.yrrc.debug-X0HZPp-_bHKQdNBSKJUx0g==/base.apk' ---
+V/installd(  474): Running /apex/com.android.art/bin/dex2oat64 in=base.apk out=/data/app/~~_B60dO0AnyM-EzeetZ2OoQ==/com.appmanager.yrrc.debug-X0HZPp-_bHKQdNBSKJUx0g==/oat/x86_64/base.odex
+W/dex2oat64( 6154): /apex/com.android.art/bin/dex2oat64 --zip-fd=8 --zip-location=base.apk --oat-fd=9 --oat-location=/data/app/~~_B60dO0AnyM-EzeetZ2OoQ==/com.appmanager.yrrc.debug-X0HZPp-_bHKQdNBSKJUx0g==/oat/x86_64/base.odex --input-vdex-fd=-1 --output-vdex-fd=10 --swap-fd=11 --classpath-dir=/data/app/~~_B60dO0AnyM-EzeetZ2OoQ==/com.appmanager.yrrc.debug-X0HZPp-_bHKQdNBSKJUx0g== --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.sidecar.jar]} --compact-dex-level=none --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:37 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m
+I/dex2oat64( 6154): /apex/com.android.art/bin/dex2oat64 --input-vdex-fd=-1 --output-vdex-fd=10 --classpath-dir=/data/app/~~_B60dO0AnyM-EzeetZ2OoQ==/com.appmanager.yrrc.debug-X0HZPp-_bHKQdNBSKJUx0g== --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.sidecar.jar]} --compact-dex-level=none --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info
+V/installd(  474): DexInv: --- END '/data/app/~~_B60dO0AnyM-EzeetZ2OoQ==/com.appmanager.yrrc.debug-X0HZPp-_bHKQdNBSKJUx0g==/base.apk' (success) ---
+V/BackupManagerService(  530): [UserID:0] restoreAtInstall pkg=com.appmanager.yrrc.debug token=1 restoreSet=0
+I/MediaProvider( 1532): Invalidating LocalCallingIdentity cache for package com.appmanager.yrrc.debug. Reason: package android.intent.action.PACKAGE_ADDED
+D/MediaPlayerList(  779): Name of package changed: com.appmanager.yrrc.debug
+I/GsaVoiceInteractionSrv( 1506): O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.appmanager.yrrc.debug flg=0x4000010 (has extras) }
+I/PackageDexOptimizer(  530): Running dexopt (dexoptNeeded=1) on: /data/app/~~JX2WpkxjYSOYgpTEk_09mQ==/com.appmanager.yrrc.debug.test-2VvGPpaAi00OpN5barykNg==/base.apk pkg=com.appmanager.yrrc.debug.test isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~JX2WpkxjYSOYgpTEk_09mQ==/com.appmanager.yrrc.debug.test-2VvGPpaAi00OpN5barykNg==/oat classLoaderContext=PCL[]{}
+V/installd(  474): DexInv: --- BEGIN '/data/app/~~JX2WpkxjYSOYgpTEk_09mQ==/com.appmanager.yrrc.debug.test-2VvGPpaAi00OpN5barykNg==/base.apk' ---
+V/installd(  474): Running /apex/com.android.art/bin/dex2oat64 in=base.apk out=/data/app/~~JX2WpkxjYSOYgpTEk_09mQ==/com.appmanager.yrrc.debug.test-2VvGPpaAi00OpN5barykNg==/oat/x86_64/base.odex
+W/dex2oat64( 6409): /apex/com.android.art/bin/dex2oat64 --zip-fd=8 --zip-location=base.apk --oat-fd=9 --oat-location=/data/app/~~JX2WpkxjYSOYgpTEk_09mQ==/com.appmanager.yrrc.debug.test-2VvGPpaAi00OpN5barykNg==/oat/x86_64/base.odex --input-vdex-fd=-1 --output-vdex-fd=10 --swap-fd=11 --classpath-dir=/data/app/~~JX2WpkxjYSOYgpTEk_09mQ==/com.appmanager.yrrc.debug.test-2VvGPpaAi00OpN5barykNg== --class-loader-context=PCL[]{} --compact-dex-level=none --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:37 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m
+D/ImsResolver(  976): maybeAddedImsService, packageName: com.appmanager.yrrc.debug
+I/dex2oat64( 6409): /apex/com.android.art/bin/dex2oat64 --input-vdex-fd=-1 --output-vdex-fd=10 --classpath-dir=/data/app/~~JX2WpkxjYSOYgpTEk_09mQ==/com.appmanager.yrrc.debug.test-2VvGPpaAi00OpN5barykNg== --class-loader-context=PCL[]{} --compact-dex-level=none --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info
+V/installd(  474): DexInv: --- END '/data/app/~~JX2WpkxjYSOYgpTEk_09mQ==/com.appmanager.yrrc.debug.test-2VvGPpaAi00OpN5barykNg==/base.apk' (success) ---
+V/BackupManagerService(  530): [UserID:0] restoreAtInstall pkg=com.appmanager.yrrc.debug.test token=2 restoreSet=0
+I/MediaProvider( 1532): Invalidating LocalCallingIdentity cache for package com.appmanager.yrrc.debug.test. Reason: package android.intent.action.PACKAGE_ADDED
+I/GsaVoiceInteractionSrv( 1506): O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.appmanager.yrrc.debug.test flg=0x4000010 (has extras) }
+D/MediaPlayerList(  779): Name of package changed: com.appmanager.yrrc.debug.test
+D/ImsResolver(  976): maybeAddedImsService, packageName: com.appmanager.yrrc.debug.test
+D/AndroidRuntime( 6428): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 6428): Using default boot image
+I/AndroidRuntime( 6428): Leaving lock profiling enabled
+D/AndroidRuntime( 6428): Calling main entry com.android.commands.am.Am
+I/ActivityManager(  530): Force stopping com.appmanager.yrrc.debug appid=10145 user=0: start instr
+I/ActivityManager(  530): Start proc 6455:com.appmanager.yrrc.debug/u0a145 for added application com.appmanager.yrrc.debug
+W/ActivityThread( 6455): Package uses different ABI(s) than its instrumentation: package[com.appmanager.yrrc.debug]: x86_64, null instrumentation[com.appmanager.yrrc.debug.test]: null, null
+W/ager.yrrc.debu( 6455): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system_ext/framework/androidx.window.sidecar.jar*3539530913]} | PCL[/data/app/~~JX2WpkxjYSOYgpTEk_09mQ==/com.appmanager.yrrc.debug.test-2VvGPpaAi00OpN5barykNg==/base.apk*262282341]{PCL[/system_ext/framework/androidx.window.sidecar.jar*3539530913]})
+V/GraphicsEnvironment( 6455): ANGLE Developer option for 'com.appmanager.yrrc.debug' set to: 'default'
+W/ager.yrrc.debu( 6455): ClassLoaderContext parent mismatch.  (PCL[] | PCL[];PCL[/data/app/~~JX2WpkxjYSOYgpTEk_09mQ==/com.appmanager.yrrc.debug.test-2VvGPpaAi00OpN5barykNg==/base.apk*262282341:/data/app/~~_B60dO0AnyM-EzeetZ2OoQ==/com.appmanager.yrrc.debug-X0HZPp-_bHKQdNBSKJUx0g==/base.apk*4285641921:/data/app/~~_B60dO0AnyM-EzeetZ2OoQ==/com.appmanager.yrrc.debug-X0HZPp-_bHKQdNBSKJUx0g==/base.apk!classes2.dex*2492293446:/data/app/~~_B60dO0AnyM-EzeetZ2OoQ==/com.appmanager.yrrc.debug-X0HZPp-_bHKQdNBSKJUx0g==/base.apk!classes3.dex*2726635817]{PCL[/system_ext/framework/androidx.window.sidecar.jar*3539530913]})
+W/ager.yrrc.debu( 6455): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system_ext/framework/androidx.window.sidecar.jar*3539530913]} | PCL[/data/app/~~JX2WpkxjYSOYgpTEk_09mQ==/com.appmanager.yrrc.debug.test-2VvGPpaAi00OpN5barykNg==/base.apk*262282341];PCL[/data/app/~~JX2WpkxjYSOYgpTEk_09mQ==/com.appmanager.yrrc.debug.test-2VvGPpaAi00OpN5barykNg==/base.apk*262282341:/data/app/~~_B60dO0AnyM-EzeetZ2OoQ==/com.appmanager.yrrc.debug-X0HZPp-_bHKQdNBSKJUx0g==/base.apk*4285641921:/data/app/~~_B60dO0AnyM-EzeetZ2OoQ==/com.appmanager.yrrc.debug-X0HZPp-_bHKQdNBSKJUx0g==/base.apk!classes2.dex*2492293446:/data/app/~~_B60dO0AnyM-EzeetZ2OoQ==/com.appmanager.yrrc.debug-X0HZPp-_bHKQdNBSKJUx0g==/base.apk!classes3.dex*2726635817]{PCL[/system_ext/framework/androidx.window.sidecar.jar*3539530913]})
+I/AndroidJUnitRunner( 6455): newApplication com.appmanager.yrrc.AppApps
+I/FontLog ( 6219): Package com.appmanager.yrrc.debug has no metadata [CONTEXT service_id=132 ]
+W/GCM     ( 6219): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.appmanager.yrrc.debug flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+W/GCM     ( 6219): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.appmanager.yrrc.debug flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+W/GCM     ( 6219): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.appmanager.yrrc.debug.test flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+W/GCM     ( 6219): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.appmanager.yrrc.debug.test flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+I/FontLog ( 6219): Package com.appmanager.yrrc.debug.test has no metadata [CONTEXT service_id=132 ]
+I/TestRequestBuilder( 6455): Scanning classpath to find tests in paths [/data/app/~~JX2WpkxjYSOYgpTEk_09mQ==/com.appmanager.yrrc.debug.test-2VvGPpaAi00OpN5barykNg==/base.apk]
+I/TestRunner( 6455): started: analisaUmPacoteComApkDentro(com.appmanager.yrrc.AparelhoTest)
+I/TestRunner( 6455): finished: analisaUmPacoteComApkDentro(com.appmanager.yrrc.AparelhoTest)
+I/TestRunner( 6455): started: ferramentasLeemOAparelho(com.appmanager.yrrc.AparelhoTest)
+I/TestRunner( 6455): finished: ferramentasLeemOAparelho(com.appmanager.yrrc.AparelhoTest)
+I/TestRunner( 6455): started: analisaUmApk(com.appmanager.yrrc.AparelhoTest)
+I/TestRunner( 6455): finished: analisaUmApk(com.appmanager.yrrc.AparelhoTest)
+I/TestRunner( 6455): started: permissoesEComponentes(com.appmanager.yrrc.AparelhoTest)
+I/TestRunner( 6455): finished: permissoesEComponentes(com.appmanager.yrrc.AparelhoTest)
+I/TestRunner( 6455): started: manifestoDeAppDoSistema(com.appmanager.yrrc.AparelhoTest)
+I/TestRunner( 6455): finished: manifestoDeAppDoSistema(com.appmanager.yrrc.AparelhoTest)
+I/TestRunner( 6455): started: manifestoDoProprioApp(com.appmanager.yrrc.AparelhoTest)
+I/TestRunner( 6455): finished: manifestoDoProprioApp(com.appmanager.yrrc.AparelhoTest)
+I/TestRunner( 6455): started: recusaUmArquivoQualquer(com.appmanager.yrrc.AparelhoTest)
+I/TestRunner( 6455): finished: recusaUmArquivoQualquer(com.appmanager.yrrc.AparelhoTest)
+I/TestRunner( 6455): started: certificado(com.appmanager.yrrc.AparelhoTest)
+I/TestRunner( 6455): finished: certificado(com.appmanager.yrrc.AparelhoTest)
+I/TestRunner( 6455): started: listaTemOProprioAppESistema(com.appmanager.yrrc.AparelhoTest)
+I/TestRunner( 6455): finished: listaTemOProprioAppESistema(com.appmanager.yrrc.AparelhoTest)
+I/TestRunner( 6455): started: telas(com.appmanager.yrrc.PrintsTest)
+D/ProfileInstaller( 6455): Installing profile for com.appmanager.yrrc.debug
+I/ActivityTaskManager(  530): START u0 {flg=0x10008000 cmp=com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity} from uid 10145
+D/StartingSurfaceDrawer(  792): addSplashScreen com.appmanager.yrrc.debug theme=7f0a0009 task=13 suggestType=3
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@bb48434 in: PRE_ON_CREATE
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@bb48434 in: CREATED
+V/ActivityScenario( 6455): Update currentActivityStage to CREATED, currentActivity=com.appmanager.yrrc.MainActivity@bb48434
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@bb48434 in: STARTED
+V/ActivityScenario( 6455): Update currentActivityStage to STARTED, currentActivity=com.appmanager.yrrc.MainActivity@bb48434
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@bb48434 in: RESUMED
+V/ActivityScenario( 6455): Update currentActivityStage to RESUMED, currentActivity=com.appmanager.yrrc.MainActivity@bb48434
+W/InputManager-JNI(  530): Input channel object '54f53bf Splash Screen com.appmanager.yrrc.debug (client)' was disposed without first being removed with the input manager!
+I/ActivityTaskManager(  530): Displayed com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity: +3s152ms
+W/BroadcastQueue(  530): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.appmanager.yrrc.debug flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+W/BroadcastQueue(  530): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.appmanager.yrrc.debug flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+W/BroadcastQueue(  530): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.appmanager.yrrc.debug flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+W/BroadcastQueue(  530): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.appmanager.yrrc.debug flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+W/BroadcastQueue(  530): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.appmanager.yrrc.debug flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+W/BroadcastQueue(  530): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.appmanager.yrrc.debug.test flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+W/BroadcastQueue(  530): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.appmanager.yrrc.debug.test flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+W/BroadcastQueue(  530): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.appmanager.yrrc.debug.test flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+W/BroadcastQueue(  530): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.appmanager.yrrc.debug.test flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+W/BroadcastQueue(  530): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.appmanager.yrrc.debug.test flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+D/ContentCapturePerUserService(  530): Notified activity assist data for activity: Token{3929458 ActivityRecord{4dad0b3 u0 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity t13}} without a session Id
+I/AndroidIME( 1421): AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=Text imeActionName=SEARCH dump=[inputType=0x8001 imeOptions=0x2000003 privateImeOptions=null actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.appmanager.yrrc.debug autofillId=1073741824 fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=8, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=false, android.support.text.emoji.emojiCompat_replaceAll=false}] hintLocales=null contentMimeTypes=null ], IncognitoMode = false, DeviceLocked = false
+I/ActivityTaskManager(  530): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.appmanager.yrrc.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10145
+D/StartingSurfaceDrawer(  792): addSplashScreen com.appmanager.yrrc.debug.test theme=7f010001 task=14 suggestType=3
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@bb48434 in: PAUSED
+V/ActivityScenario( 6455): Update currentActivityStage to PAUSED, currentActivity=com.appmanager.yrrc.MainActivity@bb48434
+I/ActivityManager(  530): Start proc 7006:com.appmanager.yrrc.debug.test/u0a146 for pre-top-activity {com.appmanager.yrrc.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity}
+V/GraphicsEnvironment( 7006): ANGLE Developer option for 'com.appmanager.yrrc.debug.test' set to: 'default'
+I/ActivityTaskManager(  530): Displayed com.appmanager.yrrc.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity: +621ms
+W/InputManager-JNI(  530): Input channel object '1e774de Splash Screen com.appmanager.yrrc.debug.test (client)' was disposed without first being removed with the input manager!
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@bb48434 in: STOPPED
+V/ActivityScenario( 6455): Update currentActivityStage to STOPPED, currentActivity=com.appmanager.yrrc.MainActivity@bb48434
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@bb48434 in: DESTROYED
+W/InputManager-JNI(  530): Input channel object '2c67fee com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity (client)' was disposed without first being removed with the input manager!
+W/InputManager-JNI(  530): Input channel object 'c8d18e com.appmanager.yrrc.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+I/ActivityTaskManager(  530): START u0 {flg=0x10008000 cmp=com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity} from uid 10145
+D/StartingSurfaceDrawer(  792): addSplashScreen com.appmanager.yrrc.debug theme=7f0a0009 task=15 suggestType=3
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@fcff659 in: PRE_ON_CREATE
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@fcff659 in: CREATED
+V/ActivityScenario( 6455): Update currentActivityStage to CREATED, currentActivity=com.appmanager.yrrc.MainActivity@fcff659
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@fcff659 in: STARTED
+V/ActivityScenario( 6455): Update currentActivityStage to STARTED, currentActivity=com.appmanager.yrrc.MainActivity@fcff659
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@fcff659 in: RESUMED
+V/ActivityScenario( 6455): Update currentActivityStage to RESUMED, currentActivity=com.appmanager.yrrc.MainActivity@fcff659
+I/ActivityTaskManager(  530): Displayed com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity: +858ms
+W/InputManager-JNI(  530): Input channel object '27d170f Splash Screen com.appmanager.yrrc.debug (client)' was disposed without first being removed with the input manager!
+D/ContentCapturePerUserService(  530): Notified activity assist data for activity: Token{ced4804 ActivityRecord{4f9dfe9 u0 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity t15}} without a session Id
+I/AndroidIME( 1421): AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=Text imeActionName=SEARCH dump=[inputType=0x8001 imeOptions=0x2000003 privateImeOptions=null actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.appmanager.yrrc.debug autofillId=1073741824 fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=8, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=false, android.support.text.emoji.emojiCompat_replaceAll=false}] hintLocales=null contentMimeTypes=null ], IncognitoMode = false, DeviceLocked = false
+I/ActivityTaskManager(  530): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.appmanager.yrrc.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10145
+D/StartingSurfaceDrawer(  792): addSplashScreen com.appmanager.yrrc.debug.test theme=7f010001 task=16 suggestType=3
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@fcff659 in: PAUSED
+V/ActivityScenario( 6455): Update currentActivityStage to PAUSED, currentActivity=com.appmanager.yrrc.MainActivity@fcff659
+I/ActivityTaskManager(  530): Displayed com.appmanager.yrrc.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity: +321ms
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@fcff659 in: STOPPED
+V/ActivityScenario( 6455): Update currentActivityStage to STOPPED, currentActivity=com.appmanager.yrrc.MainActivity@fcff659
+W/InputManager-JNI(  530): Input channel object 'b4c5404 Splash Screen com.appmanager.yrrc.debug.test (client)' was disposed without first being removed with the input manager!
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@fcff659 in: DESTROYED
+W/InputManager-JNI(  530): Input channel object 'e84a321 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity (client)' was disposed without first being removed with the input manager!
+W/UsageStatsService(  530): Unexpected activity event reported! (com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity event : 23 instanceId : 216877060)
+W/InputManager-JNI(  530): Input channel object '3eec634 com.appmanager.yrrc.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+I/TestRunner( 6455): finished: telas(com.appmanager.yrrc.PrintsTest)
+I/TestRunner( 6455): started: mudaDeTamanhoComOAppAberto(com.appmanager.yrrc.TelaGrandeTest)
+I/ActivityTaskManager(  530): START u0 {flg=0x10008000 cmp=com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity} from uid 10145
+D/StartingSurfaceDrawer(  792): addSplashScreen com.appmanager.yrrc.debug theme=7f0a0009 task=17 suggestType=3
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@e6448c0 in: PRE_ON_CREATE
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@e6448c0 in: CREATED
+V/ActivityScenario( 6455): Update currentActivityStage to CREATED, currentActivity=com.appmanager.yrrc.MainActivity@e6448c0
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@e6448c0 in: STARTED
+V/ActivityScenario( 6455): Update currentActivityStage to STARTED, currentActivity=com.appmanager.yrrc.MainActivity@e6448c0
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@e6448c0 in: RESUMED
+V/ActivityScenario( 6455): Update currentActivityStage to RESUMED, currentActivity=com.appmanager.yrrc.MainActivity@e6448c0
+I/ActivityTaskManager(  530): Displayed com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity: +877ms
+W/InputManager-JNI(  530): Input channel object '5725eda Splash Screen com.appmanager.yrrc.debug (client)' was disposed without first being removed with the input manager!
+I/WindowManager(  530): Screen frozen for +593ms due to Window{fcbeb3d u0 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity}
+I/WindowManager(  530): Screen frozen for +358ms due to Window{fcbeb3d u0 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity}
+I/ActivityTaskManager(  530): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.appmanager.yrrc.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10145
+D/StartingSurfaceDrawer(  792): addSplashScreen com.appmanager.yrrc.debug.test theme=7f010001 task=18 suggestType=3
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@e6448c0 in: PAUSED
+V/ActivityScenario( 6455): Update currentActivityStage to PAUSED, currentActivity=com.appmanager.yrrc.MainActivity@e6448c0
+W/InputManager-JNI(  530): Input channel object '968b3fc com.appmanager.yrrc.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+W/InputManager-JNI(  530): Input channel object '528aa91 Splash Screen com.appmanager.yrrc.debug.test (client)' was disposed without first being removed with the input manager!
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@e6448c0 in: STOPPED
+V/ActivityScenario( 6455): Update currentActivityStage to STOPPED, currentActivity=com.appmanager.yrrc.MainActivity@e6448c0
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@e6448c0 in: DESTROYED
+W/InputManager-JNI(  530): Input channel object 'fcbeb3d com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity (client)' was disposed without first being removed with the input manager!
+I/TestRunner( 6455): finished: mudaDeTamanhoComOAppAberto(com.appmanager.yrrc.TelaGrandeTest)
+I/TestRunner( 6455): started: telas(com.appmanager.yrrc.VidroTest)
+I/ActivityTaskManager(  530): START u0 {flg=0x10008000 cmp=com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity} from uid 10145
+D/StartingSurfaceDrawer(  792): addSplashScreen com.appmanager.yrrc.debug theme=7f0a0009 task=19 suggestType=3
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@c544889 in: PRE_ON_CREATE
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@c544889 in: CREATED
+V/ActivityScenario( 6455): Update currentActivityStage to CREATED, currentActivity=com.appmanager.yrrc.MainActivity@c544889
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@c544889 in: STARTED
+V/ActivityScenario( 6455): Update currentActivityStage to STARTED, currentActivity=com.appmanager.yrrc.MainActivity@c544889
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@c544889 in: RESUMED
+V/ActivityScenario( 6455): Update currentActivityStage to RESUMED, currentActivity=com.appmanager.yrrc.MainActivity@c544889
+I/ActivityTaskManager(  530): Displayed com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity: +614ms
+W/InputManager-JNI(  530): Input channel object '1241296 Splash Screen com.appmanager.yrrc.debug (client)' was disposed without first being removed with the input manager!
+W/InputManager-JNI(  530): Input channel object '3d6bc21 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity (client)' was disposed without first being removed with the input manager!
+W/InputManager-JNI(  530): Input channel object '5596d39 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity (client)' was disposed without first being removed with the input manager!
+I/WindowManager(  530): Screen frozen for +750ms due to Window{ad334b3 u0 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity}
+I/WindowManager(  530): Screen frozen for +684ms due to Window{ad334b3 u0 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity}
+W/InputManager-JNI(  530): Input channel object '80457d9 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity (client)' was disposed without first being removed with the input manager!
+I/WindowManager(  530): Screen frozen for +464ms due to Window{ad334b3 u0 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity}
+W/InputManager-JNI(  530): Input channel object 'a16271a com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity (client)' was disposed without first being removed with the input manager!
+I/WindowManager(  530): Screen frozen for +186ms due to Window{ad334b3 u0 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity}
+I/WindowManager(  530): Screen frozen for +364ms due to Window{ad334b3 u0 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity}
+W/InputManager-JNI(  530): Input channel object 'b1f683 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity (client)' was disposed without first being removed with the input manager!
+I/WindowManager(  530): Screen frozen for +631ms due to Window{ad334b3 u0 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity}
+I/ActivityTaskManager(  530): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.appmanager.yrrc.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10145
+D/StartingSurfaceDrawer(  792): addSplashScreen com.appmanager.yrrc.debug.test theme=7f010001 task=20 suggestType=3
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@c544889 in: PAUSED
+V/ActivityScenario( 6455): Update currentActivityStage to PAUSED, currentActivity=com.appmanager.yrrc.MainActivity@c544889
+W/InputManager-JNI(  530): Input channel object 'be0ab81 com.appmanager.yrrc.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+W/InputManager-JNI(  530): Input channel object 'e62bc49 Splash Screen com.appmanager.yrrc.debug.test (client)' was disposed without first being removed with the input manager!
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@c544889 in: STOPPED
+V/ActivityScenario( 6455): Update currentActivityStage to STOPPED, currentActivity=com.appmanager.yrrc.MainActivity@c544889
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@c544889 in: DESTROYED
+W/InputManager-JNI(  530): Input channel object 'ad334b3 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity (client)' was disposed without first being removed with the input manager!
+I/ActivityTaskManager(  530): START u0 {flg=0x10008000 cmp=com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity} from uid 10145
+D/StartingSurfaceDrawer(  792): addSplashScreen com.appmanager.yrrc.debug theme=7f0a0009 task=21 suggestType=3
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@68fd97c in: PRE_ON_CREATE
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@68fd97c in: CREATED
+V/ActivityScenario( 6455): Update currentActivityStage to CREATED, currentActivity=com.appmanager.yrrc.MainActivity@68fd97c
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@68fd97c in: STARTED
+V/ActivityScenario( 6455): Update currentActivityStage to STARTED, currentActivity=com.appmanager.yrrc.MainActivity@68fd97c
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@68fd97c in: RESUMED
+V/ActivityScenario( 6455): Update currentActivityStage to RESUMED, currentActivity=com.appmanager.yrrc.MainActivity@68fd97c
+I/ActivityTaskManager(  530): Displayed com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity: +903ms
+W/InputManager-JNI(  530): Input channel object '505f9a8 Splash Screen com.appmanager.yrrc.debug (client)' was disposed without first being removed with the input manager!
+W/InputManager-JNI(  530): Input channel object '714f184 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity (client)' was disposed without first being removed with the input manager!
+W/InputManager-JNI(  530): Input channel object '98bd86f com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity (client)' was disposed without first being removed with the input manager!
+I/WindowManager(  530): Screen frozen for +720ms due to Window{12708f2 u0 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity}
+I/WindowManager(  530): Screen frozen for +615ms due to Window{12708f2 u0 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity}
+W/InputManager-JNI(  530): Input channel object 'ce4449c com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity (client)' was disposed without first being removed with the input manager!
+I/WindowManager(  530): Screen frozen for +457ms due to Window{12708f2 u0 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity}
+W/InputManager-JNI(  530): Input channel object '96ec9bf com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity (client)' was disposed without first being removed with the input manager!
+I/WindowManager(  530): Screen frozen for +173ms due to Window{12708f2 u0 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity}
+I/WindowManager(  530): Screen frozen for +385ms due to Window{12708f2 u0 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity}
+W/InputManager-JNI(  530): Input channel object '2bfec02 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity (client)' was disposed without first being removed with the input manager!
+I/WindowManager(  530): Screen frozen for +598ms due to Window{12708f2 u0 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity}
+I/ActivityTaskManager(  530): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.appmanager.yrrc.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10145
+D/StartingSurfaceDrawer(  792): addSplashScreen com.appmanager.yrrc.debug.test theme=7f010001 task=22 suggestType=3
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@68fd97c in: PAUSED
+V/ActivityScenario( 6455): Update currentActivityStage to PAUSED, currentActivity=com.appmanager.yrrc.MainActivity@68fd97c
+I/ActivityTaskManager(  530): Displayed com.appmanager.yrrc.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity: +210ms
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@68fd97c in: STOPPED
+V/ActivityScenario( 6455): Update currentActivityStage to STOPPED, currentActivity=com.appmanager.yrrc.MainActivity@68fd97c
+W/InputManager-JNI(  530): Input channel object 'd6e0e15 Splash Screen com.appmanager.yrrc.debug.test (client)' was disposed without first being removed with the input manager!
+W/InputManager-JNI(  530): Input channel object 'f37b693 com.appmanager.yrrc.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@68fd97c in: DESTROYED
+W/InputManager-JNI(  530): Input channel object '12708f2 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity (client)' was disposed without first being removed with the input manager!
+I/TestRunner( 6455): finished: telas(com.appmanager.yrrc.VidroTest)
+I/TestRunner( 6455): started: fundoNoLugarCerto(com.appmanager.yrrc.VidroTest)
+I/ActivityTaskManager(  530): START u0 {flg=0x10008000 cmp=com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity} from uid 10145
+D/StartingSurfaceDrawer(  792): addSplashScreen com.appmanager.yrrc.debug theme=7f0a0009 task=23 suggestType=3
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@2380f8b in: PRE_ON_CREATE
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@2380f8b in: CREATED
+V/ActivityScenario( 6455): Update currentActivityStage to CREATED, currentActivity=com.appmanager.yrrc.MainActivity@2380f8b
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@2380f8b in: STARTED
+V/ActivityScenario( 6455): Update currentActivityStage to STARTED, currentActivity=com.appmanager.yrrc.MainActivity@2380f8b
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@2380f8b in: RESUMED
+V/ActivityScenario( 6455): Update currentActivityStage to RESUMED, currentActivity=com.appmanager.yrrc.MainActivity@2380f8b
+I/ActivityTaskManager(  530): Displayed com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity: +671ms
+W/InputManager-JNI(  530): Input channel object 'e7334e6 Splash Screen com.appmanager.yrrc.debug (client)' was disposed without first being removed with the input manager!
+I/ActivityTaskManager(  530): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.appmanager.yrrc.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10145
+D/StartingSurfaceDrawer(  792): addSplashScreen com.appmanager.yrrc.debug.test theme=7f010001 task=24 suggestType=3
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@2380f8b in: PAUSED
+V/ActivityScenario( 6455): Update currentActivityStage to PAUSED, currentActivity=com.appmanager.yrrc.MainActivity@2380f8b
+I/ActivityTaskManager(  530): Displayed com.appmanager.yrrc.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity: +238ms
+W/InputManager-JNI(  530): Input channel object 'ab43a6e Splash Screen com.appmanager.yrrc.debug.test (client)' was disposed without first being removed with the input manager!
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@2380f8b in: STOPPED
+V/ActivityScenario( 6455): Update currentActivityStage to STOPPED, currentActivity=com.appmanager.yrrc.MainActivity@2380f8b
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@2380f8b in: DESTROYED
+W/InputManager-JNI(  530): Input channel object '4adb972 com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity (client)' was disposed without first being removed with the input manager!
+W/ActivityTaskManager(  530): Duplicate finish request for r=ActivityRecord{704a0b3 u0 com.appmanager.yrrc.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity t24 f}}
+I/ActivityTaskManager(  530): START u0 {flg=0x10008000 cmp=com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity} from uid 10145
+D/StartingSurfaceDrawer(  792): addSplashScreen com.appmanager.yrrc.debug theme=7f0a0009 task=25 suggestType=3
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@a0a89bc in: PRE_ON_CREATE
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@a0a89bc in: CREATED
+V/ActivityScenario( 6455): Update currentActivityStage to CREATED, currentActivity=com.appmanager.yrrc.MainActivity@a0a89bc
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@a0a89bc in: STARTED
+V/ActivityScenario( 6455): Update currentActivityStage to STARTED, currentActivity=com.appmanager.yrrc.MainActivity@a0a89bc
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@a0a89bc in: RESUMED
+V/ActivityScenario( 6455): Update currentActivityStage to RESUMED, currentActivity=com.appmanager.yrrc.MainActivity@a0a89bc
+I/ActivityTaskManager(  530): Displayed com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity: +473ms
+W/InputManager-JNI(  530): Input channel object 'aeba463 Splash Screen com.appmanager.yrrc.debug (client)' was disposed without first being removed with the input manager!
+W/InputManager-JNI(  530): Input channel object '50a93d2 com.appmanager.yrrc.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+I/ActivityTaskManager(  530): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.appmanager.yrrc.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10145
+D/StartingSurfaceDrawer(  792): addSplashScreen com.appmanager.yrrc.debug.test theme=7f010001 task=26 suggestType=3
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@a0a89bc in: PAUSED
+V/ActivityScenario( 6455): Update currentActivityStage to PAUSED, currentActivity=com.appmanager.yrrc.MainActivity@a0a89bc
+W/InputManager-JNI(  530): Input channel object '96c3ab7 Splash Screen com.appmanager.yrrc.debug.test (client)' was disposed without first being removed with the input manager!
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@a0a89bc in: STOPPED
+V/ActivityScenario( 6455): Update currentActivityStage to STOPPED, currentActivity=com.appmanager.yrrc.MainActivity@a0a89bc
+W/InputManager-JNI(  530): Input channel object 'f7ce8ad com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity (client)' was disposed without first being removed with the input manager!
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@a0a89bc in: DESTROYED
+W/InputManager-JNI(  530): Input channel object 'af15de com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity (client)' was disposed without first being removed with the input manager!
+W/InputManager-JNI(  530): Input channel object '17ac0c1 com.appmanager.yrrc.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+I/ActivityTaskManager(  530): START u0 {flg=0x10008000 cmp=com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity} from uid 10145
+D/StartingSurfaceDrawer(  792): addSplashScreen com.appmanager.yrrc.debug theme=7f0a0009 task=27 suggestType=3
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@af898a0 in: PRE_ON_CREATE
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@af898a0 in: CREATED
+V/ActivityScenario( 6455): Update currentActivityStage to CREATED, currentActivity=com.appmanager.yrrc.MainActivity@af898a0
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@af898a0 in: STARTED
+V/ActivityScenario( 6455): Update currentActivityStage to STARTED, currentActivity=com.appmanager.yrrc.MainActivity@af898a0
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@af898a0 in: RESUMED
+V/ActivityScenario( 6455): Update currentActivityStage to RESUMED, currentActivity=com.appmanager.yrrc.MainActivity@af898a0
+I/ActivityTaskManager(  530): Displayed com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity: +625ms
+W/InputManager-JNI(  530): Input channel object 'ea93293 Splash Screen com.appmanager.yrrc.debug (client)' was disposed without first being removed with the input manager!
+I/ActivityTaskManager(  530): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.appmanager.yrrc.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10145
+D/StartingSurfaceDrawer(  792): addSplashScreen com.appmanager.yrrc.debug.test theme=7f010001 task=28 suggestType=3
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@af898a0 in: PAUSED
+V/ActivityScenario( 6455): Update currentActivityStage to PAUSED, currentActivity=com.appmanager.yrrc.MainActivity@af898a0
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@af898a0 in: STOPPED
+V/ActivityScenario( 6455): Update currentActivityStage to STOPPED, currentActivity=com.appmanager.yrrc.MainActivity@af898a0
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@af898a0 in: DESTROYED
+W/InputManager-JNI(  530): Input channel object '1b0b940 Splash Screen com.appmanager.yrrc.debug.test (client)' was disposed without first being removed with the input manager!
+W/InputManager-JNI(  530): Input channel object '1a7fbfc com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity (client)' was disposed without first being removed with the input manager!
+I/ActivityTaskManager(  530): START u0 {flg=0x10008000 cmp=com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity} from uid 10145
+D/StartingSurfaceDrawer(  792): addSplashScreen com.appmanager.yrrc.debug theme=7f0a0009 task=29 suggestType=3
+W/InputManager-JNI(  530): Input channel object '8f80bca com.appmanager.yrrc.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@bacdb84 in: PRE_ON_CREATE
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@bacdb84 in: CREATED
+V/ActivityScenario( 6455): Update currentActivityStage to CREATED, currentActivity=com.appmanager.yrrc.MainActivity@bacdb84
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@bacdb84 in: STARTED
+V/ActivityScenario( 6455): Update currentActivityStage to STARTED, currentActivity=com.appmanager.yrrc.MainActivity@bacdb84
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@bacdb84 in: RESUMED
+V/ActivityScenario( 6455): Update currentActivityStage to RESUMED, currentActivity=com.appmanager.yrrc.MainActivity@bacdb84
+I/ActivityTaskManager(  530): Displayed com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity: +699ms
+W/InputManager-JNI(  530): Input channel object '2a7de39 Splash Screen com.appmanager.yrrc.debug (client)' was disposed without first being removed with the input manager!
+I/ActivityTaskManager(  530): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.appmanager.yrrc.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10145
+D/StartingSurfaceDrawer(  792): addSplashScreen com.appmanager.yrrc.debug.test theme=7f010001 task=30 suggestType=3
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@bacdb84 in: PAUSED
+V/ActivityScenario( 6455): Update currentActivityStage to PAUSED, currentActivity=com.appmanager.yrrc.MainActivity@bacdb84
+I/ActivityTaskManager(  530): Displayed com.appmanager.yrrc.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity: +441ms
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@bacdb84 in: STOPPED
+V/ActivityScenario( 6455): Update currentActivityStage to STOPPED, currentActivity=com.appmanager.yrrc.MainActivity@bacdb84
+W/InputManager-JNI(  530): Input channel object '94a852c com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity (client)' was disposed without first being removed with the input manager!
+D/LifecycleMonitor( 6455): Lifecycle status change: com.appmanager.yrrc.MainActivity@bacdb84 in: DESTROYED
+W/InputManager-JNI(  530): Input channel object '7e7a0fb com.appmanager.yrrc.debug/com.appmanager.yrrc.MainActivity (client)' was disposed without first being removed with the input manager!
+W/InputManager-JNI(  530): Input channel object '109a66d Splash Screen com.appmanager.yrrc.debug.test (client)' was disposed without first being removed with the input manager!
+W/InputManager-JNI(  530): Input channel object '96ce5c6 com.appmanager.yrrc.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+I/TestRunner( 6455): finished: fundoNoLugarCerto(com.appmanager.yrrc.VidroTest)
+I/ActivityManager(  530): Force stopping com.appmanager.yrrc.debug appid=10145 user=0: finished inst
+I/ActivityManager(  530): Killing 6455:com.appmanager.yrrc.debug/u0a145 (adj 0): stop com.appmanager.yrrc.debug due to finished inst
+I/AndroidRuntime( 6428): VM exiting with result code 0.
+V/ActivityManager(  530): Got obituary of 6455:com.appmanager.yrrc.debug
