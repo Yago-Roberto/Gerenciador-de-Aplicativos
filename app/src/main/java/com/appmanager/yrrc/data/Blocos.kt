@@ -14,6 +14,9 @@ import java.util.Locale
  * Um cartão da lista de apps. [nome] é o título de cima, sem a contagem (null no cartão único da ordem por tamanho);
  * [chave] não muda entre uma leitura e outra, para o grupo recolhido continuar recolhido.
  */
+/** O app é todo em português: os nomes dos meses e dos dias também, mesmo com o aparelho em outra língua. */
+val PORTUGUES: Locale = Locale.forLanguageTag("pt-BR")
+
 class Bloco(val chave: String, val nome: String?, val apps: List<App>)
 
 /** Período de uma data, do mais perto ao mais longe. [ano] só conta nos meses. */
@@ -25,7 +28,7 @@ sealed interface Periodo {
 }
 
 /** Em que período cai [ms], visto de [hoje]. Data no futuro, de relógio errado, conta como hoje. */
-fun periodo(ms: Long, hoje: LocalDate, zona: ZoneId = ZoneId.systemDefault(), local: Locale = Locale.getDefault()): Periodo {
+fun periodo(ms: Long, hoje: LocalDate, zona: ZoneId = ZoneId.systemDefault(), local: Locale = PORTUGUES): Periodo {
     val d = Instant.ofEpochMilli(ms).atZone(zona).toLocalDate()
     val inicioDaSemana = hoje.with(WeekFields.of(local).dayOfWeek(), 1)
     return when {
@@ -37,7 +40,7 @@ fun periodo(ms: Long, hoje: LocalDate, zona: ZoneId = ZoneId.systemDefault(), lo
 }
 
 /** "Hoje", "Ontem", "Esta semana", "Dezembro" ou, de outro ano, "Dezembro de 2025". */
-fun nomeDoPeriodo(p: Periodo, hoje: LocalDate, local: Locale = Locale.getDefault()): String = when (p) {
+fun nomeDoPeriodo(p: Periodo, hoje: LocalDate, local: Locale = PORTUGUES): String = when (p) {
     Periodo.Hoje -> "Hoje"
     Periodo.Ontem -> "Ontem"
     Periodo.EstaSemana -> "Esta semana"
@@ -58,7 +61,7 @@ fun letraDe(nome: String): String {
  * ordem por nome e num cartão só na ordem por tamanho. Apps seguidos com a mesma chave vão juntos, então o sentido
  * da ordem é o da lista.
  */
-fun agrupar(apps: List<App>, ordem: Ordem, hoje: LocalDate, zona: ZoneId = ZoneId.systemDefault(), local: Locale = Locale.getDefault()): List<Bloco> {
+fun agrupar(apps: List<App>, ordem: Ordem, hoje: LocalDate, zona: ZoneId = ZoneId.systemDefault(), local: Locale = PORTUGUES): List<Bloco> {
     if (apps.isEmpty()) return emptyList()
     if (ordem == Ordem.Tamanho) return listOf(Bloco("tamanho", null, apps))
     val chave: (App) -> String = when (ordem) {

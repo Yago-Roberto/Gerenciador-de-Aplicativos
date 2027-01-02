@@ -295,7 +295,7 @@ fun dataDaLinha(a: App): String? {
     val d = java.time.Instant.ofEpochMilli(ms).atZone(java.time.ZoneId.systemDefault()).toLocalDate()
     return when (periodo(ms, LocalDate.now())) {
         Periodo.Hoje, Periodo.Ontem -> null
-        Periodo.EstaSemana -> d.dayOfWeek.getDisplayName(java.time.format.TextStyle.SHORT, java.util.Locale.getDefault()).lowercase()
+        Periodo.EstaSemana -> d.dayOfWeek.getDisplayName(java.time.format.TextStyle.SHORT, com.appmanager.yrrc.data.PORTUGUES).lowercase()
         is Periodo.Mes -> java.time.format.DateTimeFormatter.ofPattern("dd/MM").format(d)
     }
 }
