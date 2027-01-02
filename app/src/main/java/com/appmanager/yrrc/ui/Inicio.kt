@@ -109,8 +109,8 @@ fun espacoPe(): Dp = if (LocalParte.current?.trilho == true) 40.dp else espacoDa
 private val ICONE_LINHA = 46.dp
 private val ICONE_GRADE = 54.dp
 
-// Abas com ícone e rótulo, ícone cheio na escolhida, como nos apps da Samsung (escolha do Yago, no lugar das abas só de texto da página oficial)
-private val ABAS = listOf(ItemBarra(G.Pontos.desenho, "Apps"), ItemBarra(G.Ferramentas.desenho, "Ferramentas"))
+// Abas só com texto (https://developer.samsung.com/one-ui/comp/bottom-navigation.html)
+private val ABAS = listOf(ItemBarra("Apps"), ItemBarra("Ferramentas"))
 
 /** Apps e Ferramentas numa coluna, em tela média ou maior e no dobrável na mesa. O celular fica com a barra embaixo. */
 @Composable
