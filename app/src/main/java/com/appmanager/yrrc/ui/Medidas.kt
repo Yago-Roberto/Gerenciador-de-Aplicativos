@@ -54,7 +54,8 @@ fun TelaMemoria(vm: AppsVM) {
     val maiores = remember(m, vm.apps) { vm.apps.map { it to (m?.apps?.get(it.pacote)?.total ?: it.tamanho) }.sortedByDescending { it.second } }
     val caches = remember(m, vm.apps) { vm.apps.mapNotNull { a -> m?.apps?.get(a.pacote)?.cache?.takeIf { it >= 100_000 }?.let { a to it } }.sortedByDescending { it.second } }
     val parados = remember(m, vm.apps) { if (m == null) emptyList() else Memoria.parados(vm.apps.filter { !it.sistema }, m.ultimaVez, System.currentTimeMillis()) }
-    TelaDupla(vm, "Memória", null, resumo = {
+    val abasMemoria = AbasDaTela(listOf("Maiores", "Cache", "Sem uso"), aba) { aba = it }
+    TelaDupla(vm, "Memória", null, abas = abasMemoria, resumo = {
         if (m != null) {
             item {
                 val c = coresGrafico()
@@ -96,11 +97,7 @@ fun TelaMemoria(vm: AppsVM) {
         }
     }, lista = {
         if (m == null) return@TelaDupla
-        item {
-            LazyRow(Modifier.padding(top = 4.dp, bottom = 12.dp), contentPadding = PaddingValues(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                itemsIndexed(listOf("Maiores", "Cache", "Sem uso")) { i, t -> Pilula(t, aba == i) { aba = i } }
-            }
-        }
+        itemAbas(abasMemoria)
         when {
             aba == 0 -> medidas(maiores.take(MOSTRA), { tamanho(ctx, it) }) { vm.ir(Tela.Detalhes(it.pacote)) }
             !liberado -> item { Vazio(G.Relogio, "Falta o acesso a uso", "Com ele aparecem o cache de cada app e os que você não abre há um mês.") }
@@ -139,9 +136,10 @@ fun TelaUso(vm: AppsVM) {
     val acesso = lido(vm, "acesso") { Uso.liberado(it) }
     val semana = lido(vm, "semana") { Uso.semana(it) }
     val rede = lido(vm, "internet") { Uso.internet(it) }
-    TelaDupla(vm, "Uso dos apps", null, resumo = {
+    val abasUso = AbasDaTela(listOf("Tempo de tela", "Internet"), aba) { aba = it }
+    TelaDupla(vm, "Uso dos apps", null, abas = abasUso, resumo = {
         if (acesso == false) { item { Cartao(Modifier.padding(top = 4.dp)) { Column(Modifier.padding(vertical = 14.dp)) { PedirAcesso("Tempo de tela e internet de cada app") } } }; return@TelaDupla }
-        item { Abas(listOf("Tempo de tela", "Internet"), aba, Modifier.padding(horizontal = 12.dp).padding(top = 4.dp, bottom = 12.dp)) { aba = it } }
+        itemAbas(abasUso)
         if (aba == 0 && semana != null) item { GraficoDias(semana, dia) { dia = it } }
         if (aba == 1 && rede != null) item { ResumoRede(rede) }
     }, lista = {

@@ -2,6 +2,16 @@
 // Copyright (C) 2026 Yago Roberto Reis Costa
 package com.appmanager.yrrc.ui
 
+import androidx.compose.ui.graphics.takeOrElse
+import com.tema.yrrc.LocalCorDoTitulo
+import com.tema.yrrc.RotuloSecao
+import com.appmanager.yrrc.ui.common.desenho
+import com.tema.yrrc.Dialogo
+import com.tema.yrrc.somePeloPe
+import com.tema.yrrc.espacoDaBarra
+import com.tema.yrrc.noPe
+import com.tema.yrrc.BarraAcoes
+import com.tema.yrrc.Acao
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import androidx.compose.foundation.background
@@ -101,6 +111,13 @@ fun TelaDetalhes(vm: AppsVM, pacote: String) {
             larguraDaTela() >= 700.dp && parte != null -> EmBlocos(vm, d)
             else -> EmColuna(vm, d, altura < 480.dp)
         }
+        // No celular, Abrir, Extrair, Compartilhar e Desinstalar ficam numa barra de vidro fixa, na altura da barra de baixo
+        if ((parte?.colunas ?: 1) <= 1 && dobra == null && !(larguraDaTela() >= 700.dp && parte != null)) {
+            val lista = acoes(d.a)
+            Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().noPe(), contentAlignment = Alignment.Center) {
+                BarraAcoes(lista.map { Acao(it.g.desenho, it.t, it.ativa, it.tocar) }, visivel = true)
+            }
+        }
     }
 }
 
@@ -112,13 +129,23 @@ private fun EmColuna(vm: AppsVM, d: Detalhe, baixa: Boolean) {
     val estado = rememberLazyListState()
     val lado = margemLateral()
     val parte = LocalParte.current
-    LazyColumn(Modifier.fillMaxSize(), state = estado, contentPadding = PaddingValues(start = lado, end = lado, bottom = 40.dp)) {
+    val ctx = LocalContext.current
+    LazyColumn(Modifier.fillMaxSize().somePeloPe(), state = estado, contentPadding = PaddingValues(start = lado, end = lado, bottom = espacoDaBarra() + 16.dp)) {
         if (baixa && parte != null) item { Box(Modifier.statusBarsPadding().padding(top = 8.dp, start = if (parte.volta == Volta.Seta) 52.dp else 0.dp)) { EmLinha(d.a, 64.dp) } }
         else {
             item { Spacer(Modifier.statusBarsPadding().height(56.dp)) }
             item { Identidade(d.a.pacote, d.a.nome, listOf(d.a.pacote, versao(d.a))) }
         }
-        item { Acoes(d.a, Modifier.padding(top = 4.dp)) }
+        // Resumo no alto: tamanho, tempo de tela e atualização
+        item {
+            Cartao(Modifier.padding(top = 4.dp)) {
+                Row(Modifier.fillMaxWidth().padding(vertical = 16.dp)) {
+                    Resumo(tamanho(ctx, d.total), "no total")
+                    if (d.tempo != null) Resumo(duracao(d.tempo), "em 7 dias")
+                    Resumo(dataCurta(d.a.atualizado), "atualizado")
+                }
+            }
+        }
         item { Atalhos(vm, d.a.pacote) }
         item { Informacoes(d.a, d.instalador, d.pais, colunas()) }
         item { CartaoUso(d, Modifier.padding(top = 12.dp)) }
@@ -236,7 +263,8 @@ fun Identidade(alvo: String, nome: String, linhas: List<String>, icone: Dp = 84.
     Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         IconeApp(alvo, icone)
         Spacer(Modifier.height(14.dp))
-        Text(nome, fontSize = 26.sp, lineHeight = 32.sp, color = cs.onBackground, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        // Nome na cor viva, como o título das telas
+        Text(nome, fontSize = 26.sp, lineHeight = 32.sp, color = LocalCorDoTitulo.current.takeOrElse { cs.onBackground }, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
         Spacer(Modifier.height(4.dp))
         linhas.forEach { Text(it, fontSize = 14.sp, color = cs.onSurfaceVariant, textAlign = TextAlign.Center) }
     }
@@ -264,11 +292,19 @@ private fun acoes(a: App): List<AcaoApp> {
     val cs = MaterialTheme.colorScheme
     val extrair = rememberExtrair()
     val compartilhar = rememberCompartilhar()
+    // "Desfazer atualizações" não cabe na barra: vira "Restaurar", e a janela explica antes de o Android confirmar
+    var restaurar by remember(a.pacote) { mutableStateOf(false) }
+    if (restaurar) Dialogo(
+        { restaurar = false }, "Restaurar ${a.nome}?", "Restaurar", { restaurar = false; desinstalar(ctx, a) },
+        texto = "Tira as atualizações e volta à versão que veio com o aparelho. O Android ainda pede a confirmação.",
+    )
+    // Todas na cor do texto, como na Seleção: Desinstalar deixa de ser vermelho
     return listOf(
-        AcaoApp(G.Abrir, "Abrir", cs.primary, true) { abrirApp(ctx, a) },
-        AcaoApp(G.Extrair, "Extrair", cs.primary, true) { extrair(listOf(a)) },
-        AcaoApp(G.Share, "Compartilhar", cs.primary, true) { compartilhar(listOf(a)) },
-        AcaoApp(G.Trash, if (a.sistemaAtualizado) "Desfazer atualizações" else "Desinstalar", cs.error, !a.sistema || a.sistemaAtualizado) { desinstalar(ctx, a) },
+        AcaoApp(G.Abrir, "Abrir", cs.onBackground, true) { abrirApp(ctx, a) },
+        AcaoApp(G.Extrair, "Extrair", cs.onBackground, true) { extrair(listOf(a)) },
+        AcaoApp(G.Share, "Compartilhar", cs.onBackground, true) { compartilhar(listOf(a)) },
+        if (a.sistemaAtualizado) AcaoApp(G.Trash, "Restaurar", cs.onBackground, true) { restaurar = true }
+        else AcaoApp(G.Trash, "Desinstalar", cs.onBackground, !a.sistema) { desinstalar(ctx, a) },
     )
 }
 
@@ -310,7 +346,7 @@ fun Atalhos(vm: AppsVM, alvo: String, vertical: Dp = 16.dp) {
             Triple(G.Codigo, "Manifesto" to null, Tela.Manifesto(alvo)),
         ).forEach { (g, t, tela) ->
             val acesa = aberta == tela
-            Redondo(g, t.first, t.second?.toString() ?: " ", if (acesa) cs.primary else cs.primaryContainer, if (acesa) cs.onPrimary else cs.onPrimaryContainer, true, corTexto = cs.onBackground) {
+            Redondo(g, t.first, t.second?.toString() ?: " ", if (acesa) cs.onBackground.copy(alpha = 0.16f) else cs.surfaceContainerHighest, cs.onBackground, true, corTexto = cs.onBackground) {
                 // Tocar em outra troca a que está ao lado, em vez de abrir uma por cima da outra
                 if (!acesa) { if (aberta.irma(alvo)) vm.voltar(); vm.ir(tela) }
             }
@@ -395,12 +431,24 @@ private fun CartaoEspaco(d: Detalhe, colunas: Int, modifier: Modifier = Modifier
 /** Bloco de foco com título na cor de destaque, como nas Configurações da One UI. */
 @Composable
 fun Bloco(titulo: String, modifier: Modifier = Modifier, conteudo: @Composable () -> Unit) {
-    Cartao(modifier) {
-        Column(Modifier.padding(top = 18.dp, bottom = 10.dp)) {
-            Text(titulo, Modifier.padding(horizontal = 20.dp), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
-            Spacer(Modifier.height(6.dp))
-            conteudo()
+    // Título do grupo fora do cartão, em cinza, como nos apps da Samsung
+    Column(modifier) {
+        RotuloSecao(titulo)
+        Cartao { Column(Modifier.padding(vertical = 10.dp)) { conteudo() } }
+    }
+}
+
+/** Campo longo, como um hash: o valor em letra fixa e o botão de copiar à direita. */
+@Composable
+fun CampoCopiar(rotulo: String, valor: String) {
+    val cs = MaterialTheme.colorScheme
+    val ctx = LocalContext.current
+    Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text(rotulo, fontSize = 13.sp, color = cs.onSurfaceVariant)
+            Text(valor, fontSize = 12.5.sp, lineHeight = 18.sp, color = cs.onBackground, fontFamily = FontFamily.Monospace)
         }
+        BotaoIcone(G.Copiar, { copiar(ctx, rotulo, valor) }, tint = cs.onSurfaceVariant, descricao = "Copiar $rotulo")
     }
 }
 

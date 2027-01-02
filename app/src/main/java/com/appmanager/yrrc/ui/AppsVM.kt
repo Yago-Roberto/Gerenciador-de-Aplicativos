@@ -53,6 +53,7 @@ sealed interface Tela {
     data object Arquivo : Tela
     data object Ajustes : Tela
     data object Licencas : Tela
+    data object Sobre : Tela
 
     /** Fica no lugar da lista quando a tela está dividida. */
     val naLista get() = this == Inicio || this == Pesquisa

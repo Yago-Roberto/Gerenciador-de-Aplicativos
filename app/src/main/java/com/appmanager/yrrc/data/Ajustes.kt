@@ -9,7 +9,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.edit
 
-enum class Filtro(val rotulo: String) { Usuario("Usuário"), Sistema("Sistema"), Todos("Todos"), Desativados("Desativados") }
+// Nesta ordem na tela; o app continua abrindo em Usuário
+enum class Filtro(val rotulo: String) { Todos("Todos"), Usuario("Usuário"), Sistema("Sistema"), Desativados("Desativados") }
 
 enum class Ordem(val rotulo: String) { Nome("Nome"), Instalacao("Instalação"), Atualizacao("Atualização"), Tamanho("Tamanho") }
 

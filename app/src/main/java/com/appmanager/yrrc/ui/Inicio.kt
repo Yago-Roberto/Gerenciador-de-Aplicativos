@@ -2,6 +2,9 @@
 // Copyright (C) 2026 Yago Roberto Reis Costa
 package com.appmanager.yrrc.ui
 
+import android.net.Uri
+import android.content.Intent
+import com.tema.yrrc.TelaSobre
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -66,6 +69,21 @@ import com.appmanager.yrrc.data.App
 import com.appmanager.yrrc.data.Filtro
 import com.appmanager.yrrc.data.Ordem
 import com.appmanager.yrrc.data.Uso
+import com.appmanager.yrrc.data.Periodo
+import com.appmanager.yrrc.data.agrupar
+import com.appmanager.yrrc.data.periodo
+import com.tema.yrrc.BotaoVoltarAoTopo
+import com.tema.yrrc.LocalCorDoTitulo
+import com.tema.yrrc.TituloGrupo
+import com.tema.yrrc.acimaDaBarra
+import com.tema.yrrc.escuro
+import com.tema.yrrc.pedacoDeCartao
+import com.tema.yrrc.somePeloPe
+import com.tema.yrrc.valores.Medidas
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.ui.graphics.takeOrElse
+import java.time.LocalDate
 import com.tema.yrrc.Acao
 import com.tema.yrrc.AcaoTopo
 import com.tema.yrrc.Icones
@@ -106,11 +124,12 @@ import dev.chrisbanes.haze.rememberHazeState
 @Composable
 fun espacoPe(): Dp = if (LocalParte.current?.trilho == true) 40.dp else espacoDaBarra()
 
-private val ICONE_LINHA = 46.dp
+private val ICONE_LINHA = 42.dp
 private val ICONE_GRADE = 54.dp
 
 // Abas só com texto (https://developer.samsung.com/one-ui/comp/bottom-navigation.html)
-private val ABAS = listOf(ItemBarra("Apps"), ItemBarra("Ferramentas"))
+// Apps fica com a grade, que antes era de Ferramentas; Ferramentas ganha a maleta
+private val ABAS = listOf(ItemBarra(G.Ferramentas.desenho, "Apps"), ItemBarra(G.Maleta.desenho, "Ferramentas"))
 
 /** Apps e Ferramentas numa coluna, em tela média ou maior e no dobrável na mesa. O celular fica com a barra embaixo. */
 @Composable
@@ -154,46 +173,66 @@ private fun AbaApps(vm: AppsVM) {
     val visiveis = remember(vm.apps, Ajustes.filtro, Ajustes.ordem, Ajustes.decrescente) { vm.visiveis() }
     val iconePx = with(LocalDensity.current) { (if (Ajustes.grade) ICONE_GRADE else ICONE_LINHA).roundToPx() }
     LaunchedEffect(visiveis, iconePx) { vm.adiantarIcones(visiveis, iconePx) }
-    val total = remember(vm.apps) { vm.apps.sumOf { it.tamanho } }
+    // O número do topo acompanha o filtro
+    val total = remember(visiveis) { visiveis.sumOf { it.tamanho } }
     if (opcoes) FolhaOpcoes { opcoes = false }
     val colunas = LocalParte.current?.colunas ?: 1
     // Um ícone a cada 90 dp mais ou menos: quatro no celular, mais na tela larga
     val naGrade = (larguraDaTela() / 90.dp).toInt().coerceIn(4, 9)
 
+    val blocos = remember(visiveis, Ajustes.ordem) { agrupar(visiveis, Ajustes.ordem, LocalDate.now()) }
+    val recolhidos = remember { mutableStateListOf<String>() }
+
     Box(Modifier.fillMaxSize()) {
-        LazyColumn(Modifier.fillMaxSize().fonteVidro(), state = estado, contentPadding = PaddingValues(start = lateral, end = lateral, bottom = espacoPe())) {
+        LazyColumn(Modifier.fillMaxSize().fonteVidro().somePeloPe(), state = estado, contentPadding = PaddingValues(start = lateral, end = lateral, bottom = espacoPe())) {
             item { CabecalhoTitulo() }
             item {
-                LazyRow(Modifier.padding(top = 2.dp, bottom = 8.dp), contentPadding = PaddingValues(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                // Filtros lado a lado, sem espaço: a folga de cada um deixa os textos a 28 dp, como na Galeria
+                LazyRow(Modifier.padding(top = 2.dp, bottom = 2.dp), contentPadding = PaddingValues(horizontal = Medidas.CARTAO_BORDA.dp)) {
                     items(Filtro.entries) { f -> Pilula(f.rotulo, f == Ajustes.filtro) { Ajustes.filtro(f); vm.selecao.clear() } }
                 }
             }
             if (visiveis.isEmpty() && !vm.carregando) item {
                 Vazio(G.Pontos, if (Ajustes.filtro == Filtro.Desativados) "Nenhum app desativado" else "Nenhum app aqui", "Troque o filtro para ver os outros apps.")
             }
-            if (Ajustes.grade) {
-                items(visiveis.chunked(naGrade), key = { "g_" + it.first().pacote }) { linha ->
-                    Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)) {
-                        linha.forEach { a -> CelulaApp(vm, a, sel, Modifier.weight(1f)) }
-                        repeat(naGrade - linha.size) { Spacer(Modifier.weight(1f)) }
+            blocos.forEachIndexed { n, b ->
+                val chave = "${n}_${b.chave}"
+                val aberto = chave !in recolhidos
+                if (b.nome != null) item(key = "t_$chave") {
+                    TituloGrupo("${b.nome} · ${contagem(b.apps.size, "app", "apps")}", aberto, {
+                        if (aberto) recolhidos.add(chave) else recolhidos.remove(chave)
+                    }, Modifier.animateItem())
+                } else item(key = "e_$chave") { Spacer(Modifier.height(8.dp)) }
+                if (!aberto) return@forEachIndexed
+                val porLinha = if (Ajustes.grade) naGrade else colunas
+                val linhas = b.apps.chunked(porLinha)
+                linhas.forEachIndexed { i, linha ->
+                    val primeiro = i == 0
+                    val ultimo = i == linhas.lastIndex
+                    item(key = "l_" + linha.first().pacote) {
+                        Box(Modifier.animateItem().pedacoDeCartao(primeiro, ultimo)) {
+                            when {
+                                Ajustes.grade -> Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 2.dp)) {
+                                    linha.forEach { a -> CelulaApp(vm, a, sel, Modifier.weight(1f)) }
+                                    repeat(naGrade - linha.size) { Spacer(Modifier.weight(1f)) }
+                                }
+                                porLinha > 1 -> Row(Modifier.fillMaxWidth()) {
+                                    linha.forEach { a -> LinhaApp(vm, a, sel, Modifier.weight(1f), dataDaLinha(a), !ultimo) }
+                                    repeat(porLinha - linha.size) { Spacer(Modifier.weight(1f)) }
+                                }
+                                else -> LinhaApp(vm, linha[0], sel, data = dataDaLinha(linha[0]), divisoria = !ultimo)
+                            }
+                        }
                     }
                 }
-            } else if (colunas > 1) {
-                items(visiveis.chunked(colunas), key = { "c_" + it.first().pacote }) { linha ->
-                    Row(Modifier.fillMaxWidth()) {
-                        linha.forEach { a -> LinhaApp(vm, a, sel, Modifier.weight(1f)) }
-                        repeat(colunas - linha.size) { Spacer(Modifier.weight(1f)) }
-                    }
-                }
-            } else {
-                items(visiveis, key = { it.pacote }) { a -> LinhaApp(vm, a, sel, Modifier.animateItem()) }
             }
             item { EspacoRolagem(estado) }
         }
+        BotaoVoltarAoTopo(estado, Modifier.align(Alignment.BottomCenter).acimaDaBarra())
         if (vm.selecionando) TopoSelecao(vm, visiveis, estado)
         else BarraTopo(
             "Apps",
-            if (vm.carregando) "" else "${contagem(vm.apps.size, "app", "apps")} · ${tamanho(ctx, total)}",
+            if (vm.carregando) "" else "${contagem(visiveis.size, "app", "apps")} · ${tamanho(ctx, total)}",
             estado,
             acoes = listOf(AcaoTopo(Icones.Ordenar, { opcoes = true })),
             aoBuscar = { vm.ir(Tela.Pesquisa) },
@@ -206,33 +245,58 @@ private fun AbaApps(vm: AppsVM) {
     }
 }
 
-/** Linha da lista: ícone, nome, versão e tamanho, e a data à direita. */
+/**
+ * Linha da lista, dentro de um cartão: ícone de 42 dp a 18 dp da borda, nome, versão e tamanho, e a data à direita.
+ * O app aberto ao lado ganha um fundo leve na cor viva, não mais o azul cheio. [divisoria] desenha a linha fina embaixo.
+ */
 @Composable
-fun LinhaApp(vm: AppsVM, a: App, sel: Selecionar, modifier: Modifier = Modifier) {
+fun LinhaApp(vm: AppsVM, a: App, sel: Selecionar, modifier: Modifier = Modifier, data: String? = dataCurtaDe(a), divisoria: Boolean = false) {
     val cs = MaterialTheme.colorScheme
     val ctx = LocalContext.current
-    val data = when (Ajustes.ordem) { Ordem.Instalacao -> a.instalado; else -> a.atualizado }
     val aberto = LocalEscolhida.current == Tela.Detalhes(a.pacote) && !vm.selecionando
-    Row(
-        // O destaque do app aberto ao lado fica para dentro da borda; o conteúdo não sai do lugar
-        modifier.fillMaxWidth().padding(horizontal = 10.dp).clip(RoundedCornerShape(22.dp)).background(if (aberto) cs.primaryContainer else Color.Transparent)
-            .combinedClickableCompat({ sel.tocar(a) { vm.abrir(Tela.Detalhes(a.pacote)) } }, { sel.segurar(a) })
-            .semantics { if (aberto) selected = true }.padding(horizontal = 14.dp, vertical = 9.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        val apoio = if (aberto) cs.onPrimaryContainer.copy(alpha = 0.75f) else cs.onSurfaceVariant
-        if (vm.selecionando) { Marca(a.pacote in vm.selecao); Spacer(Modifier.width(14.dp)) }
-        IconeApp(a.pacote, ICONE_LINHA)
-        Spacer(Modifier.width(16.dp))
-        Column(Modifier.weight(1f)) {
-            Text(a.nome, fontSize = 17.sp, color = when { aberto -> cs.onPrimaryContainer; a.ativado -> cs.onBackground; else -> cs.onSurfaceVariant }, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(
-                if (Ajustes.mostrarPacote) a.pacote else remember(a) { "${a.versao} · ${tamanho(ctx, a.tamanho)}" + if (!a.ativado) " · Desativado" else "" },
-                fontSize = 13.sp, color = apoio, maxLines = 1, overflow = TextOverflow.Ellipsis,
-            )
+    val viva = LocalCorDoTitulo.current.takeOrElse { cs.primary }
+    Box(modifier.fillMaxWidth()) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 6.dp, vertical = 3.dp).clip(RoundedCornerShape(20.dp))
+                .background(if (aberto) viva.copy(alpha = if (cs.escuro) 0.22f else 0.13f) else Color.Transparent)
+                .combinedClickableCompat({ sel.tocar(a) { vm.abrir(Tela.Detalhes(a.pacote)) } }, { sel.segurar(a) })
+                .semantics { if (aberto) selected = true }.padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (vm.selecionando) { Marca(a.pacote in vm.selecao); Spacer(Modifier.width(14.dp)) }
+            IconeApp(a.pacote, ICONE_LINHA)
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(a.nome, fontSize = 18.sp, color = if (a.ativado) cs.onBackground else cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    if (Ajustes.mostrarPacote) a.pacote else remember(a) { "${a.versao} · ${tamanho(ctx, a.tamanho)}" + if (!a.ativado) " · Desativado" else "" },
+                    fontSize = 13.sp, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
+            }
+            if (!data.isNullOrEmpty()) {
+                Spacer(Modifier.width(10.dp))
+                Text(data, fontSize = 13.sp, color = cs.onSurfaceVariant)
+            }
         }
-        Spacer(Modifier.width(10.dp))
-        Text(remember(data, java.time.LocalDate.now()) { dataCurta(data) }, fontSize = 13.sp, color = apoio)
+        if (divisoria) Box(Modifier.align(Alignment.BottomStart)) { Divisoria(if (vm.selecionando) 110.dp else 74.dp) }
+    }
+}
+
+/** A data à direita, como antes: "Hoje", "Ontem" ou a data curta, da instalação ou da atualização conforme a ordem. */
+fun dataCurtaDe(a: App): String = dataCurta(if (Ajustes.ordem == Ordem.Instalacao) a.instalado else a.atualizado)
+
+/**
+ * A data à direita dentro dos cartões por data: nada em Hoje e Ontem, que o título já diz; o dia da semana em
+ * "Esta semana" e o dia e o mês nos meses. Nas ordens por nome e tamanho, a data curta de sempre.
+ */
+fun dataDaLinha(a: App): String? {
+    if (Ajustes.ordem == Ordem.Nome || Ajustes.ordem == Ordem.Tamanho) return dataCurtaDe(a)
+    val ms = if (Ajustes.ordem == Ordem.Instalacao) a.instalado else a.atualizado
+    val d = java.time.Instant.ofEpochMilli(ms).atZone(java.time.ZoneId.systemDefault()).toLocalDate()
+    return when (periodo(ms, LocalDate.now())) {
+        Periodo.Hoje, Periodo.Ontem -> null
+        Periodo.EstaSemana -> d.dayOfWeek.getDisplayName(java.time.format.TextStyle.SHORT, java.util.Locale.getDefault()).lowercase()
+        is Periodo.Mes -> java.time.format.DateTimeFormatter.ofPattern("dd/MM").format(d)
     }
 }
 
@@ -294,7 +358,7 @@ private fun FolhaOpcoes(aoFechar: () -> Unit) {
         }
         Spacer(Modifier.height(6.dp))
         LinhaChave("Mostrar nome do pacote", "No lugar da versão e do tamanho", Ajustes.mostrarPacote) { Ajustes.mostrarPacote(it) }
-        Text("Usuário, Sistema e Todos ficam nos filtros da lista.", Modifier.padding(horizontal = 24.dp, vertical = 12.dp), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.height(8.dp))
     }
 }
 
@@ -339,23 +403,23 @@ fun TelaAjustes(vm: AppsVM) {
     LazyColumn(Modifier.fillMaxSize(), state = estado, contentPadding = PaddingValues(start = margemLateral(), end = margemLateral(), bottom = 40.dp)) {
         item { CabecalhoTitulo() }
         item {
+            // O valor atual de cada ajuste fica na cor viva, como nas Configurações da Samsung
             Cartao {
-                Column(Modifier.padding(vertical = 6.dp)) {
-                    LinhaAjuste("Pasta dos APKs extraídos", nomePasta(Ajustes.pasta) ?: "Escolhida na primeira vez que você extrair") { escolherPasta() }
-                    Divisoria(24.dp)
-                    LinhaAjuste("Acesso a uso", if (acesso) "Liberado: mostra tempo de tela, internet, dados e cache" else "Libere para ver tempo de tela, internet, dados e cache de cada app") { abrirAcessoUso(ctx) }
+                Column(Modifier.padding(vertical = 4.dp)) {
+                    LinhaAjuste("Pasta dos APKs extraídos", nomePasta(Ajustes.pasta) ?: "Escolhida na primeira vez que você extrair", nomePasta(Ajustes.pasta) != null) { escolherPasta() }
+                    Divisoria(18.dp)
+                    LinhaAjuste("Acesso a uso", if (acesso) "Liberado" else "Não liberado", acesso) { abrirAcessoUso(ctx) }
                 }
             }
         }
-        item { RotuloSecao("Sobre") }
+        item {
+            Text("Com o acesso a uso, o app mostra tempo de tela, internet, dados e cache de cada app.",
+                Modifier.fillMaxWidth().padding(horizontal = Medidas.TEXTO_BORDA.dp, vertical = 14.dp), fontSize = 13.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+        }
         item {
             Cartao {
-                Column(Modifier.padding(vertical = 6.dp)) {
-                    val versao = remember { runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "" }
-                    LinhaAjuste("Gerenciador de Aplicativos $versao", "Código aberto, Apache 2.0. Sem internet e sem root.") {}
-                    Divisoria(24.dp)
-                    LinhaAjuste("Licenças", "Do app e das bibliotecas que ele usa") { vm.ir(Tela.Licencas) }
-                }
+                Column(Modifier.padding(vertical = 4.dp)) { LinhaAjuste("Sobre o Gerenciador de Aplicativos", null) { vm.ir(Tela.Sobre) } }
             }
         }
         item { EspacoRolagem(estado) }
@@ -363,11 +427,29 @@ fun TelaAjustes(vm: AppsVM) {
     BarraTopo("Configurações", null, estado, aoVoltar = { vm.voltar() })
 }
 
+/** O Sobre padrão do Tema: fundo plano, só o nome, a versão e os botões de licenças e de código-fonte. */
 @Composable
-private fun LinhaAjuste(t: String, apoio: String, aoTocar: () -> Unit) {
+fun TelaSobreDoApp(vm: AppsVM) {
+    val ctx = LocalContext.current
+    val versao = remember { runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "" }
+    TelaSobre(
+        "Gerenciador de Aplicativos", versao,
+        aoVoltar = { vm.voltar() }, aoLicencas = { vm.ir(Tela.Licencas) },
+        aoInformacoes = { infoDoSistema(ctx, ctx.packageName) },
+        aoCodigo = {
+            runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(CODIGO_FONTE)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                .onFailure { avisar(ctx, "Nenhum navegador para abrir o link") }
+        },
+    )
+}
+
+private const val CODIGO_FONTE = "https://github.com/Yago-Roberto/Gerenciador-de-Aplicativos"
+
+@Composable
+private fun LinhaAjuste(t: String, apoio: String?, valor: Boolean = false, aoTocar: () -> Unit) {
     val cs = MaterialTheme.colorScheme
-    Column(Modifier.fillMaxWidth().clickable(onClick = aoTocar).padding(horizontal = 24.dp, vertical = 14.dp)) {
-        Text(t, fontSize = 17.sp, color = cs.onBackground)
-        Text(apoio, fontSize = 13.sp, color = cs.onSurfaceVariant)
+    Column(Modifier.fillMaxWidth().heightIn(min = 64.dp).clickable(onClick = aoTocar).padding(horizontal = 18.dp, vertical = 12.dp), verticalArrangement = Arrangement.Center) {
+        Text(t, fontSize = 18.sp, color = cs.onBackground)
+        if (apoio != null) Text(apoio, fontSize = 13.sp, color = if (valor) LocalCorDoTitulo.current.takeOrElse { cs.primary } else cs.onSurfaceVariant)
     }
 }
