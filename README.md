@@ -1,6 +1,6 @@
 # Gerenciador de Aplicativos
 
-![Licença GPL 3.0](https://img.shields.io/badge/licen%C3%A7a-GPL%203.0-blue)
+![Licença Apache 2.0](https://img.shields.io/badge/licen%C3%A7a-Apache%202.0-blue)
 ![Android 12+](https://img.shields.io/badge/Android-12%2B-3DDC84)
 ![Kotlin e Jetpack Compose](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF)
 
@@ -102,5 +102,5 @@ estilo; o ícone do app e os ícones da interface são desenho próprio.
 
 ## Licença
 
-Copyright (C) 2026 Yago Roberto Reis Costa. GPL-3.0 ou posterior ([`LICENSE`](LICENSE)). Avisos de terceiros em
+Copyright (C) 2026 Yago Roberto Reis Costa. Apache License 2.0 ([`LICENSE`](LICENSE) e [`NOTICE`](NOTICE)). Até a versão 1.3.0, o app saiu sob a GPL-3.0 ou posterior, e essas versões continuam sob ela. Avisos de terceiros em
 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

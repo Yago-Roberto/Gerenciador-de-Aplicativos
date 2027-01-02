@@ -1,0 +1,8 @@
+Gerenciador de Aplicativos
+Copyright (C) 2026 Yago Roberto Reis Costa
+
+Este produto inclui software de terceiros sob a Apache License 2.0:
+- AndroidX, Jetpack Compose, Kotlin e kotlinx.coroutines, The Android Open Source Project e JetBrains
+- Haze, Chris Banes
+- JSpecify, The JSpecify Authors
+- Tema, Yago Roberto Reis Costa

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (C) 2026 Yago Roberto Reis Costa
 package com.appmanager.yrrc.ui
 
@@ -109,8 +109,8 @@ fun espacoPe(): Dp = if (LocalParte.current?.trilho == true) 40.dp else espacoDa
 private val ICONE_LINHA = 46.dp
 private val ICONE_GRADE = 54.dp
 
-// Abas só com texto (https://developer.samsung.com/one-ui/comp/bottom-navigation.html)
-private val ABAS = listOf(ItemBarra("Apps"), ItemBarra("Ferramentas"))
+// Abas com ícone e rótulo, ícone cheio na escolhida, como nos apps da Samsung (escolha do Yago, no lugar das abas só de texto da página oficial)
+private val ABAS = listOf(ItemBarra(G.Pontos.desenho, "Apps"), ItemBarra(G.Ferramentas.desenho, "Ferramentas"))
 
 /** Apps e Ferramentas numa coluna, em tela média ou maior e no dobrável na mesa. O celular fica com a barra embaixo. */
 @Composable
@@ -352,7 +352,7 @@ fun TelaAjustes(vm: AppsVM) {
             Cartao {
                 Column(Modifier.padding(vertical = 6.dp)) {
                     val versao = remember { runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "" }
-                    LinhaAjuste("Gerenciador de Aplicativos $versao", "Código aberto, GPL-3.0 ou posterior. Sem internet e sem root.") {}
+                    LinhaAjuste("Gerenciador de Aplicativos $versao", "Código aberto, Apache 2.0. Sem internet e sem root.") {}
                     Divisoria(24.dp)
                     LinhaAjuste("Licenças", "Do app e das bibliotecas que ele usa") { vm.ir(Tela.Licencas) }
                 }

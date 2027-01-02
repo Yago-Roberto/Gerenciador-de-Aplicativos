@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: Apache-2.0
 # Copyright (C) 2026 Yago Roberto Reis Costa
 """Gera os ícones da interface: desenho próprio, no estilo de linhas finas e cantos redondos da One UI.
 
@@ -133,7 +133,7 @@ ICONES = {
                        ("M12,11.4 V13.75 L10,17.25", "t"), ("M12,13.75 L14,17.25", "t")],
 }
 
-CABECALHO_KT = """// SPDX-License-Identifier: GPL-3.0-or-later
+CABECALHO_KT = """// SPDX-License-Identifier: Apache-2.0
 // Copyright (C) 2026 Yago Roberto Reis Costa
 // Desenho próprio. Gerado por scripts/icones.py: não edite à mão.
 package {pacote}.ui.common
