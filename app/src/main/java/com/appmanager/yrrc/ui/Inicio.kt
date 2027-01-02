@@ -341,7 +341,7 @@ fun dataCurta(ms: Long): String {
     return when {
         ms >= hoje -> "Hoje"
         ms >= hoje - dia -> "Ontem"
-        else -> java.text.DateFormat.getDateInstance(java.text.DateFormat.SHORT).format(java.util.Date(ms))
+        else -> java.text.DateFormat.getDateInstance(java.text.DateFormat.SHORT, com.appmanager.yrrc.data.PORTUGUES).format(java.util.Date(ms))
     }
 }
 

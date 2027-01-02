@@ -170,7 +170,7 @@ fun TelaUso(vm: AppsVM) {
 @Composable
 private fun GraficoDias(s: Semana, dia: Int, aoTocar: (Int) -> Unit) {
     val cs = MaterialTheme.colorScheme
-    val lingua = Locale.getDefault()
+    val lingua = com.appmanager.yrrc.data.PORTUGUES
     val colunas = remember(s, lingua) {
         val curto = SimpleDateFormat("EEE", lingua)
         s.dias.indices.map { i ->
@@ -193,7 +193,7 @@ private fun GraficoDias(s: Semana, dia: Int, aoTocar: (Int) -> Unit) {
 }
 
 private fun nomeDoDia(ms: Long, i: Int): String =
-    if (i == Uso.DIAS - 1) "Hoje" else SimpleDateFormat("EEEE, d 'de' MMMM", Locale.getDefault()).format(Date(ms)).replaceFirstChar { it.uppercase() }
+    if (i == Uso.DIAS - 1) "Hoje" else SimpleDateFormat("EEEE, d 'de' MMMM", com.appmanager.yrrc.data.PORTUGUES).format(Date(ms)).replaceFirstChar { it.uppercase() }
 
 @Composable
 private fun ResumoRede(rede: List<Trafego>) {

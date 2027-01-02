@@ -513,6 +513,6 @@ private fun categoria(v: Int) = when (v) {
 }
 
 private fun pais(codigo: String): String {
-    val nome = runCatching { Locale.Builder().setRegion(codigo).build().getDisplayCountry(Locale.getDefault()) }.getOrDefault("")
+    val nome = runCatching { Locale.Builder().setRegion(codigo).build().getDisplayCountry(com.appmanager.yrrc.data.PORTUGUES) }.getOrDefault("")
     return if (nome.isBlank() || nome == codigo) codigo else "$nome ($codigo)"
 }

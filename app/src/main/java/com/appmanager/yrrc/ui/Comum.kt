@@ -101,9 +101,10 @@ fun avisar(ctx: Context, t: String) = Toast.makeText(ctx, t, Toast.LENGTH_SHORT)
 
 fun tamanho(ctx: Context, b: Long): String = Formatter.formatFileSize(ctx, b)
 
-fun dataHora(ms: Long): String = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(ms))
+// Datas sempre em português, como o resto do app, mesmo com o aparelho em outra língua
+fun dataHora(ms: Long): String = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, com.appmanager.yrrc.data.PORTUGUES).format(Date(ms))
 
-fun dataLonga(d: Date): String = DateFormat.getDateTimeInstance(DateFormat.LONG, DateFormat.SHORT).format(d)
+fun dataLonga(d: Date): String = DateFormat.getDateTimeInstance(DateFormat.LONG, DateFormat.SHORT, com.appmanager.yrrc.data.PORTUGUES).format(d)
 
 fun contagem(n: Int, um: String, varios: String) = if (n == 1) "1 $um" else "$n $varios"
 
@@ -127,7 +128,7 @@ fun <T : Any> lido(vm: AppsVM, chave: String, vararg depende: Any?, ler: suspend
 }
 
 /** "Hoje, 14:20", "Ontem, 21:05" ou "27/12/26, 09:12". */
-fun quando(ms: Long): String = "${dataCurta(ms)}, ${DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(ms))}"
+fun quando(ms: Long): String = "${dataCurta(ms)}, ${DateFormat.getTimeInstance(DateFormat.SHORT, com.appmanager.yrrc.data.PORTUGUES).format(Date(ms))}"
 
 /** "1 h 12 min", "41 min" ou "menos de 1 min". */
 fun duracao(ms: Long): String {
