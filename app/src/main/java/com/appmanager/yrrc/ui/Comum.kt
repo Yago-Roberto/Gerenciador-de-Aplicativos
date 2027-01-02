@@ -2,6 +2,13 @@
 // Copyright (C) 2026 Yago Roberto Reis Costa
 package com.appmanager.yrrc.ui
 
+import com.tema.yrrc.valores.Medidas
+import com.tema.yrrc.AbasFlutuantes
+import com.tema.yrrc.Abas
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.lazy.LazyListScope
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -94,9 +101,10 @@ fun avisar(ctx: Context, t: String) = Toast.makeText(ctx, t, Toast.LENGTH_SHORT)
 
 fun tamanho(ctx: Context, b: Long): String = Formatter.formatFileSize(ctx, b)
 
-fun dataHora(ms: Long): String = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(ms))
+// Datas sempre em português, como o resto do app, mesmo com o aparelho em outra língua
+fun dataHora(ms: Long): String = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, com.appmanager.yrrc.data.PORTUGUES).format(Date(ms))
 
-fun dataLonga(d: Date): String = DateFormat.getDateTimeInstance(DateFormat.LONG, DateFormat.SHORT).format(d)
+fun dataLonga(d: Date): String = DateFormat.getDateTimeInstance(DateFormat.LONG, DateFormat.SHORT, com.appmanager.yrrc.data.PORTUGUES).format(d)
 
 fun contagem(n: Int, um: String, varios: String) = if (n == 1) "1 $um" else "$n $varios"
 
@@ -120,7 +128,7 @@ fun <T : Any> lido(vm: AppsVM, chave: String, vararg depende: Any?, ler: suspend
 }
 
 /** "Hoje, 14:20", "Ontem, 21:05" ou "27/12/26, 09:12". */
-fun quando(ms: Long): String = "${dataCurta(ms)}, ${DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(ms))}"
+fun quando(ms: Long): String = "${dataCurta(ms)}, ${DateFormat.getTimeInstance(DateFormat.SHORT, com.appmanager.yrrc.data.PORTUGUES).format(Date(ms))}"
 
 /** "1 h 12 min", "41 min" ou "menos de 1 min". */
 fun duracao(ms: Long): String {
@@ -371,4 +379,29 @@ fun PedirAcesso(motivo: String) {
 fun abrirConfiguracao(ctx: Context, acao: String, pacote: String, comPacote: Boolean) {
     val i = if (comPacote) Intent(acao, Uri.fromParts("package", pacote, null)) else Intent(acao)
     runCatching { ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.onFailure { infoDoSistema(ctx, pacote) }
+}
+
+/* ---------- abas das telas de dentro ---------- */
+
+private const val CHAVE_ABAS = "abas"
+
+/** As abas de uma tela de dentro: nomes, a escolhida e o que fazer ao tocar. */
+class AbasDaTela(val nomes: List<String>, val escolhida: Int, val aoTocar: (Int) -> Unit)
+
+/** A linha de abas na lista, a 10 dp das bordas, como os cartões. Use com [AbasAoRolar] por cima da lista. */
+fun LazyListScope.itemAbas(abas: AbasDaTela) = item(key = CHAVE_ABAS) {
+    Abas(abas.nomes, abas.escolhida, Modifier.padding(horizontal = Medidas.CARTAO_BORDA.dp).padding(top = 2.dp, bottom = 10.dp), abas.aoTocar)
+}
+
+/**
+ * As mesmas abas em vidro, logo abaixo do título, depois que a linha da lista passou por baixo da barra. A posição da
+ * linha muda com o que vem antes dela, então ela é lembrada pela chave do item.
+ */
+@Composable
+fun AbasAoRolar(estado: LazyListState, abas: AbasDaTela) {
+    var indice by remember(estado) { mutableIntStateOf(Int.MAX_VALUE) }
+    LaunchedEffect(estado) {
+        snapshotFlow { estado.layoutInfo.visibleItemsInfo.firstOrNull { it.key == CHAVE_ABAS }?.index }.collect { if (it != null) indice = it }
+    }
+    if (indice != Int.MAX_VALUE) AbasFlutuantes(abas.nomes, abas.escolhida, estado, indice, aoTocar = abas.aoTocar)
 }

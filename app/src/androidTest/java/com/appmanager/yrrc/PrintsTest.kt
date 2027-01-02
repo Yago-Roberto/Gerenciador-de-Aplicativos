@@ -36,6 +36,8 @@ class PrintsTest {
 
     @Test fun telas() {
         shell("settings put global animator_duration_scale 0")
+        // A janela "Pixel Launcher isn't responding" do emulador não pode sair nos prints
+        shell("settings put global hide_error_dialogs 1")
         shell("appops set ${ctx.packageName} GET_USAGE_STATS allow")
         val eu = ctx.packageName
         for (tema in listOf("claro", "escuro")) {
@@ -50,6 +52,10 @@ class PrintsTest {
             }
             cena.onActivity { Ajustes.filtro(Filtro.Todos); Ajustes.grade(false); it.vm.aba = 0 }
             print("lista_$tema")
+            // Rolada: cartões por data, voltar ao topo e a barra de baixo por cima do conteúdo que some
+            shell("input swipe 540 1900 540 400 300")
+            print("lista_rolada_$tema")
+            shell("input swipe 540 400 540 2000 200"); shell("input swipe 540 400 540 2000 200")
             cena.onActivity { Ajustes.grade(true) }
             print("grade_$tema")
             cena.onActivity { Ajustes.grade(false); Ajustes.filtro(Filtro.Usuario) }
@@ -64,6 +70,9 @@ class PrintsTest {
             print("permissoes_$tema")
             cena.onActivity { it.vm.voltar(); it.vm.ir(Tela.Componentes(eu)) }
             print("componentes_$tema")
+            // Rolada: as abas viram vidro logo abaixo do título
+            shell("input swipe 540 1900 540 600 400")
+            print("componentes_rolado_$tema")
             cena.onActivity { it.vm.voltar(); it.vm.ir(Tela.Manifesto(eu)) }
             print("manifesto_$tema")
             cena.onActivity { it.vm.voltar(); it.vm.ir(Tela.Certificado(eu)) }
@@ -90,6 +99,9 @@ class PrintsTest {
             print("arquivo_$tema", 4000)
             cena.onActivity { a -> a.vm.abrir(Tela.Ajustes) }
             print("ajustes_$tema")
+            cena.onActivity { a -> a.vm.ir(Tela.Sobre) }
+            print("sobre_$tema")
+            cena.onActivity { a -> a.vm.voltar() }
             cena.onActivity { it.vm.mudarAba(0); it.vm.ir(Tela.Pesquisa) }
             Thread.sleep(800)
             shell("input text config")

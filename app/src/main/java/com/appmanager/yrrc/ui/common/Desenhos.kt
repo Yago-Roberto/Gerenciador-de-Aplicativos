@@ -6,7 +6,7 @@ package com.appmanager.yrrc.ui.common
 /** Ícones do app. */
 enum class G {
     Search, More, Back, Seta, Close, Check, Share, Trash, Info, Alerta, ChevronRight, ChevronDown, Ordenar, Copiar,
-    Salvar, Pontos, Ferramentas, Ajustes, Lista, Grade, Relogio, Arquivo, Abrir, Extrair, Instalar, Escudo,
+    Salvar, Pontos, Ferramentas, Maleta, Ajustes, Lista, Grade, Relogio, Arquivo, Abrir, Extrair, Instalar, Escudo,
     Camadas, Chave, Codigo, Memoria, Barras, Local, Camera, Microfone, Pessoa, Foto, Nota, Agenda, Telefone,
     Mensagem, Sino, Ondas, Coracao, Raio, Pasta, Acessibilidade
 }
@@ -101,6 +101,13 @@ internal object Desenhos {
             Traco("M12.975,7.625 A3.4,3.4 0 1 0 19.775,7.625 A3.4,3.4 0 1 0 12.975,7.625 Z", 1.6f),
             Traco("M6.25,13.25 H9 A1.75,1.75 0 0 1 10.75,15 V17.75 A1.75,1.75 0 0 1 9,19.5 H6.25 A1.75,1.75 0 0 1 4.5,17.75 V15 A1.75,1.75 0 0 1 6.25,13.25 Z", 1.6f),
             Traco("M15,13.25 H17.75 A1.75,1.75 0 0 1 19.5,15 V17.75 A1.75,1.75 0 0 1 17.75,19.5 H15 A1.75,1.75 0 0 1 13.25,17.75 V15 A1.75,1.75 0 0 1 15,13.25 Z", 1.6f),
+        )
+        G.Maleta -> listOf(
+            Traco("M5.75,8.25 H18.25 A2,2 0 0 1 20.25,10.25 V17 A2.25,2.25 0 0 1 18,19.25 H6 A2.25,2.25 0 0 1 3.75,17 V10.25 A2,2 0 0 1 5.75,8.25 Z", 1.6f),
+            Traco("M8.75,8.25 V6.5 A1.75,1.75 0 0 1 10.5,4.75 H13.5 A1.75,1.75 0 0 1 15.25,6.5 V8.25", 1.6f),
+            Traco("M3.75,13.1 H9.75", 1.6f),
+            Traco("M14.25,13.1 H20.25", 1.6f),
+            Traco("M9.75,11.6 H14.25 V14.6 H9.75 Z", 1.6f),
         )
         G.Ajustes -> listOf(
             Traco("M9.702,5.92 L10.297,3.775 L13.703,3.775 L14.298,5.92 L14.675,6.076 L16.612,4.979 L19.021,7.388 L17.924,9.325 L18.08,9.702 L20.225,10.297 L20.225,13.703 L18.08,14.298 L17.924,14.675 L19.021,16.612 L16.612,19.021 L14.675,17.924 L14.298,18.08 L13.703,20.225 L10.297,20.225 L9.702,18.08 L9.325,17.924 L7.388,19.021 L4.979,16.612 L6.076,14.675 L5.92,14.298 L3.775,13.703 L3.775,10.297 L5.92,9.702 L6.076,9.325 L4.979,7.388 L7.388,4.979 L9.325,6.076 Z", 1.6f),

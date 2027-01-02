@@ -2,6 +2,8 @@
 // Copyright (C) 2026 Yago Roberto Reis Costa
 package com.appmanager.yrrc.ui
 
+import com.tema.yrrc.BotaoVoltarAoTopo
+import com.tema.yrrc.pedacoDeCartao
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.ComponentName
@@ -115,15 +117,13 @@ fun TelaPermissoes(vm: AppsVM, alvo: String) {
         "Outras" to todas.filter { it.tipo != TipoPermissao.Perigosa },
     )
     val (aba, lista) = abas[grupo.coerceAtMost(abas.lastIndex)]
+    // Sempre há uma escolhida: são abas, e não filtros
+    val abasDaTela = AbasDaTela(abas.map { (t, l) -> "$t ${l.size}" }, grupo.coerceAtMost(abas.lastIndex)) { grupo = it }
 
     Box(Modifier.fillMaxSize().background(cs.background)) {
         LazyColumn(Modifier.fillMaxSize(), state = estado, contentPadding = PaddingValues(start = margemLateral(), end = margemLateral(), bottom = 40.dp)) {
             item { CabecalhoTitulo() }
-            item {
-                LazyRow(Modifier.padding(bottom = 10.dp), contentPadding = PaddingValues(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    itemsIndexed(abas) { i, (t, l) -> Pilula("$t ${l.size}", grupo == i) { grupo = i } }
-                }
-            }
+            itemAbas(abasDaTela)
             if (lista.isEmpty()) item {
                 Vazio(G.Escudo, "Nenhuma permissão aqui", when (aba) {
                     "Outras" -> "O app não pede permissões de instalação."
@@ -155,6 +155,7 @@ fun TelaPermissoes(vm: AppsVM, alvo: String) {
             item { EspacoRolagem(estado) }
         }
         BarraTopo("Permissões", "${vm.nome(alvo)} · ${contagem(todas.size, "permissão", "permissões")}", estado, aoVoltar = { vm.voltar() })
+        AbasAoRolar(estado, abasDaTela)
     }
 }
 
@@ -170,15 +171,12 @@ fun TelaComponentes(vm: AppsVM, alvo: String) {
     val pacote = if (arquivo) (vm.aberto as? Aberto.Pronto)?.arquivo?.app?.pacote ?: alvo else alvo
     var tipo by rememberSaveable { mutableStateOf(TipoComponente.Atividade) }
     val lista = todos.filter { it.tipo == tipo }
+    val abasDaTela = AbasDaTela(TipoComponente.entries.map { t -> "${t.rotulo} ${todos.count { it.tipo == t }}" }, tipo.ordinal) { tipo = TipoComponente.entries[it] }
 
     Box(Modifier.fillMaxSize().background(cs.background)) {
         LazyColumn(Modifier.fillMaxSize(), state = estado, contentPadding = PaddingValues(start = margemLateral(), end = margemLateral(), bottom = 40.dp)) {
             item { CabecalhoTitulo() }
-            item {
-                LazyRow(Modifier.padding(bottom = 10.dp), contentPadding = PaddingValues(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    items(TipoComponente.entries) { t -> Pilula("${t.rotulo} ${todos.count { it.tipo == t }}", t == tipo) { tipo = t } }
-                }
-            }
+            itemAbas(abasDaTela)
             if (lista.isEmpty()) item { Vazio(G.Camadas, "Nada aqui", "O app não declara ${tipo.rotulo.lowercase()}.") }
             itensCartao(lista, null, 20.dp) { c ->
                 val curto = if (c.nome.startsWith("$pacote.")) c.nome.removePrefix(pacote) else c.nome
@@ -203,6 +201,8 @@ fun TelaComponentes(vm: AppsVM, alvo: String) {
             item { EspacoRolagem(estado) }
         }
         BarraTopo("Componentes", "${vm.nome(alvo)} · ${todos.size} no total", estado, aoVoltar = { vm.voltar() })
+        AbasAoRolar(estado, abasDaTela)
+        BotaoVoltarAoTopo(estado, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 16.dp))
     }
 }
 
@@ -244,8 +244,9 @@ fun TelaManifesto(vm: AppsVM, alvo: String) {
         when {
             texto == null -> Box(Modifier.fillMaxSize())
             texto!!.isFailure -> Vazio(G.Codigo, "Não deu para ler o manifesto", texto!!.exceptionOrNull()?.message ?: "")
-            else -> Cartao(Modifier.padding(bottom = 12.dp).navigationBarsPadding()) {
-                LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = 12.dp)) {
+            else -> Cartao(Modifier.padding(bottom = 12.dp).navigationBarsPadding()) { Box {
+                val lista = rememberLazyListState()
+                LazyColumn(Modifier.fillMaxSize(), state = lista, contentPadding = PaddingValues(vertical = 12.dp)) {
                     itemsIndexed(linhas) { i, l ->
                         Row(Modifier.fillMaxWidth().padding(end = 12.dp)) {
                             Text("${i + 1}", Modifier.width(40.dp).padding(end = 8.dp), fontSize = 11.sp, color = cs.onSurfaceVariant,
@@ -254,7 +255,9 @@ fun TelaManifesto(vm: AppsVM, alvo: String) {
                         }
                     }
                 }
-            }
+                // Manifesto longo: voltar ao topo, como nas listas
+                BotaoVoltarAoTopo(lista, Modifier.align(Alignment.BottomCenter).padding(bottom = 16.dp), aPartirDe = 30)
+            } }
         }
     }
 }
@@ -318,18 +321,15 @@ fun TelaCertificado(vm: AppsVM, alvo: String) {
                 }
                 item {
                     Bloco("Geral", Modifier.padding(bottom = 12.dp)) {
-                        Campo("Algoritmo", c.algoritmo)
-                        Campo("Chave", c.chave)
-                        Campo("Criado em", dataLonga(c.criado))
-                        Campo("Válido até", dataLonga(c.validoAte))
+                        Campos(2, listOf("Algoritmo" to c.algoritmo, "Chave" to c.chave, "Criado em" to dataLonga(c.criado), "Válido até" to dataLonga(c.validoAte)))
                         Campo("Número de série", c.serie, mono = true)
                     }
                 }
                 item {
                     Bloco("Hashes", Modifier.padding(bottom = 12.dp)) {
-                        Campo("MD5", c.md5, mono = true)
-                        Campo("SHA-1", c.sha1, mono = true)
-                        Campo("SHA-256", c.sha256, mono = true)
+                        CampoCopiar("MD5", c.md5)
+                        CampoCopiar("SHA-1", c.sha1)
+                        CampoCopiar("SHA-256", c.sha256)
                     }
                 }
                 item {
@@ -340,7 +340,7 @@ fun TelaCertificado(vm: AppsVM, alvo: String) {
                 }
             }
             item {
-                Text("Toque num campo para copiar.", Modifier.fillMaxWidth().padding(16.dp), fontSize = 13.sp, color = cs.onSurfaceVariant,
+                Text("Toque num campo para copiar o valor.", Modifier.fillMaxWidth().padding(16.dp), fontSize = 13.sp, color = cs.onSurfaceVariant,
                     textAlign = TextAlign.Center)
             }
             item { EspacoRolagem(estado) }
@@ -351,10 +351,12 @@ fun TelaCertificado(vm: AppsVM, alvo: String) {
 
 @Composable
 private fun CamposNome(n: Nome) {
-    Campo("Nome", n.nome ?: "Não informado")
-    Campo("Organização", listOfNotNull(n.organizacao, n.unidade).joinToString(" · ").ifEmpty { "Não informada" })
-    Campo("Cidade e estado", listOfNotNull(n.cidade, n.estado).joinToString(", ").ifEmpty { "Não informados" })
-    Campo("País", n.pais ?: "Não informado")
+    Campos(2, listOf(
+        "Nome" to (n.nome ?: "Não informado"),
+        "País" to (n.pais ?: "Não informado"),
+        "Cidade e estado" to listOfNotNull(n.cidade, n.estado).joinToString(", ").ifEmpty { "Não informados" },
+        "Organização" to listOfNotNull(n.organizacao, n.unidade).joinToString(" · ").ifEmpty { "Não informada" },
+    ))
 }
 
 /* ---------- Pesquisa ---------- */
@@ -375,12 +377,16 @@ fun TelaPesquisa(vm: AppsVM) {
             sugestoes = {
                 if (recentes.isNotEmpty()) {
                     item { RotuloSecao("Atualizados há pouco") }
-                    items(recentes, key = { "r_" + it.pacote }) { a -> LinhaApp(vm, a, sel) }
+                    itemsIndexed(recentes, key = { _, a -> "r_" + a.pacote }) { i, a ->
+                        Box(Modifier.pedacoDeCartao(i == 0, i == recentes.lastIndex)) { LinhaApp(vm, a, sel, divisoria = i < recentes.lastIndex) }
+                    }
                 }
             },
         ) {
             if (achados.isEmpty()) item { Vazio(G.Search, "Nada encontrado", "Tente outra palavra.") }
-            items(achados, key = { it.pacote }) { a -> LinhaApp(vm, a, sel) }
+            itemsIndexed(achados, key = { _, a -> a.pacote }) { i, a ->
+                Box(Modifier.pedacoDeCartao(i == 0, i == achados.lastIndex)) { LinhaApp(vm, a, sel, divisoria = i < achados.lastIndex) }
+            }
             item { Spacer(Modifier.height(140.dp)) }
         }
         if (vm.selecionando) Box(Modifier.align(Alignment.BottomCenter)) { BarraSelecao(vm) }

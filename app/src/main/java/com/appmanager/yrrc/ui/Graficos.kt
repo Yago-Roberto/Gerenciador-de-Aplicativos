@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Yago Roberto Reis Costa
 package com.appmanager.yrrc.ui
 
+import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -90,7 +91,8 @@ fun BarraMedida(parte: Float, altura: Dp = 6.dp, trilha: Boolean = true, apagada
     val c = coresGrafico()
     val f = RoundedCornerShape(altura / 2)
     Box(Modifier.fillMaxWidth().height(altura).then(if (trilha) Modifier.background(c.trilha, f) else Modifier).clearAndSetSemantics {}) {
-        Box(Modifier.fillMaxWidth(parte.coerceIn(0.012f, 1f)).fillMaxHeight().background(if (apagada) c.apagado else c.azul, f))
+        // Uma medida só vai na cor viva do título; as cinco cores ficam para quando cada uma é uma parte
+        Box(Modifier.fillMaxWidth(parte.coerceIn(0.012f, 1f)).fillMaxHeight().background(if (apagada) c.apagado else com.tema.yrrc.LocalCorDoTitulo.current.takeOrElse { c.azul }, f))
     }
 }
 

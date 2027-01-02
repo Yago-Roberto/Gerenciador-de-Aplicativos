@@ -259,5 +259,6 @@ private fun Conteudo(vm: AppsVM, tela: Tela) {
         Tela.Arquivo -> TelaArquivo(vm)
         Tela.Ajustes -> TelaAjustes(vm)
         Tela.Licencas -> TelaLicencas(vm)
+        Tela.Sobre -> TelaSobreDoApp(vm)
     }
 }

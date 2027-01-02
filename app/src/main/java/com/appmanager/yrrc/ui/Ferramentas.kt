@@ -2,6 +2,11 @@
 // Copyright (C) 2026 Yago Roberto Reis Costa
 package com.appmanager.yrrc.ui
 
+import com.appmanager.yrrc.ui.common.desenho
+import com.tema.yrrc.valores.Medidas
+import androidx.compose.ui.graphics.takeOrElse
+import com.tema.yrrc.escuro
+import com.tema.yrrc.LocalCorDoTitulo
 import android.content.Context
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -88,14 +93,18 @@ import com.tema.yrrc.tamanhoJanela
 
 private class Ferramenta(val g: G, val nome: String, val apoio: String, val tela: Tela?)
 
-private val FERRAMENTAS = listOf(
+// Dois grupos: o que só mostra e o que mexe com arquivos
+private val VER = listOf(
     Ferramenta(G.Escudo, "Permissões", "Quais apps usam câmera, local e outras", Tela.Painel),
     Ferramenta(G.Memoria, "Memória", "O que ocupa o espaço e a RAM", Tela.Memoria),
     Ferramenta(G.Relogio, "Uso dos apps", "Tempo de tela e internet de cada app", Tela.Uso),
     Ferramenta(G.Barras, "Estatísticas", "Apps por versão, origem e tipo", Tela.Estatisticas),
+)
+private val ARQUIVOS = listOf(
     Ferramenta(G.Instalar, "Analisar e instalar", "APK, APKS, APKM e XAPK", Tela.Arquivo),
     Ferramenta(G.Lista, "Lista de apps em texto", "Nome, pacote e versão", null),
 )
+private val FERRAMENTAS = VER + ARQUIVOS
 
 @Composable
 fun AbaFerramentas(vm: AppsVM) {
@@ -109,7 +118,12 @@ fun AbaFerramentas(vm: AppsVM) {
         item { CabecalhoTitulo() }
         if (dividida) itemsIndexed(FERRAMENTAS) { _, f ->
             LinhaFerramenta(f, escolhida != null && f.tela == escolhida, Modifier.padding(horizontal = 12.dp, vertical = 1.dp).clip(RoundedCornerShape(24.dp))) { tocar(f) }
-        } else itensCartao(FERRAMENTAS) { f -> LinhaFerramenta(f, false, Modifier) { tocar(f) } }
+        } else {
+            item { RotuloSecao("Ver") }
+            itensCartao(VER, recuo = 74.dp) { f -> LinhaFerramenta(f, false, Modifier) { tocar(f) } }
+            item { RotuloSecao("Arquivos") }
+            itensCartao(ARQUIVOS, recuo = 74.dp) { f -> LinhaFerramenta(f, false, Modifier) { tocar(f) } }
+        }
         item { EspacoRolagem(estado) }
     }
     BarraTopo("Ferramentas", null, estado, aoBuscar = { vm.ir(Tela.Pesquisa) }, fimDoMenu = itemConfiguracoes(vm))
@@ -119,17 +133,17 @@ fun AbaFerramentas(vm: AppsVM) {
 private fun LinhaFerramenta(f: Ferramenta, escolhida: Boolean, modifier: Modifier, aoTocar: () -> Unit) {
     val cs = MaterialTheme.colorScheme
     Row(
-        modifier.fillMaxWidth().background(if (escolhida) cs.primaryContainer else Color.Transparent)
-            .selectable(escolhida, role = Role.Button, onClick = aoTocar).padding(horizontal = 16.dp, vertical = 13.dp),
+        // Círculo neutro e sem seta, como no concept; a que está aberta ao lado ganha o fundo leve na cor viva
+        modifier.fillMaxWidth().background(if (escolhida) LocalCorDoTitulo.current.takeOrElse { cs.primary }.copy(alpha = if (cs.escuro) 0.22f else 0.13f) else Color.Transparent)
+            .selectable(escolhida, role = Role.Button, onClick = aoTocar).padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        BolaIcone(f.g, 46.dp, if (escolhida) cs.primary else cs.primaryContainer, if (escolhida) cs.onPrimary else cs.onPrimaryContainer)
+        BolaIcone(f.g, 42.dp)
         Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f)) {
-            Text(f.nome, fontSize = 17.sp, color = if (escolhida) cs.onPrimaryContainer else cs.onBackground)
-            Text(f.apoio, fontSize = 13.sp, color = if (escolhida) cs.onPrimaryContainer.copy(alpha = 0.75f) else cs.onSurfaceVariant)
+            Text(f.nome, fontSize = 18.sp, color = cs.onBackground)
+            Text(f.apoio, fontSize = 13.sp, color = cs.onSurfaceVariant)
         }
-        Glyph(G.ChevronRight, if (escolhida) cs.onPrimaryContainer else cs.onSurfaceVariant, size = 20.dp)
     }
 }
 
@@ -149,7 +163,7 @@ private fun rememberSalvarLista(vm: AppsVM): () -> Unit {
 
 /** Círculo com um ícone, no começo de uma linha. */
 @Composable
-fun BolaIcone(g: G, tamanho: Dp, fundo: Color = MaterialTheme.colorScheme.primaryContainer, frente: Color = MaterialTheme.colorScheme.onPrimaryContainer) {
+fun BolaIcone(g: G, tamanho: Dp, fundo: Color = MaterialTheme.colorScheme.surfaceContainerHighest, frente: Color = MaterialTheme.colorScheme.onBackground) {
     Box(Modifier.size(tamanho).clip(CircleShape).background(fundo), contentAlignment = Alignment.Center) { Glyph(g, frente, size = tamanho * 0.52f) }
 }
 
@@ -159,7 +173,7 @@ fun <T> LazyListScope.itensCartao(lista: List<T>, chave: ((T) -> Any)? = null, r
         val cima = if (i == 0) 26.dp else 0.dp
         val baixo = if (i == lista.lastIndex) 26.dp else 0.dp
         Column(
-            Modifier.fillMaxWidth().padding(horizontal = 12.dp).clip(RoundedCornerShape(cima, cima, baixo, baixo)).background(MaterialTheme.colorScheme.surfaceContainer)
+            Modifier.fillMaxWidth().padding(horizontal = Medidas.CARTAO_BORDA.dp).clip(RoundedCornerShape(cima, cima, baixo, baixo)).background(MaterialTheme.colorScheme.surfaceContainer)
                 .padding(top = if (i == 0) 6.dp else 0.dp, bottom = if (i == lista.lastIndex) 6.dp else 0.dp),
         ) {
             if (i > 0) Divisoria(recuo)
@@ -199,7 +213,7 @@ fun larguraDaTela(): Dp = LocalParte.current?.largura ?: with(LocalDensity.curre
  */
 @Composable
 fun TelaDupla(vm: AppsVM, titulo: String, apoio: String?, acoes: (@Composable RowScope.() -> Unit)? = null,
-              rodape: (@Composable () -> Unit)? = null, resumo: LazyListScope.() -> Unit, lista: (LazyListScope.() -> Unit)? = null) {
+              rodape: (@Composable () -> Unit)? = null, abas: AbasDaTela? = null, resumo: LazyListScope.() -> Unit, lista: (LazyListScope.() -> Unit)? = null) {
     val estado = rememberLazyListState()
     val aoLado = rememberLazyListState()
     val lado = margemLateral()
@@ -215,6 +229,8 @@ fun TelaDupla(vm: AppsVM, titulo: String, apoio: String?, acoes: (@Composable Ro
             item { EspacoRolagem(estado) }
         }
         BarraTopo(titulo, apoio, estado, aoVoltar = { vm.voltar() }, extras = acoes)
+        // Ao rolar, as abas viram vidro logo abaixo do título; nas duas colunas cada lado rola sozinho e elas ficam onde estão
+        if (abas != null && !(lista != null && larguraDaTela() >= 700.dp)) AbasAoRolar(estado, abas)
         if (rodape != null) Box(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 14.dp)) { rodape() }
     }
 }
@@ -343,13 +359,12 @@ fun TelaNoPainel(vm: AppsVM, chave: String) {
     }
     val (sim, nao) = todos.partition { it.second.permitido }
     val servico = especial?.servico != null
-    TelaDupla(vm, grupo?.rotulo ?: especial?.rotulo ?: "", contagem(todos.size, "app", "apps") + if (servico) " com este recurso" else if (todos.size == 1) " pede esta permissão" else " pedem esta permissão", resumo = {
-        item {
-            LazyRow(Modifier.padding(top = 2.dp, bottom = 10.dp), contentPadding = PaddingValues(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                item { Pilula("${if (servico) "Ligados" else "Permitidos"} ${sim.size}", !negados) { negados = false } }
-                item { Pilula("${if (servico) "Desligados" else "Negados"} ${nao.size}", negados) { negados = true } }
-            }
-        }
+    val abasPainel = AbasDaTela(
+        listOf("${if (servico) "Ligados" else "Permitidos"} ${sim.size}", "${if (servico) "Desligados" else "Negados"} ${nao.size}"),
+        if (negados) 1 else 0,
+    ) { negados = it == 1 }
+    TelaDupla(vm, grupo?.rotulo ?: especial?.rotulo ?: "", abas = abasPainel, apoio = contagem(todos.size, "app", "apps") + if (servico) " com este recurso" else if (todos.size == 1) " pede esta permissão" else " pedem esta permissão", resumo = {
+        itemAbas(abasPainel)
         val lista = if (negados) nao else sim
         if (painel != null && lista.isEmpty()) item {
             Vazio(G.Escudo, if (negados) "Nenhum app negado" else "Nenhum app com acesso", "Os apps que pedem e a sua resposta aparecem aqui.")
@@ -399,12 +414,9 @@ fun TelaEstatisticas(vm: AppsVM) {
     // Com espaço para a lista ao lado, ela já começa com a maior barra
     val atual = if (escolhida < 0 && doisLados) fatias.indices.maxByOrNull { fatias[it].apps.size } ?: -1 else escolhida
     val aberta = fatias.getOrNull(atual)
-    TelaDupla(vm, "Estatísticas", quantos(vm, apps.size), { EscolherApps(vm) }, resumo = {
-        item {
-            LazyRow(Modifier.padding(top = 2.dp, bottom = 10.dp), contentPadding = PaddingValues(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                itemsIndexed(DIVISOES) { i, t -> Pilula(t, divisao == i) { divisao = i; escolhida = -1 } }
-            }
-        }
+    val abasDivisoes = AbasDaTela(DIVISOES, divisao) { divisao = it; escolhida = -1 }
+    TelaDupla(vm, "Estatísticas", quantos(vm, apps.size), { EscolherApps(vm) }, abas = abasDivisoes, resumo = {
+        itemAbas(abasDivisoes)
         if (fatias.isNotEmpty()) item {
             val maior = fatias.maxOf { it.apps.size }
             Cartao {
