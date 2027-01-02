@@ -2,6 +2,10 @@
 // Copyright (C) 2026 Yago Roberto Reis Costa
 package com.appmanager.yrrc.ui
 
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.fadeIn
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.ui.graphics.takeOrElse
 import com.tema.yrrc.LocalCorDoTitulo
 import com.tema.yrrc.RotuloSecao
@@ -151,7 +155,7 @@ private fun EmColuna(vm: AppsVM, d: Detalhe, baixa: Boolean) {
         item { CartaoUso(d, Modifier.padding(top = 12.dp)) }
         item { CartaoEspaco(d, colunas(), Modifier.padding(top = 12.dp)) }
     }
-    TopoDetalhes(vm, d.a, !baixa || parte == null)
+    TopoDetalhes(vm, d.a, !baixa || parte == null, estado)
 }
 
 /** Tablet deitado: o nome em cima e os blocos em duas colunas, com quase tudo à vista sem rolar. */
@@ -234,16 +238,22 @@ private fun RowScope.Resumo(valor: String, rotulo: String) {
 
 /** Voltar e o menu. Quem rola por baixo precisa da [sombra]; na tela dividida só aparece o que faz sentido ali. */
 @Composable
-private fun TopoDetalhes(vm: AppsVM, a: App, sombra: Boolean) {
+private fun TopoDetalhes(vm: AppsVM, a: App, sombra: Boolean, estado: LazyListState? = null) {
     val ctx = LocalContext.current
     val parte = LocalParte.current
     var menu by remember { mutableStateOf(false) }
+    // O nome continua no topo depois que o nome grande sai da tela
+    val nomeNoTopo by remember(estado) { derivedStateOf { estado != null && estado.firstVisibleItemIndex >= 2 } }
     Row(
         Modifier.fillMaxWidth().then(if (sombra) Modifier.sombraDoTopo() else Modifier).statusBarsPadding().height(56.dp).padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (parte == null || parte.volta == Volta.Seta) BotaoIcone(G.Back, { vm.voltar() })
-        Spacer(Modifier.weight(1f))
+        Box(Modifier.weight(1f).padding(horizontal = 8.dp)) {
+            androidx.compose.animation.AnimatedVisibility(nomeNoTopo, enter = fadeIn(), exit = fadeOut()) {
+                Text(a.nome, fontSize = 19.sp, color = LocalCorDoTitulo.current.takeOrElse { MaterialTheme.colorScheme.onBackground }, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
         Box {
             BotaoIcone(G.More, { menu = true })
             Menu(menu, { menu = false }) {
