@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (C) 2026 Yago Roberto Reis Costa
 package com.appmanager.yrrc.ui
 
@@ -352,7 +352,7 @@ fun TelaAjustes(vm: AppsVM) {
             Cartao {
                 Column(Modifier.padding(vertical = 6.dp)) {
                     val versao = remember { runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "" }
-                    LinhaAjuste("Gerenciador de Aplicativos $versao", "Código aberto, GPL-3.0 ou posterior. Sem internet e sem root.") {}
+                    LinhaAjuste("Gerenciador de Aplicativos $versao", "Código aberto, Apache 2.0. Sem internet e sem root.") {}
                     Divisoria(24.dp)
                     LinhaAjuste("Licenças", "Do app e das bibliotecas que ele usa") { vm.ir(Tela.Licencas) }
                 }

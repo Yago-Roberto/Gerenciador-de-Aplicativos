@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (C) 2026 Yago Roberto Reis Costa
 // Desenho próprio. Gerado por scripts/icones.py: não edite à mão.
 package com.appmanager.yrrc.ui.common

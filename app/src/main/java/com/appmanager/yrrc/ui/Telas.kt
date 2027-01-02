@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (C) 2026 Yago Roberto Reis Costa
 package com.appmanager.yrrc.ui
 
@@ -396,8 +396,7 @@ fun TelaLicencas(vm: AppsVM) {
     val estado = rememberLazyListState()
     val textos = remember {
         listOf(
-            "Gerenciador de Aplicativos: GNU GPL 3.0 ou posterior" to "licencas/gpl-3.0.txt",
-            "Tema (tema comum dos apps, Yago Roberto Reis Costa), AndroidX, Jetpack Compose, Kotlin e Haze: Apache 2.0" to "licencas/apache-2.0.txt",
+            "Gerenciador de Aplicativos, Tema (tema comum dos apps, Yago Roberto Reis Costa), AndroidX, Jetpack Compose, Kotlin e Haze: Apache 2.0" to "licencas/apache-2.0.txt",
         ).map { (t, f) -> t to runCatching { ctx.assets.open(f).bufferedReader().use { it.readText() } }.getOrDefault("") }
     }
     var aberto by rememberSaveable { mutableStateOf(-1) }

@@ -1,7 +1,7 @@
 # Avisos de terceiros
 
-O código deste repositório é Copyright (C) 2026 Yago Roberto Reis Costa, sob a GNU GPL versão 3 ou posterior
-(GPL-3.0-or-later; ver `LICENSE`). O app usa os componentes abaixo, cada um sob a sua própria licença.
+O código deste repositório é Copyright (C) 2026 Yago Roberto Reis Costa, sob a Apache License 2.0
+(Apache-2.0; ver `LICENSE` e `NOTICE`). O app usa os componentes abaixo, cada um sob a sua própria licença.
 
 ## Bibliotecas do app (Apache License 2.0)
 

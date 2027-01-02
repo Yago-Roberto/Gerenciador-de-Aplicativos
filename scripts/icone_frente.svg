@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-or-later. Frente do ícone do app; exportada no Chromium em 432 px, com fundo transparente, para drawable-nodpi/ic_launcher_foreground.webp -->
+<!-- SPDX-License-Identifier: Apache-2.0. Frente do ícone do app; exportada no Chromium em 432 px, com fundo transparente, para drawable-nodpi/ic_launcher_foreground.webp -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
 <defs>
 <filter id="q" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB">
